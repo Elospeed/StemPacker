@@ -21,7 +21,7 @@ procedure Touch(const P: string);
 var F: TFileStream;
 begin ForceDirectories(ExtractFilePath(P)); F := TFileStream.Create(P, fmCreate); F.Free; end;
 procedure Run(const Dir: string);
-var Songs: TList; Log: TStringList; k, r, m: Integer; S: TPackSong; Det: TDetectResult; T: string;
+var Songs, Old: TList; Log: TStringList; k, r, m: Integer; S: TPackSong; Det: TDetectResult; T: string;
 begin
   if Dir = '' then Exit;
   Det := DetectLayout(Dir);
@@ -40,6 +40,14 @@ begin
       WriteLn(T);
     end;
     if Songs.Count = 0 then WriteLn('   (kein Song)');
+    if Det.Kind <> dkNone then
+    begin
+      Old := TList.Create;
+      try
+        FindSongs(Det.Rules, Old);
+        WriteLn('   bisher ', Old.Count, ' Songs, DAW-Vorrang=', DawVorrang(Old, Songs));
+      finally FreeSongs(Old); Old.Free; end;
+    end;
   finally FreeSongs(Songs); Songs.Free; Log.Free; end;
 end;
 begin

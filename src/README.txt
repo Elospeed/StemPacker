@@ -2,9 +2,10 @@ Elospeed StemPacker 0.5  -  by Elospeed  (ko-fi.com/elospeed)
 ====================================================================
 
 Turns finished single tracks into Traktor stem files (.stem.mp4), WITHOUT
-AI and in batches. Each song needs a master and up to four stems, e.g.
-from your DAW, from 5.1 DVDs or from another separation tool. Every song
-becomes one file  <song>.stem.mp4.  Deutsch: LIESMICH.txt
+AI and in batches. Each song needs up to four stems and, if available, a
+master (otherwise it is mixed from the stems), e.g. from your DAW, from
+5.1 DVDs or from another separation tool. Every song becomes one file
+<song>.stem.mp4.  Deutsch: LIESMICH.txt
 
 
 HOW TO
@@ -32,9 +33,10 @@ HOW TO
    of drums, bass, other and vocals (all four without master and without
    an "Artist - Title" name). If anything is unclear (unknown track name,
    duplicate or split track, two track types in one name), the folder is
-   skipped instead of being mixed wrongly; the log says why. Own track
-   names: button "Track names..." (appears once a DAW export is
-   detected; file StemPacker-DAW.ini).
+   skipped instead of being mixed wrongly; the status line shows how many
+   folders were skipped, the log (in German) says why. Own track names:
+   button "Track names..." (appears once a DAW export was found or a DAW
+   folder was skipped; file StemPacker-DAW.ini).
 4. If nothing is detected: tick "Set folders and patterns myself" and
    enter folder and name pattern for each track (see below), then
    "Find songs".

@@ -28,6 +28,10 @@
                         Mehrere Spuren pro Stem werden gemischt, Künstler und
                         Titel kommen aus dem Ordnernamen. Bisherige
                         Benennungen laufen unverändert (tests/regress).
+                        Liesse die bisherige Erkennung Spuren liegen (Bitwig
+                        mit Projektnamen), gewinnt die DAW-Erkennung
+                        (DawStattBisher, DawVorrang). Spalte "Stems", Zahl
+                        übersprungener Ordner in der Statuszeile.
   ----------------------------------------------------------------------------
   ZWECK: Hauptfenster des Elospeed StemPacker
 
@@ -107,6 +111,7 @@ type
     FBtnDaw    : TButton;                                  // „Spurnamen …“ (nur im DAW-Modus sichtbar)
     FDaw       : Boolean;                                  // DAW-Modus: ein Ordner pro Song (packdaw.pas)
     FDawRoot   : string;                                   // gezogener Ordner im DAW-Modus
+    FDawSkipped: Integer;                                  // übersprungene Ordner der letzten DAW-Suche
     FFillVorDaw: Boolean;                                  // „still füllen“ vor dem DAW-Modus (wird gespeichert)
     FPTop      : TPanel;                                   // Vorlage + Schalter (nur im erweiterten Modus)
     FHead      : TPanel;                                   // Spaltenüberschriften der fünf Zeilen
@@ -152,6 +157,7 @@ type
     procedure ShowExpert;
     procedure RunDetect(const Folder: string);
     function  RunDawDetect(const Folder: string): Boolean;
+    function  DawStattBisher(const Folder: string; const Det: TDetectResult): Boolean;
     procedure FindDaw(Songs: TList; Log: Boolean);
     procedure LeaveDaw;
     function  DawIniFile: string;
@@ -286,7 +292,7 @@ begin
   FFFmpeg := FindFFmpeg;
   Log(Format('=== %s %s ===  ffmpeg: %s', [APP_TITLE, APP_VER, FFFmpeg]));
   if FFFmpeg = '' then
-    FStatus.Caption := _('ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt.')
+    FStatus.Caption := _('ffmpeg.exe nicht gefunden – wird beim ersten Gebrauch abgefragt.')
   else if FChkExpert.Checked then
     FStatus.Caption := _('Ordner und Muster einstellen, dann „Songs suchen“.')
   else
@@ -537,7 +543,7 @@ begin
   FBtnDaw.AutoSize := True;
   FBtnDaw.BorderSpacing.Around := Scale96ToForm(2);
   FBtnDaw.Caption := _('Spurnamen …');
-  FBtnDaw.Hint := _('Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.');
+  FBtnDaw.Hint := _('Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen.');
   FBtnDaw.ShowHint := True;
   FBtnDaw.Visible := False;
   FBtnDaw.OnClick := @BtnDawClick;
@@ -669,7 +675,7 @@ begin
   FChkFill.Hint := _('Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen.');
   FChkFill.ShowHint := True;
   FChkCover := NewCheck(Opt3, _('Cover aus dem Ordner, wenn die Datei keins hat'), 300);
-  FChkCover.Hint := _('Hat die Master-Datei kein Cover, wird cover.jpg, folder.jpg, front.jpg oder <Song>.jpg aus ihrem Ordner genommen.');
+  FChkCover.Hint := _('Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.');
   FChkCover.ShowHint := True;
   { --- Fusszeile: Status, rechts Ko-fi -------------------------------- }
   Foot := NewPanel(Self, alBottom, 30, 10000);
@@ -765,7 +771,7 @@ begin
   if WineDunkel then
     FList.Font.Color := clWindowText;
   with FList.Columns.Add do begin Caption := _('Song');    Width := Scale96ToForm(220); end;
-  with FList.Columns.Add do begin Caption := _('Dateien'); Width := Scale96ToForm(60);  end;
+  with FList.Columns.Add do begin Caption := _('Stems'); Width := Scale96ToForm(60);  end;
   with FList.Columns.Add do begin Caption := _('Status');  Width := Scale96ToForm(360); end;
   with FList.Columns.Add do begin Caption := _('Ziel');    Width := Scale96ToForm(300); end;
 
@@ -900,6 +906,7 @@ var
   MasterTxt: string;
 begin
   LeaveDaw;
+  FDawSkipped := 0;
   Screen.Cursor := crHourGlass;
   try
     Det := DetectLayout(Folder);
@@ -910,6 +917,15 @@ begin
     DAW-Exporten suchen (ein Ordner pro Song, nackte Spurnamen). Alles,
     was bisher erkannt wurde, läuft unverändert weiter unten. }
   if (Det.Kind = dkNone) and not FChkExpert.Checked and RunDawDetect(Folder) then Exit;
+  { Bisherige Erkennung passt, liesse aber Spuren liegen (Bitwig mit
+    Projektnamen: "Song - Keys", "Song - Pads" neben "Song - Synth"):
+    DAW-Erkennung nehmen, wenn sie alle bisherigen Dateien mitnimmt. }
+  if (Det.Kind <> dkNone) and not FChkExpert.Checked and DawStattBisher(Folder, Det) and
+     RunDawDetect(Folder) then
+  begin
+    Log('Erkennung: DAW-Export statt bisheriger Benennung (sonst blieben Spuren liegen)');
+    Exit;
+  end;
   if Det.Kind = dkNone then
   begin
     Log('Erkennung: keine bekannte Benennung in ' + Folder);
@@ -918,6 +934,13 @@ begin
     FDetect.Caption := _('Keine bekannte Benennung gefunden. Bitte Ordner und Muster selbst einstellen.');
     FDetect.Font.Color := FarbeFehler;                     // rot, im dunklen Design heller
     FStatus.Caption := FDetect.Caption;
+    { DAW-Ordner gesehen, aber übersprungen (z. B. unbekannte Spurnamen):
+      Grund im Log, eigene Wörter über "Spurnamen …" }
+    if FDawSkipped > 0 then
+    begin
+      FStatus.Caption := Format(_('Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
+      FBtnDaw.Visible := True;
+    end;
     { Zeilen zeigen, der Ordner steht schon beim Master }
     FLoading := True;
     try
@@ -1010,11 +1033,48 @@ begin
   try
     Cfg.LoadFromFile(DawIniFile);
     FindDawSongs(FDawRoot, Cfg, Songs, L);
+    FDawSkipped := 0;
+    for i := 0 to L.Count - 1 do
+      if Pos('Ordner wird übersprungen', L[i]) > 0 then Inc(FDawSkipped);
     if Log then
       for i := 0 to L.Count - 1 do Self.Log(L[i]);
   finally
     L.Free;
     Cfg.Free;
+  end;
+end;
+
+{ TPackerForm.DawStattBisher
+  Sucht mit der bisherigen Erkennung (Det.Rules) und mit der DAW-Erkennung
+  und fragt DawVorrang. Fehler bei der Suche: False (bisheriges Verhalten). }
+function TPackerForm.DawStattBisher(const Folder: string; const Det: TDetectResult): Boolean;
+var
+  OldS, DawS: TList;
+begin
+  Result := False;
+  OldS := TList.Create;
+  DawS := TList.Create;
+  Screen.Cursor := crHourGlass;
+  try
+    try
+      FindSongs(Det.Rules, OldS);
+      FDawRoot := Folder;
+      FindDaw(DawS, False);
+      Result := DawVorrang(OldS, DawS);
+    except
+      on E: Exception do
+      begin
+        Log('DAW-Erkennung: ' + E.Message);
+        Result := False;
+      end;
+    end;
+  finally
+    Screen.Cursor := crDefault;
+    FDawRoot := '';
+    FreeSongs(OldS);
+    FreeSongs(DawS);
+    OldS.Free;
+    DawS.Free;
   end;
 end;
 
@@ -1073,6 +1133,9 @@ begin
   Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
   ShowSongs;
   FDetect.Caption := Format(_('Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.'), [FSongs.Count]);
+  if FDawSkipped > 0 then
+    FStatus.Caption := FStatus.Caption + '  ' +
+      Format(_('Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
 end;
 
 { TPackerForm.LeaveDaw
