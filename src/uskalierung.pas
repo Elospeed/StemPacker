@@ -96,7 +96,7 @@ begin
     Grösse, der Rahmen wurde zu gross gemessen und das Fenster schrumpfte
     bei 200 % von Start zu Start (1071, 937, 877 px). }
   if F.HandleAllocated and (LCLIntf.GetWindowRect(F.Handle, WR) <> 0) and
-     (LCLIntf.GetClientRect(F.Handle, CR) <> 0) then
+     LCLIntf.GetClientRect(F.Handle, CR) then
   begin
     if (WR.Right - WR.Left) - (CR.Right - CR.Left) > 0 then
       RandB := (WR.Right - WR.Left) - (CR.Right - CR.Left);
