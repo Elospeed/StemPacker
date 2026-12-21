@@ -26,7 +26,9 @@ HOW TO
    track names ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) are detected
    too, as long as each song sits in its own folder, e.g. "Artist - Title".
    Artist and title are taken from the folder name. Guitar, piano, keys,
-   synth etc. are mixed into "Other". Own track names: button
+   synth etc. are mixed into "Other". If anything is unclear (unknown
+   track name, duplicate or split track), the folder is skipped instead
+   of being mixed wrongly; the log says why. Own track names: button
    "Track names ..." (file StemPacker-DAW.ini).
 4. If nothing is detected: tick "Set folders and patterns myself" and
    enter folder and name pattern for each track (see below), then

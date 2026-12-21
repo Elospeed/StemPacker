@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Informe uma pasta de saída (ou escolha \"ao lado do arquivo master\")."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Selecione o ffmpeg.exe na próxima janela (por exemplo, em StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Cancelando ..."
+msgid "Breche ab …"
+msgstr "Cancelando …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -127,7 +127,7 @@ msgstr "Padrões próprios"
 
 #: packerform.pas:1071
 msgid "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d."
-msgstr "Reconhecido: exportação DAW (uma pasta por música), músicas: %d."
+msgstr "Reconhecido: exportação DAW, músicas: %d."
 
 #: packerform.pas:972
 msgid "Erkannt: „%s“ … „%s“, %s."
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Cor do stem no Traktor (clique para mudar)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Preencher stems ausentes com silêncio"
 
 #: packerform.pas:1646
@@ -215,7 +215,7 @@ msgstr "Sim"
 
 #: packerform.pas:683 packerform.pas:2088 udankfenster.pas:129
 msgid "Kaffee spendieren"
-msgstr "Pague um café"
+msgstr "Me paga um café"
 
 #: packerform.pas:1444
 msgid "Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname)."
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "pronto"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "pronto, preenchido com silêncio: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "ao lado do arquivo master"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "empacotando ..."
+msgid "wird gepackt …"
+msgstr "empacotando …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

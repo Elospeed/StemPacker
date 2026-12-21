@@ -15,7 +15,7 @@ msgstr "%s is %s s longer than %s"
 
 #: packerform.pas:1388
 msgid "%s „%s“"
-msgstr "%s “%s”"
+msgstr "%s \"%s\""
 
 #: packerform.pas:409
 msgid "(Tags und Cover)"
@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Please enter an output folder (or choose \"next to the master file\")."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Please select ffmpeg.exe in the next window (e.g. from StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Cancelling ..."
+msgid "Breche ab …"
+msgstr "Cancelling …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Colour of the stem in Traktor (click to change)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Fill missing stems with silence"
 
 #: packerform.pas:1646
@@ -403,11 +403,11 @@ msgstr "If StemPacker saves you time, a coffee helps keep it going."
 
 #: packerform.pas:770
 msgid "Ziel"
-msgstr "Target"
+msgstr "Destination"
 
 #: packerform.pas:605
 msgid "Ziel:"
-msgstr "Target:"
+msgstr "Destination:"
 
 #: packerform.pas:1615
 msgid "abgebrochen"
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "ready"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "ready, filled with silence: "
 
 #: packerform.pas:1505
@@ -474,10 +474,10 @@ msgid "neben die Master-Datei"
 msgstr "next to the master file"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "packing ..."
+msgid "wird gepackt …"
+msgstr "packing …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"
-msgstr "similar: “%s”"
+msgstr "similar: \"%s\""
 

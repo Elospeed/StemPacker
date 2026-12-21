@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Podaj folder docelowy (albo wybierz „obok pliku master”)."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "W następnym oknie wybierz ffmpeg.exe (np. z StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Anulowanie ..."
+msgid "Breche ab …"
+msgstr "Anulowanie …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -91,7 +91,7 @@ msgstr "Dziękuję Cuiusquemodi za pomysł, test na 178 utworach i wiele uwag."
 
 #: udankfenster.pas:94
 msgid "Danke fürs Update auf StemPacker %s!"
-msgstr "Dzięki za aktualizację do StemPacker %s!"
+msgstr "Dzięki za aktualizację do wersji StemPacker %s!"
 
 #: packerform.pas:768
 msgid "Dateien"
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Kolor stemu w Traktorze (kliknij, aby zmienić)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Uzupełnij brakujące stemy ciszą"
 
 #: packerform.pas:1646
@@ -331,7 +331,7 @@ msgstr "Utwór %d z %d: %s"
 
 #: packerform.pas:1446
 msgid "Songs gefunden: %d, bereit zum Packen: %d."
-msgstr "Znaleziono utwory: %d, gotowe do spakowania: %d."
+msgstr "Znalezione utwory: %d, gotowe do spakowania: %d."
 
 #: packerform.pas:708
 msgid "Songs suchen"
@@ -411,14 +411,14 @@ msgstr "Cel:"
 
 #: packerform.pas:1615
 msgid "abgebrochen"
-msgstr "anulowano"
+msgstr "anulowane"
 
 #: packerform.pas:1431
 msgid "bereit"
 msgstr "gotowe"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "gotowe, uzupełnione ciszą: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "obok pliku master"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "pakowanie ..."
+msgid "wird gepackt …"
+msgstr "pakowanie …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

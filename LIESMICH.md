@@ -13,13 +13,13 @@ Der StemPacker gehört zur Familie von [Elospeed StemMaker](https://github.com/E
 ## Funktionen
 
 - **Einfach-Modus:** einen Ordner aufs Fenster ziehen. Der StemPacker erkennt die Benennung selbst (`Song_drums`, `Song - Bass`, `Song (Vocals)`, `Song (A)` … `(D)`, `Song_1` … `_4` und mehr) und findet Master und Stems, auch in getrennten Unterordnern. Ohne Master-Datei wird der Master aus den Stems gemischt.
-- **DAW-Export ohne Umbenennen (neu in 0.5):** Bitwig, Ableton, FL Studio, Logic und andere exportieren Stems mit nackten Spurnamen (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). Liegt jeder Song in einem eigenen Ordner wie `Künstler - Titel`, erkennt der StemPacker das: Drums, Bass und Vocals werden Stems, alles andere wird zu „Other“ gemischt, Künstler und Titel kommen aus dem Ordnernamen. Eigene Spurnamen über den Knopf **Spurnamen …**.
+- **DAW-Export ohne Umbenennen (neu in 0.5):** Bitwig, Ableton, FL Studio, Logic und andere exportieren Stems mit nackten Spurnamen (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). Liegt jeder Song in einem eigenen Ordner wie `Künstler - Titel`, erkennt der StemPacker das: Drums, Bass und Vocals werden Stems, alles andere wird zu „Other“ gemischt, Künstler und Titel kommen aus dem Ordnernamen. Ist etwas unklar (unbekannter Spurname, doppelte oder geteilte Spur), wird der Ordner lieber übersprungen als falsch gemischt; der Grund steht im Log. Eigene Spurnamen über den Knopf **Spurnamen …**.
 - **Oder selbst einstellen – Ordner und Namensmuster je Spur:** der Stern `*` steht für den Songnamen. Beispiel 5.1-DVD: Master `* (DOWNMIX #1)` in Ordner 1, Stems `* (A)` … `* (D)` in Ordner 2. Beispiel DAW-Export: Master `*`, Stems `*_drums`, `*_bass`, `*_other`, `*_vocals` im selben Ordner.
 - **Vorlagen:** 5.1-DVD, DAW-Export, Nummern, Eigene. Unterordner auf Wunsch.
 - **Eigene Stem-Namen und Farben**, die Traktor direkt anzeigt.
 - **Tags und Cover vom Master** (Titel, Interpret, Album, BPM, Tonart, Label, ISRC …). Ohne Titel gilt der Songname. Cover aus dem Ordner, wenn der Master keins hat.
 - **Formate:** AAC 320 kbit/s (wie Traktor), ALAC verlustfrei 16 Bit / 44,1 kHz, ALAC 24 Bit mit Original-Abtastrate (Test).
-- **Master aus den Stems mischen**, **fehlende Stems still füllen**, fertige Songs überschreiben oder überspringen.
+- **Master aus den Stems mischen**, **fehlende Stems mit Stille füllen**, fertige Songs überschreiben oder überspringen.
 - Die Quelldateien werden nur gelesen, nie verändert. Log `logs\StemPacker.log`.
 - Neun Sprachen: Deutsch, Englisch, Spanisch, Französisch, Portugiesisch (Brasilien), Italienisch, Japanisch, Niederländisch und Polnisch. Passt bei 100 % bis 200 % Windows-Skalierung.
 - **Hell oder dunkel (ab 0.3.1):** wie Windows („Standard-App-Modus“), mit StemMaker wie dessen Einstellung „Design“, mit dunkler Titelleiste, dunklen Listen, Knöpfen und Menüs (Windows 10 ab 1809, Windows 11).

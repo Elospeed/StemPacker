@@ -1,0 +1,422 @@
+== bitwig1  old=0
+   log  Artist - Title | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav + Other.wav + Piano.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Drums.wav 2:Bass.wav 3:Guitar.wav+Other.wav+Piano.wav 4:Vocals.wav
+== bitwig_master  old=0
+   log  Artist - Title | Master: Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav + Other.wav + Piano.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Master.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav+Other.wav+Piano.wav 4:Vocals.wav
+== bitwig62  old=0
+   log  Künstler - Titel | Master: Master.wav | Drums: Drums.wav + Percussion.wav | Bass: Bass.wav | Other: FX.wav + Keys.wav + Pads.wav + Synth.wav | Vocals: Vocals.wav
+   SONG Künstler - Titel [Künstler|Titel] 0:Master.wav 1:Drums.wav+Percussion.wav 2:Bass.wav 3:FX.wav+Keys.wav+Pads.wav+Synth.wav 4:Vocals.wav
+== bitwig62_nomaster  old=0
+   log  Künstler - Titel | Master: - | Drums: Drums.wav + Percussion.wav | Bass: Bass.wav | Other: FX.wav + Keys.wav + Pads.wav + Synth.wav | Vocals: Vocals.wav
+   SONG Künstler - Titel [Künstler|Titel] 0: 1:Drums.wav+Percussion.wav 2:Bass.wav 3:FX.wav+Keys.wav+Pads.wav+Synth.wav 4:Vocals.wav
+== bitwig_dragsong  old=0
+   log  bitwig_dragsong | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG bitwig_dragsong [|bitwig_dragsong] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== bitwig_instr  old=0
+   log  A - B Song | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: -
+   SONG A - B Song [A|B Song] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:
+== bitwig_drum_vocal_bass_only  old=0
+   log  A - Tune | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: - | Vocals: Vocals.wav
+   SONG A - Tune [A|Tune] 0: 1:Drums.wav 2:Bass.wav 3: 4:Vocals.wav
+== parent_multi  old=0
+   log  X - One | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   log  X - Two | Master: Master.flac | Drums: Drums.flac | Bass: Bass.flac | Other: Guitar.flac | Vocals: Vocals.flac
+   SONG X - One [X|One] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+   SONG X - Two [X|Two] 0:Master.flac 1:Drums.flac 2:Bass.flac 3:Guitar.flac 4:Vocals.flac
+== unicode  old=0
+   log  Björk – Jóga | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Strings.wav | Vocals: Vocals.wav
+   log  Sigur Rós - Hoppípolla (Stems) | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Piano.wav | Vocals: Vocals.wav
+   log  坂本龍一 - 戦場のメリークリスマス | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Piano.wav | Vocals: Vocals.wav
+   SONG Björk – Jóga [Björk|Jóga] 0: 1:Drums.wav 2:Bass.wav 3:Strings.wav 4:Vocals.wav
+   SONG Sigur Rós - Hoppípolla (Stems) [Sigur Rós|Hoppípolla] 0: 1:Drums.wav 2:Bass.wav 3:Piano.wav 4:Vocals.wav
+   SONG 坂本龍一 - 戦場のメリークリスマス [坂本龍一|戦場のメリークリスマス] 0: 1:Drums.wav 2:Bass.wav 3:Piano.wav 4:Vocals.wav
+== bitwig_title_words  old=0
+   log  Artist - Kit: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
+   log  Artist - Pack It Up: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
+   log  Artist - Volume One: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
+   (kein Song)
+== subfolder_drums  old=0
+   log  A - T: enthält Unterordner mit Audiodateien, Ordner wird übersprungen
+   (kein Song)
+== subfolder_vocals  old=0
+   log  A - T: enthält Unterordner mit Audiodateien, Ordner wird übersprungen
+   log  Vocals: Backing.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== numbered_lr  old=0
+   log  A - T: Spur „piano“ ist geteilt (links/rechts oder dry/wet), Ordner wird übersprungen
+   (kein Song)
+== macosx  old=0
+   log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== bitwig_extra_returns  old=0
+   log  A - T | Master: Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav + Returns.wav | Vocals: Vocals.wav
+   SONG A - T [A|T] 0:Master.wav 1:Drums.wav 2:Bass.wav 3:Keys.wav+Returns.wav 4:Vocals.wav
+== vocals_named_group_ableton  old=0
+   log  A - T: Vocals als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== album1  old=0
+   log  Artist - Greatest: 01 Drums of War.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== album2  old=0
+   log  Moby - Play: 04 - Why Does My Heart.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== album_instr_words  old=0
+   log  Kraftwerk - Mix | Master: - | Drums: 01 Drums.mp3 | Bass: 02 Bass.mp3 | Other: 04 Melody.mp3 | Vocals: 03 Voice.mp3
+   SONG Kraftwerk - Mix [Kraftwerk|Mix] 0: 1:01 Drums.mp3 2:02 Bass.mp3 3:04 Melody.mp3 4:03 Voice.mp3
+== samplepack  old=0
+   log  Vengeance Essential | Master: - | Drums: Kick.wav + Snare.wav | Bass: Bass.wav | Other: Lead.wav | Vocals: Vocal.wav
+   SONG Vengeance Essential [|Vengeance Essential] 0: 1:Kick.wav+Snare.wav 2:Bass.wav 3:Lead.wav 4:Vocal.wav
+== samplepack2  old=0
+   log  Producer - Hits: alle Spuren nummeriert (Sample-Ordner?), Ordner wird übersprungen
+   (kein Song)
+== samplepack3  old=0
+   log  Splice - Trap: Vox Chop.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== promo  old=0
+   log  Artist - Track: Artist - Track (Dub).wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== promo2  old=0
+   log  Artist - Track: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== promo3  old=0
+   log  Artist - Track: Clean.wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== promo4  old=0
+   log  Artist - Track: Bass Mix.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== instr_acap_drums  old=0
+   log  A - B: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== acap_instr_only  old=0
+   log  A - B: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== acap_with_master  old=0
+   log  A - B: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== m00_Master  old=0
+   log  A - Title 0 | Master: Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 0 [A|Title 0] 0:Master.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m01_Full Track  old=0
+   log  A - Title 1 | Master: Full Track.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 1 [A|Title 1] 0:Full Track.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m02_Mastered 24bit  old=0
+   log  A - Title 2 | Master: Mastered 24bit.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 2 [A|Title 2] 0:Mastered 24bit.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m03_Premaster v3  old=0
+   log  A - Title 3 | Master: Premaster v3.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 3 [A|Title 3] 0:Premaster v3.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m04_Rough Mix  old=0
+   log  A - Title 4: Rough Mix.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m05_MSTR  old=0
+   log  A - Title 5 | Master: MSTR.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 5 [A|Title 5] 0:MSTR.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m06_Final  old=0
+   log  A - Title 6 | Master: Final.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 6 [A|Title 6] 0:Final.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m07_Print  old=0
+   log  A - Title 7 | Master: Print.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 7 [A|Title 7] 0:Print.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m08_2-Track  old=0
+   log  A - Title 8 | Master: 2-Track.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 8 [A|Title 8] 0:2-Track.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m09_Stereo Mix  old=0
+   log  A - Title 9 | Master: Stereo Mix.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 9 [A|Title 9] 0:Stereo Mix.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m10_Mix v2  old=0
+   log  A - Title 10 | Master: Mix v2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 10 [A|Title 10] 0:Mix v2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m11_Mix 2  old=0
+   log  A - Title 11 | Master: Mix 2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 11 [A|Title 11] 0:Mix 2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m12_Mixdown 01  old=0
+   log  A - Title 12 | Master: Mixdown 01.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 12 [A|Title 12] 0:Mixdown 01.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m13_Mixdown v2  old=0
+   log  A - Title 13 | Master: Mixdown v2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 13 [A|Title 13] 0:Mixdown v2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m14_Bounce  old=0
+   log  A - Title 14 | Master: Bounce.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 14 [A|Title 14] 0:Bounce.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m15_Main Out  old=0
+   log  A - Title 15 | Master: Main Out.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 15 [A|Title 15] 0:Main Out.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m16_Stereo Out  old=0
+   log  A - Title 16 | Master: Stereo Out.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 16 [A|Title 16] 0:Stereo Out.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m17_Mix Bus  old=0
+   log  A - Title 17 | Master: Mix Bus.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 17 [A|Title 17] 0:Mix Bus.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m18_Master_24bit_48k  old=0
+   log  A - Title 18 | Master: Master_24bit_48k.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 18 [A|Title 18] 0:Master_24bit_48k.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m19_Master 24-48  old=0
+   log  A - Title 19 | Master: Master 24-48.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 19 [A|Title 19] 0:Master 24-48.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m20_Artist - Title_master  old=0
+   log  A - Title 20: Artist - Title_master.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m21_Title_final_master  old=0
+   log  A - Title 21: Title_final_master.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m22_Untitled  old=0
+   log  A - Title 22: Untitled.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m23_Track Master  old=0
+   log  A - Title 23 | Master: Track Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 23 [A|Title 23] 0:Track Master.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m24_FullMix  old=0
+   log  A - Title 24 | Master: FullMix.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 24 [A|Title 24] 0:FullMix.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m25_Fullmix_v3  old=0
+   log  A - Title 25 | Master: Fullmix_v3.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 25 [A|Title 25] 0:Fullmix_v3.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m26_Song Master  old=0
+   log  A - Title 26 | Master: Song Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 26 [A|Title 26] 0:Song Master.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m27_Master (Limited)  old=0
+   log  A - Title 27 | Master: Master (Limited).wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 27 [A|Title 27] 0:Master (Limited).wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m28_LR Mix  old=0
+   log  A - Title 28: LR Mix.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m29_Main  old=0
+   log  A - Title 29 | Master: Main.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 29 [A|Title 29] 0:Main.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m30_Ref Mix  old=0
+   log  A - Title 30: Ref Mix.wav wird nicht verwendet
+   log  A - Title 30 | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 30 [A|Title 30] 0: 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m31_Master Track  old=0
+   log  A - Title 31 | Master: Master Track.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 31 [A|Title 31] 0:Master Track.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m32_Output  old=0
+   log  A - Title 32 | Master: Output.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 32 [A|Title 32] 0:Output.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m33_Sum  old=0
+   log  A - Title 33: Sum.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m34_Club Master  old=0
+   log  A - Title 34: Club Master.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m35_Master 2  old=0
+   log  A - Title 35 | Master: Master 2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 35 [A|Title 35] 0:Master 2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m36_Master-1  old=0
+   log  A - Title 36 | Master: Master-1.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 36 [A|Title 36] 0:Master-1.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m37_Master 24bit  old=0
+   log  A - Title 37 | Master: Master 24bit.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 37 [A|Title 37] 0:Master 24bit.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m38_Master v2  old=0
+   log  A - Title 38 | Master: Master v2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 38 [A|Title 38] 0:Master v2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m39_Full  old=0
+   log  A - Title 39 | Master: Full.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 39 [A|Title 39] 0:Full.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m40_Masterbus  old=0
+   log  A - Title 40: Masterbus.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== m41_Mastered  old=0
+   log  A - Title 41 | Master: Mastered.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 41 [A|Title 41] 0:Mastered.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== m42_Song  old=0
+   log  A - Title 42 | Master: Song.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 42 [A|Title 42] 0:Song.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== abl_group_unnamed  old=0
+   log  A - T: 1-Group.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== abl_group_beat  old=0
+   log  A - T: Drums als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== abl_group_perc  old=0
+   log  A - T: Drums als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== abl_group_drumrack  old=0
+   log  A - T: Drum Rack.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== group_vocals  old=0
+   log  A - T: Vocals als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== group_keys  old=0
+   log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav + Piano.wav + Rhodes.wav | Vocals: Vocals.wav
+   SONG A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav+Piano.wav+Rhodes.wav 4:Vocals.wav
+== abl_default_names  old=0
+   log  A - T: 4-Operator.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== fl_inserts  old=0
+   log  A - T: MySong_Insert 2.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== fl_named  old=0
+   log  A - T | Master: MySong.wav | Drums: MySong_Hats.wav + MySong_Kick.wav + MySong_Snare.wav | Bass: MySong_808.wav | Other: MySong_Chords.wav + MySong_Lead.wav | Vocals: MySong_Vox.wav
+   SONG A - T [A|T] 0:MySong.wav 1:MySong_Hats.wav+MySong_Kick.wav+MySong_Snare.wav 2:MySong_808.wav 3:MySong_Chords.wav+MySong_Lead.wav 4:MySong_Vox.wav
+== logic  old=0
+   log  A - T | Master: Stereo Out#01.wav | Drums: Kick#01.wav + Snare#01.wav | Bass: Bass#01.wav | Other: Piano#01.wav | Vocals: Lead Vocal#01.wav
+   SONG A - T [A|T] 0:Stereo Out#01.wav 1:Kick#01.wav+Snare#01.wav 2:Bass#01.wav 3:Piano#01.wav 4:Lead Vocal#01.wav
+== logic2  old=0
+   log  A - T | Master: Song_Stereo Out.wav | Drums: Song_Kick.wav | Bass: Song_Bass.wav | Other: Song_Piano.wav | Vocals: Song_Vox.wav
+   SONG A - T [A|T] 0:Song_Stereo Out.wav 1:Song_Kick.wav 2:Song_Bass.wav 3:Song_Piano.wav 4:Song_Vox.wav
+== reaper  old=0
+   log  A - T | Master: A - T.wav | Drums: A - T - Kick.wav + A - T - Snare.wav | Bass: A - T - Bass.wav | Other: A - T - Keys.wav | Vocals: A - T - Vocals.wav
+   SONG A - T [A|T] 0:A - T.wav 1:A - T - Kick.wav+A - T - Snare.wav 2:A - T - Bass.wav 3:A - T - Keys.wav 4:A - T - Vocals.wav
+== cubase  old=0
+   log  A - T: Proj - Audio 01.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== studioone  old=0
+   log  A - T | Master: Song - Main.wav | Drums: Song - Kick.wav | Bass: Song - Bass.wav | Other: Song - Keys.wav | Vocals: Song - Vocals.wav
+   SONG A - T [A|T] 0:Song - Main.wav 1:Song - Kick.wav 2:Song - Bass.wav 3:Song - Keys.wav 4:Song - Vocals.wav
+== studioone_nomain_prefix_is_song  old=0
+   log  My Song | Master: - | Drums: My Song - Kick.wav | Bass: My Song - Bass.wav | Other: My Song - Keys.wav | Vocals: My Song - Vocals.wav
+   SONG My Song [|My Song] 0: 1:My Song - Kick.wav 2:My Song - Bass.wav 3:My Song - Keys.wav 4:My Song - Vocals.wav
+== x00_Bass v2  old=0
+   log  A - Title 0: Bass v2.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x01_Bass_old  old=0
+   log  A - Title 1: Bass_old.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x02_Bass alt  old=0
+   log  A - Title 2: Bass alt.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x03_Bass NEW  old=0
+   log  A - Title 3: Bass NEW.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x04_Bass 2  old=0
+   log  A - Title 4: Spur „bass“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== x05_Bass (2)  old=0
+   log  A - Title 5: Bass (2).wav sieht nach einer Kopie aus, Ordner wird übersprungen
+   (kein Song)
+== x06_Bass final  old=0
+   log  A - Title 6: Spur „bass“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== x07_Bass print  old=0
+   log  A - Title 7: Spur „bass“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== x08_Bass dry  old=0
+   log  A - Title 8: Spur „bass“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== x09_Bass edit  old=0
+   log  A - Title 9: Bass edit.wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== x10_Bass comp  old=0
+   log  A - Title 10: Bass comp.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x11_Bass bounce  old=0
+   log  A - Title 11: Bass bounce.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x12_Bass 24bit  old=0
+   log  A - Title 12: Bass 24bit.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x13_Bass_v2_final  old=0
+   log  A - Title 13: Bass_v2_final.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x14_Bass Take 2  old=0
+   log  A - Title 14: Spur „bass“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== x15_Bass reamp  old=0
+   log  A - Title 15: Bass reamp.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x16_Bass backup  old=0
+   log  A - Title 16: Bass backup.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x17_Bass - Copy  old=0
+   log  A - Title 17: Bass - Copy.wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== x18_Bass muted  old=0
+   log  A - Title 18: Bass muted.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x19_Bass orig  old=0
+   log  A - Title 19: Bass orig.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x20_Bass_unmastered  old=0
+   log  A - Title 20: Bass_unmastered.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x21_Bass Stem  old=0
+   log  A - Title 21: Bass Stem.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x22_Bass (Stem)  old=0
+   log  A - Title 22: Bass (Stem).wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x23_Bass FX  old=0
+   log  A - Title 23 | Master: - | Drums: Drums.wav | Bass: Bass FX.wav + Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 23 [A|Title 23] 0: 1:Drums.wav 2:Bass FX.wav+Bass.wav 3:Guitar.wav 4:Vocals.wav
+== x24_Bass Group  old=0
+   log  A - Title 24: Bass Group.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== x25_Synth Bass  old=0
+   log  A - Title 25 | Master: - | Drums: Drums.wav | Bass: Bass.wav + Synth Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG A - Title 25 [A|Title 25] 0: 1:Drums.wav 2:Bass.wav+Synth Bass.wav 3:Guitar.wav 4:Vocals.wav
+== x26_Bass Mix  old=0
+   log  A - Title 26: Bass Mix.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== remixpack  old=0
+   log  Artist - Song (Remix Pack): Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
+   (kein Song)
+== remixpack2  old=0
+   log  Artist - Song: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== remixpack3  old=0
+   log  Artist - Song: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== instr_plus_vocals  old=0
+   log  Artist - Song: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== instr_plus_vocals_master  old=0
+   log  Artist - Song: Instrumental/Acapella ohne alle vier Einzelstems, Ordner wird übersprungen
+   (kein Song)
+== title_is_trackword  old=0
+   log  Artist - Voices: Voices.wav kann Master oder Spur sein, Ordner wird übersprungen
+   (kein Song)
+== title_is_trackword2  old=0
+   log  Artist - Strings: Strings.wav kann Master oder Spur sein, Ordner wird übersprungen
+   (kein Song)
+== title_prefix  old=0
+   log  Artist - Voices: Voices.wav kann Master oder Spur sein, Ordner wird übersprungen
+   (kein Song)
+== title_piano_man  old=0
+   log  Billy - Piano Man: Harmonica.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== title_master_with_suffix  old=0
+   log  Artist - Bassline | Master: Bassline (Master).wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG Artist - Bassline [Artist|Bassline] 0:Bassline (Master).wav 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== folder_trackword_dragroot  old=0
+   log  folder_trackword_dragroot | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Synth.wav | Vocals: Vocals.wav
+   SONG folder_trackword_dragroot [|folder_trackword_dragroot] 0: 1:Drums.wav 2:Bass.wav 3:Synth.wav 4:Vocals.wav
+== bw_exported  old=0
+   log  My Track | Master: My Track - Master.wav | Drums: My Track - Drums.wav | Bass: My Track - Bass.wav | Other: My Track - Keys.wav | Vocals: My Track - Vocals.wav
+   SONG My Track/exported/My Track [|My Track] 0:My Track - Master.wav 1:My Track - Drums.wav 2:My Track - Bass.wav 3:My Track - Keys.wav 4:My Track - Vocals.wav
+== exported_audio  old=0
+   log  Song X | Master: Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG Song X/Song X [|Song X] 0:Master.wav 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== stems_sub  old=0
+   log  A - T: enthält Unterordner mit Audiodateien, Ordner wird übersprungen
+   log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG A - T/A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== two_subs_same_parent  old=0
+   log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   log  A - T: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   SONG A - T/A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== only_two_stems_master  old=0
+   log  A - T: nur 2 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== mono_master_kick  old=0
+   (kein Song)
+== looppack  old=0
+   log  Prod - House Grooves: Bass Loop 01 128bpm Am.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== looppack2  old=0
+   log  Prod - House Grooves: 124_Cm_Bass.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== oneshots  old=0
+   log  Prod - Essentials: Lead Stab.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== oneshots2  old=0
+   log  Prod - Essentials: Prod_Snare_Tight.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== multitrack_live  old=0
+   log  Band - Live at X: Spur „oh“ ist geteilt (links/rechts oder dry/wet), Ordner wird übersprungen
+   (kein Song)
+== dl_folder  old=0
+   log  Downloads: Bass Lesson.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)

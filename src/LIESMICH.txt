@@ -27,8 +27,10 @@ SO GEHT'S
    nackten Spurnamen ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) werden
    ebenfalls erkannt, wenn jeder Song in einem eigenen Ordner liegt, z. B.
    "Künstler - Titel". Künstler und Titel kommen aus dem Ordnernamen.
-   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. Eigene
-   Spurnamen: Knopf "Spurnamen ..." (Datei StemPacker-DAW.ini).
+   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. Ist etwas
+   unklar (unbekannter Spurname, doppelte oder geteilte Spur), wird der
+   Ordner übersprungen statt falsch gemischt; der Grund steht im Log.
+   Eigene Spurnamen: Knopf "Spurnamen ..." (Datei StemPacker-DAW.ini).
 4. Wird nichts erkannt: Haken bei "Ordner und Muster selbst einstellen"
    und Ordner und Namensmuster je Spur eintragen (siehe unten), dann
    "Songs suchen".
@@ -72,7 +74,7 @@ EINSTELLUNGEN
   noch nicht geprüft, bitte zuerst mit einem Song ausprobieren).
 - Master aus den Stems mischen: für Spuren ohne fertigen Master. Die Stems
   werden ohne Pegeländerung zusammengemischt.
-- Fehlende Stems still füllen: sonst wird ein Song mit fehlendem Stem
+- Fehlende Stems mit Stille füllen: sonst wird ein Song mit fehlendem Stem
   übersprungen.
 - Cover aus dem Ordner: hat die Master-Datei kein Cover, wird
   <Song>.jpg, cover.jpg, folder.jpg oder front.jpg genommen.

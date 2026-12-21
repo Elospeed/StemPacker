@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Indica una cartella di destinazione (oppure scegli «accanto al file master»)."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Seleziona ffmpeg.exe nella finestra successiva (ad es. da StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Annullamento ..."
+msgid "Breche ab …"
+msgstr "Annullamento …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -91,7 +91,7 @@ msgstr "Grazie a Cuiusquemodi per l’idea, il test con 178 brani e i tanti risc
 
 #: udankfenster.pas:94
 msgid "Danke fürs Update auf StemPacker %s!"
-msgstr "Grazie per l'aggiornamento a StemPacker %s!"
+msgstr "Grazie per l’aggiornamento a StemPacker %s!"
 
 #: packerform.pas:768
 msgid "Dateien"
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Colore dello stem in Traktor (clicca per cambiare)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Riempi gli stem mancanti con silenzio"
 
 #: packerform.pas:1646
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "pronto"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "pronto, riempito con silenzio: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "accanto al file master"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "in corso ..."
+msgid "wird gepackt …"
+msgstr "impacchettamento in corso …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

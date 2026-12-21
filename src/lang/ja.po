@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "出力フォルダーを指定してください（または「マスターファイルの隣」を選択）。"
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "次のウィンドウで ffmpeg.exe を選択してください（例: StemMaker\\tools\\ の中）。"
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "キャンセル中 ..."
+msgid "Breche ab …"
+msgstr "キャンセル中 …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Traktor でのステムの色（クリックで変更）"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "足りないステムを無音で埋める"
 
 #: packerform.pas:1646
@@ -375,7 +375,7 @@ msgstr "タグを読み込み中"
 
 #: udankfenster.pas:110
 msgid "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!"
-msgstr "もちろん、しなくてもまったく問題ありません。DJ を楽しんでください!"
+msgstr "もちろん、しなくてもまったく問題ありません。DJ を楽しんでください！"
 
 #: packerform.pas:570
 msgid "Unterordner durchsuchen"
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "準備完了"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "準備完了、無音で補完: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "マスターファイルの隣"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "パック中 ..."
+msgid "wird gepackt …"
+msgstr "パック中 …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

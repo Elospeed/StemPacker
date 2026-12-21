@@ -70,11 +70,11 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr ""
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr ""
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
+msgid "Breche ab …"
 msgstr ""
 
 #: packerform.pas:671
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr ""
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr ""
 
 #: packerform.pas:1646
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr ""
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr ""
 
 #: packerform.pas:1505
@@ -474,7 +474,7 @@ msgid "neben die Master-Datei"
 msgstr ""
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
+msgid "wird gepackt …"
 msgstr ""
 
 #: packerform.pas:1390

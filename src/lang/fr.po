@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Indiquez un dossier de sortie (ou choisissez « à côté du fichier master »)."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Sélectionnez ffmpeg.exe dans la fenêtre suivante (p. ex. dans StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Annulation ..."
+msgid "Breche ab …"
+msgstr "Annulation …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -103,7 +103,7 @@ msgstr "Nom de fichier sans extension, * remplace le nom du morceau."
 
 #: packerform.pas:1314
 msgid "Der Ordner %s existiert nicht mehr."
-msgstr "Le dossier %s n'existe plus."
+msgstr "Le dossier %s n’existe plus."
 
 #: packerform.pas:1309
 msgid "Der Ordner von „%s“ fehlt oder existiert nicht."
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Couleur du stem dans Traktor (cliquer pour modifier)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Compléter les stems manquants par du silence"
 
 #: packerform.pas:1646
@@ -203,7 +203,7 @@ msgstr "Aide (F1)"
 
 #: packerform.pas:1303
 msgid "Im Muster von „%s“ fehlt der Stern * für den Songnamen."
-msgstr "Dans le modèle de « %s », l’étoile * pour le nom du morceau manque."
+msgstr "Il manque l’étoile * (nom du morceau) dans le modèle de « %s »."
 
 #: packerform.pas:740
 msgid "Info"
@@ -375,7 +375,7 @@ msgstr "Lecture des tags"
 
 #: udankfenster.pas:110
 msgid "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!"
-msgstr "Et sinon, c'est tout à fait normal. Bon mix !"
+msgstr "Et sinon, c’est tout à fait normal. Bon mix !"
 
 #: packerform.pas:570
 msgid "Unterordner durchsuchen"
@@ -399,7 +399,7 @@ msgstr "Quels noms de pistes vont dans Drums, Bass, Other et Vocals. Ajoutez vos
 
 #: udankfenster.pas:108
 msgid "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht."
-msgstr "Si StemPacker vous fait gagner du temps, un café l'aide à continuer."
+msgstr "Si StemPacker vous fait gagner du temps, un café l’aide à continuer."
 
 #: packerform.pas:770
 msgid "Ziel"
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "prêt"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "prêt, rempli de silence : "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "à côté du fichier master"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "assemblage ..."
+msgid "wird gepackt …"
+msgstr "assemblage en cours …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

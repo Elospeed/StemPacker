@@ -15,17 +15,18 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 - **Künstler und Titel aus dem Ordnernamen:** Aus `Künstler - Titel` werden die Tags Künstler und Titel; die Datei heisst `Künstler - Titel.stem.mp4`.
 - **Mehr als vier Spuren:** Drums, Bass und Vocals werden eigene Stems, alles andere (Guitar, Piano, Keys, Synth, FX …) wird ohne Pegeländerung zu „Other“ gemischt. Mehrere Drum-Spuren (Kick, Snare, Hats …) ergeben zusammen „Drums“. Ohne Master-Datei wird der Master aus allen Spuren gemischt, fehlt ein Stem (z. B. bei einem Instrumental), bleibt seine Spur still. Spurnummern wie `01 Kick` und ein vorangestellter Projektname stören nicht; Klick- und Metronom-Spuren werden weggelassen.
 - **Spurnamen einstellbar:** Mit dem Knopf **Spurnamen …** lassen sich eigene Wörter je Stem ergänzen (Datei `StemPacker-DAW.ini`), z. B. für die Spurnamen der eigenen DAW.
-- **Vorsichtig bei Sonderfällen:** Instrumental-, Acapella- und Karaoke-Dateien neben den Einzelspuren werden nicht doppelt eingemischt; Ordner mit anderen Fassungen (Remix, Radio Edit, Extended …) oder links/rechts geteilten Spuren (`Kick L` + `Kick R`) werden nicht automatisch gepackt. Deutsche Spurnamen (Schlagzeug, Gitarre, Klavier, Gesang, Chor …) werden erkannt, „(Stems)“ am Ende des Ordnernamens gehört nicht zum Titel.
+- **Lieber nicht packen als falsch mischen:** Ein Ordner wird nur gepackt, wenn jede Datei eindeutig ist. Unbekannte Spurnamen, doppelte Spuren (`Bass` + `Bass 2`, Kopien), links/rechts geteilte Spuren, Gruppen- neben Einzelspuren (`Drums` + `Kick`), andere Fassungen (Remix, Radio Edit) oder Sample-, Kit- und Album-Ordner werden übersprungen; der Grund steht im Log. Instrumental und Acapella werden nur neben allen vier Einzelstems akzeptiert (und dann nicht eingemischt). Deutsche Spurnamen (Schlagzeug, Gitarre, Klavier, Gesang, Chor …) werden erkannt, „(Stems)“ am Ende des Ordnernamens gehört nicht zum Titel, ein Unterordner `Stems` oder `Export` bekommt den Namen des Ordners darüber.
 
 ### Behoben
 - Die Frage „Ordner jetzt öffnen?“ am Ende zeigt die Knöpfe jetzt in der eingestellten Sprache (vorher auf Deutsch „Yes/No“).
+- Zähler ohne falsche Mehrzahl („Songs gefunden: 1“ statt „1 Songs gefunden“); Beschriftungen, Knöpfe und Formatauswahl sind so breit wie ihr Text (lange Übersetzungen wurden abgeschnitten); Übersetzungen in allen Sprachen überarbeitet; „Fehlende Stems mit Stille füllen“ statt „still füllen“.
 
 ### Unverändert
 - Alles, was bisher erkannt wurde (`Song_drums`, `Song (A)`, `Song_1` …), und „Ordner und Muster selbst einstellen“ funktionieren genau wie in 0.4. Die DAW-Erkennung springt nur ein, wenn sonst nichts gefunden wird.
 
 ### Entwicklung
 - Neue Unit `src/packdaw.pas` (Erkennung und Zuordnung), `TPackSong` mit weiteren Dateien pro Stem, Künstler und Titel; `BuildPackArgs` mischt mehrere Dateien mit `amix normalize=0`.
-- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, Tontest mit Nulltest).
+- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, über 130 reale Ordner-Fälle in `faelle.txt`, Tontest mit Nulltest).
 
 ---
 

@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Indica una carpeta de salida (o elige «junto al archivo máster»)."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Selecciona ffmpeg.exe en la siguiente ventana (p. ej. de StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Cancelando ..."
+msgid "Breche ab …"
+msgstr "Cancelando …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -127,7 +127,7 @@ msgstr "Patrones propios"
 
 #: packerform.pas:1071
 msgid "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d."
-msgstr "Reconocido: exportación DAW (una carpeta por canción), canciones: %d."
+msgstr "Reconocido: exportación DAW, canciones: %d."
 
 #: packerform.pas:972
 msgid "Erkannt: „%s“ … „%s“, %s."
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Color del stem en Traktor (clic para cambiar)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Rellenar stems que faltan con silencio"
 
 #: packerform.pas:1646
@@ -175,7 +175,7 @@ msgstr "Si falta un stem, se usa una pista en silencio en lugar de omitir la can
 
 #: packerform.pas:1715
 msgid "Fertig: %d, Fehler: %d, übersprungen: %d."
-msgstr "Terminados: %d, errores: %d, omitidos: %d."
+msgstr "Terminadas: %d, errores: %d, omitidas: %d."
 
 #: packerform.pas:643
 msgid "Format:"
@@ -303,7 +303,7 @@ msgstr "Ajusta carpetas y patrones y luego «Buscar canciones»."
 
 #: packerform.pas:526
 msgid "Ordner und Muster selbst einstellen"
-msgstr "Ajustar carpetas y patrones yo mismo"
+msgstr "Ajustar carpetas y patrones manualmente"
 
 #: packerform.pas:433 packerform.pas:1977
 msgid "Ordner wählen"
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "listo"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "listo, relleno con silencio: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "junto al archivo máster"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "empaquetando ..."
+msgid "wird gepackt …"
+msgstr "empaquetando …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

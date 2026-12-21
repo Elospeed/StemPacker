@@ -23,14 +23,17 @@
          "Bass Guitar" -> Bass (Gruppe "bass guitar" ist länger)
          "Synth Bass"  -> Bass (steht rechts)
          "01 Kick 2"   -> Drums (Nummern zählen nicht)
-       Master-Wörter und Wörter mit ~ davor sind "schwach": sie gelten nur,
-       wenn kein anderes Wort passt ("Drum Mix" -> Drums, "Mix" -> Master).
-       Unbekannte Namen kommen zu Other (einstellbar).
-    4. Ein Ordner gilt als Song, wenn mindestens zwei verschiedene Stems
-       darin vorkommen und es nicht mehr unbekannte als bekannte Dateien
-       gibt (sonst wäre z. B. ein Album-Ordner ein "Song"). Bekannt heisst:
-       das Spurwort steht am Ende ("01 Kick"), nicht mitten drin
-       ("Bass Lover" ist ein Songtitel, kein Bass).
+       Wörter mit ~ davor sind "schwach": sie gelten nur, wenn kein
+       anderes Wort passt ("Vocal FX" -> Vocals, "FX" -> Other).
+       STRENG: jedes Wort muss erklärt sein. "Bass Lover", "Bass v2" oder
+       "Drums of War" sind unbekannt. Namen nur aus Master-Wörtern
+       ("Master v2", "Stereo Out", "Mix") oder mit dem Songtitel sind
+       Master-Kandidaten.
+    4. Ein Ordner gilt nur als Song, wenn alles eindeutig ist: keine
+       unbekannte Datei (einstellbar), mindestens drei Stems, keine
+       doppelte oder geteilte Spur, keine Sammelspur neben Einzelspuren
+       (Liste der Gründe bei FindDawSongs). Lieber nicht erkennen als
+       falsch mischen; der Grund steht im Log.
     5. Gleicher Name in mehreren Formaten (Drums.wav + Drums.mp3): nur eine
        Datei zählt (verlustfrei vor verlustbehaftet), sonst wäre der Stem
        doppelt so laut.
@@ -57,7 +60,8 @@
     eingebauten Wortlisten. Abschnitte [Drums] [Bass] [Other] [Vocals]
     [Master] [Ignorieren], je Schlüssel Woerter=wort1, wort2, zwei woerter.
     Ein Wort aus der Datei gewinnt gegen ein eingebautes Wort mit gleichem
-    Text in einer anderen Liste. [Einstellungen] Unbekannt=Other oder
+    Text in einer anderen Liste. [Einstellungen] Unbekannt=Ueberspringen
+    (Standard: Ordner nicht packen), Unbekannt=Other oder
     Unbekannt=Ignorieren. Fehlt die Datei, legt WriteDawTemplate eine leere
     Vorlage mit Erklärung an.
 
@@ -71,7 +75,9 @@
     0.5  (21.12.2026)  Erste Version; nach zweiter Prüfung: Summen,
                        Fassungen, Ignorieren überall, L/R-Paare, deutsche
                        Spurnamen, schwache Synth/FX-Wörter, Trennzeichen
-                       NBSP und U+2010..U+201F
+                       NBSP und U+2010..U+201F; nach dritter Prüfung
+                       streng: jedes Wort erklärt, Doppel-, Sammel- und
+                       Bus-Spuren, Unterordner, Kopien -> überspringen
   ============================================================================ }
 unit packdaw;
 
@@ -97,6 +103,10 @@ const
   DW_GENERIC  = 4;         // Unterordner ohne eigenen Namen: Stems, Export, Audio ...
 
 type
+  { Unbekannte Spurnamen: Ordner überspringen (Standard), zu Other mischen
+    oder die Datei weglassen }
+  TDawUnknown = (dumSkip, dumOther, dumIgnore);
+
   { Wortlisten: Rolle 0 = Master, 1..4 = Drums, Bass, Other, Vocals;
     dazu die Liste der Wörter, die ignoriert werden }
   TDawConfig = class
@@ -110,7 +120,7 @@ type
     procedure AddWords(List: TStringList; const CSV: string; UserWords: Boolean);
     procedure RemoveEverywhere(const W: string; Keep: TStringList);
   public
-    UnknownToOther: Boolean;                           // unbekannte Namen -> Other (sonst ignorieren)
+    UnknownMode: TDawUnknown;                          // was mit unbekannten Namen passiert
     constructor Create;                                // mit eingebauten Wortlisten
     destructor Destroy; override;
     { Ergänzungen aus StemPacker-DAW.ini laden (fehlt sie: nichts tun) }
@@ -123,7 +133,7 @@ type
     { Wie Classify; AtEnd = das Wort steht am Ende des Namens ("Drums",
       "01 Kick 2") und nicht mitten drin ("Drum Solo", "Bass Lover").
       Nur solche Treffer machen einen Ordner zum Song-Ordner. }
-    function ClassifyEx(const BaseName, Prefix, Folder: string; out AtEnd: Boolean): Integer;
+    function ClassifyEx(const BaseName, Prefix, Folder: string; out Clean: string): Integer;
     { Ist der (normalisierte) Text genau ein Spurname aus einer Liste,
       höchstens mit Nummern/Zusätzen am Ende? "drums", "bass guitar 2" ja,
       "deep bass" nein. }
@@ -234,6 +244,12 @@ const
     weggelassen }
   TAIL_WORDS = ' l r left right in out top bottom bot dbl double di amp mono ' +
                'st take tk print wet dry final ';
+
+  { Wörter, aus denen ein Master-Name bestehen darf ("Master v2",
+    "Stereo Out", "Full Mix 24bit", "Song - Main") }
+  MASTER_TOKENS = ' master mastered mstr mix mixdown fullmix full main stereo ' +
+                  'out output print final premaster pre bounce bounced song ' +
+                  'track original 2bus bus buss limited unlimited version hq ';
 
   { Formate in Vorrangreihenfolge (gleiche Datei in mehreren Formaten) }
   EXT_ORDER = '.wav;.wave;.w64;.flac;.aif;.aiff;.wv;.m4a;.ogg;.opus;.mp3';
@@ -387,6 +403,21 @@ begin
   end;
 end;
 
+{ Zusatz bei Master-Namen: Zahl, "v2", "24bit", "48k", "44khz" }
+function IsMasterExtra(const W: string): Boolean;
+var
+  k: Integer;
+  T: string;
+begin
+  if IsNumber(W) then Exit(True);
+  if (Length(W) >= 2) and (W[1] = 'v') and IsNumber(Copy(W, 2, MaxInt)) then Exit(True);
+  k := 1;
+  while (k <= Length(W)) and (W[k] in ['0'..'9']) do Inc(k);
+  if k = 1 then Exit(False);
+  T := Copy(W, k, MaxInt);
+  Result := (T = 'bit') or (T = 'k') or (T = 'khz');
+end;
+
 { Nummern und kurze Zusätze am Ende weglassen, ein Wort bleibt }
 procedure StripTailWords(Toks: TStringList);
 begin
@@ -409,7 +440,7 @@ begin
   FVersion := TStringList.Create;
   FCopy := TStringList.Create;
   for r := DW_BOUNCE to DW_GENERIC do FExtra[r] := TStringList.Create;
-  UnknownToOther := True;
+  UnknownMode := dumSkip;
   AddWords(FWords[0], DEF_MASTER, False);
   AddWords(FWords[1], DEF_DRUMS, False);
   AddWords(FWords[2], DEF_BASS, False);
@@ -509,8 +540,10 @@ begin
     for r := 0 to ROLE_COUNT - 1 do
       AddWords(FWords[r], Ini.ReadString(SECTIONS[r], 'Woerter', ''), True);
     AddWords(FIgnore, Ini.ReadString('Ignorieren', 'Woerter', ''), True);
-    V := LowerCase(Trim(Ini.ReadString('Einstellungen', 'Unbekannt', 'Other')));
-    UnknownToOther := Pos('ignor', V) <> 1;
+    V := LowerCase(Trim(Ini.ReadString('Einstellungen', 'Unbekannt', '')));
+    if Pos('other', V) = 1 then UnknownMode := dumOther
+    else if Pos('ignor', V) = 1 then UnknownMode := dumIgnore
+    else if V <> '' then UnknownMode := dumSkip;
   finally
     Ini.Free;
   end;
@@ -520,25 +553,41 @@ end;
   Siehe Kopf der Unit, Schritt 2 und 3. Rückgabe: Rolle 0..4, DAW_IGNORE,
   DAW_SUM, DAW_VERSION oder DAW_UNKNOWN. }
 function TDawConfig.Classify(const BaseName, Prefix, Folder: string): Integer;
-var AtEnd: Boolean;
+var Clean: string;
 begin
-  Result := ClassifyEx(BaseName, Prefix, Folder, AtEnd);
+  Result := ClassifyEx(BaseName, Prefix, Folder, Clean);
 end;
 
-function TDawConfig.ClassifyEx(const BaseName, Prefix, Folder: string; out AtEnd: Boolean): Integer;
+{ TDawConfig.ClassifyEx
+  Streng: jedes Wort des bereinigten Namens muss durch ein Spurwort erklärt
+  sein, sonst DAW_UNKNOWN (und der Ordner wird nicht automatisch gepackt).
+  Ablauf:
+    1. Name = Ordnername oder Projektname -> Master.
+    2. Projektname, Ordnername und Spurnummern vorne weglassen.
+       Clean = was übrig bleibt (für L/R- und Doppel-Prüfung).
+    3. Ignorieren / Summe / Kopie: Wort irgendwo im Namen genügt.
+    4. Zusätze und Nummern am Ende weglassen ("Kick In", "Vox Dbl 2").
+    5. Nur Master-Wörter ("Master", "Mix v2", "Stereo Out") -> Master.
+    6. Spurwörter suchen: das rechte/längste starke Wort bestimmt die
+       Rolle, schwache (~) nur ohne starkes. Bleibt ein Wort unerklärt
+       ("Bass Lover", "Drums of War", "Bass v2"), ist die Datei unbekannt.
+    7. Unbekannt mit Fassungswort (Remix, Radio Edit ...) -> DAW_VERSION. }
+function TDawConfig.ClassifyEx(const BaseName, Prefix, Folder: string; out Clean: string): Integer;
 var
   Toks, PToks: TStringList;
   Name: string;
   BestEnd, BestLen, BestRole: Integer;                 // beste starke Fundstelle
   WEnd, WLen, WRole: Integer;                          // beste schwache Fundstelle
+  Covered: array of Boolean;                           // Wort ist durch ein Spurwort erklärt
 
   procedure Split(const S: string; L: TStringList);
   begin
     SplitWords(S, L);
   end;
 
-  { Wortgruppe P (normalisiert, mit Leerzeichen) in Toks suchen; für jede
-    Fundstelle merken, ob sie besser ist (weiter rechts, dann länger) }
+  { Wortgruppe (normalisiert) in Toks suchen; jede Fundstelle markiert
+    ihre Wörter als erklärt und wird gemerkt, wenn sie besser ist (weiter
+    rechts, dann länger) }
   procedure Try1(const Entry: string; Role: Integer);
   var
     P: TStringList;
@@ -551,19 +600,13 @@ var
     try
       if Weak then Split(Copy(Entry, 2, MaxInt), P) else Split(Entry, P);
       if P.Count = 0 then Exit;
-      if Role = 0 then
-      begin
-        Weak := True;                                  // Master-Wörter sind immer schwach
-        { und gelten nur für den ganzen Namen: "Mix", "Full Mix", aber
-          nicht "Love Song" oder "Original Mix" (Promo-Fassungen) }
-        if P.Count <> Toks.Count then Exit;
-      end;
       for s := 0 to Toks.Count - P.Count do
       begin
         Ok := True;
         for k := 0 to P.Count - 1 do
           if Toks[s + k] <> P[k] then begin Ok := False; Break; end;
         if not Ok then Continue;
+        for k := 0 to P.Count - 1 do Covered[s + k] := True;
         E := s + P.Count - 1;                           // Index des letzten Worts
         if Weak then
         begin
@@ -582,10 +625,38 @@ var
     end;
   end;
 
+  { Alle Wörter sind Master-Wörter (mindestens eines ist keine Zahl) oder
+    der ganze Name steht in der Master-Liste }
+  function MasterOnly: Boolean;
+  var
+    k: Integer;
+    W, J: string;
+    Real: Boolean;
+  begin
+    J := '';
+    for k := 0 to Toks.Count - 1 do
+    begin
+      if J <> '' then J := J + ' ';
+      J := J + Toks[k];
+    end;
+    if (FWords[0].IndexOf(J) >= 0) or (FWords[0].IndexOf('~' + J) >= 0) then Exit(True);
+    Real := False;
+    for k := 0 to Toks.Count - 1 do
+    begin
+      W := Toks[k];
+      if IsMasterExtra(W) then Continue;
+      if Pos(' ' + W + ' ', MASTER_TOKENS) > 0 then
+        Real := True
+      else
+        Exit(False);
+    end;
+    Result := Real;
+  end;
+
 var
   r, i: Integer;
 begin
-  AtEnd := True;
+  Clean := '';
   Name := DawNormalize(BaseName);
   { Datei heisst wie der Ordner oder genau wie der gemeinsame Anfang aller
     Dateien (Projektname, z. B. "MyProj" neben "MyProj Drums") -> Master }
@@ -610,32 +681,35 @@ begin
         if Toks[i] <> PToks[i] then begin PToks.Clear; Break; end;
       for i := 1 to PToks.Count do Toks.Delete(0);
     end;
+    { Spurnummern vorne ("01 Kick", "3-Bass") }
+    while (Toks.Count > 1) and IsNumber(Toks[0]) do Toks.Delete(0);
     if Toks.Count = 0 then Exit(DAW_UNKNOWN);
-    { Ignorier- und Summen-Wörter gelten überall im Namen und vor dem
-      Weglassen der Zusätze ("Count In", "Guide Vocal", "Instrumental") }
+    for i := 0 to Toks.Count - 1 do
+    begin
+      if Clean <> '' then Clean := Clean + ' ';
+      Clean := Clean + Toks[i];
+    end;
+    { Ignorier-, Summen- und Kopie-Wörter gelten überall im Namen und vor
+      dem Weglassen der Zusätze ("Count In", "Guide Vocal", "Instrumental") }
     if HasPhrase(Toks, FIgnore) then Exit(DAW_IGNORE);
     if HasPhrase(Toks, FSum) then Exit(DAW_SUM);
-    if HasPhrase(Toks, FCopy) then Exit(DAW_VERSION); // Kopie einer Spur
+    if HasPhrase(Toks, FCopy) then Exit(DAW_VERSION);
     { Spurnummern und kurze Zusätze am Ende weg ("Kick 2", "Drums#01",
       "Snare Top", "OH L"), ein Wort bleibt }
     StripTailWords(Toks);
+    if MasterOnly then Exit(0);
 
+    SetLength(Covered, Toks.Count);
+    for i := 0 to Toks.Count - 1 do Covered[i] := False;
     BestEnd := -1; BestLen := 0; BestRole := DAW_UNKNOWN;
     WEnd := -1; WLen := 0; WRole := DAW_UNKNOWN;
-    for r := 0 to ROLE_COUNT - 1 do
+    for r := 1 to ROLE_COUNT - 1 do
       for i := 0 to FWords[r].Count - 1 do
         Try1(FWords[r][i], r);
-    if BestRole <> DAW_UNKNOWN then
-    begin
-      Result := BestRole;
-      { "Drum Mix", "Drums Returns": Spurwort vorne, Zusatz am Ende }
-      AtEnd := (BestEnd = Toks.Count - 1) or (WEnd = Toks.Count - 1);
-    end
-    else
-    begin
-      Result := WRole;
-      AtEnd := WEnd = Toks.Count - 1;
-    end;
+    if BestRole <> DAW_UNKNOWN then Result := BestRole else Result := WRole;
+    { jedes Wort muss erklärt sein }
+    for i := 0 to Toks.Count - 1 do
+      if not Covered[i] then begin Result := DAW_UNKNOWN; Break; end;
     { unbekannt, aber "Remix", "Radio Edit" ...: andere Fassung }
     if (Result = DAW_UNKNOWN) and HasPhrase(Toks, FVersion) then
       Result := DAW_VERSION;
@@ -739,56 +813,91 @@ begin
   end;
 end;
 
+{ FindDawSongs
+  Sucht unter Folder alle Song-Ordner eines DAW-Exports. Grundsatz: lieber
+  einen Ordner nicht erkennen als falsche Spuren mischen. Ein Ordner wird
+  übersprungen (und im Log genannt), wenn
+    - er Unterordner mit Audiodateien hat (Teile des Songs lägen woanders),
+    - eine Datei unbekannt ist, nach Kopie oder anderer Fassung aussieht,
+    - eine Spur links/rechts oder dry/wet geteilt ist,
+    - dieselbe Spur zweimal da ist ("Bass" und "Bass 2", "Vox" + "Vox Dbl"),
+    - eine Sammelspur neben Einzelspuren liegt ("Drums" + "Kick",
+      "Vocals" + "Lead Vox", Bus-Spuren),
+    - Instrumental/Acapella da sind, aber nicht alle vier Stems,
+    - weniger als drei Stems da sind (ohne "Künstler - Titel" und ohne
+      Master: weniger als vier),
+    - der Ordnername nach Samples/Kit/Album klingt oder alle Spuren am Ende
+      nummeriert sind (Sample-Ordner). }
 function FindDawSongs(const Folder: string; Cfg: TDawConfig; Songs: TList;
   Log: TStrings): Integer;
 const
   ROLE_NAMES: array[0..ROLE_COUNT - 1] of string = ('Master', 'Drums', 'Bass', 'Other', 'Vocals');
+  { Sammelnamen pro Rolle: dürfen nicht neben Einzelteilen derselben Rolle
+    liegen (sonst wäre der Inhalt doppelt). "Other" ist kein Sammelname
+    (bei Bitwig der Rest neben Guitar und Piano). }
+  GROUP_NAMES = '|drums|drum|drumkit|drum kit|kit|beat|beats|drum bus|drum buss|drum loop|' +
+                'percussion|percussions|perc|bass bus|bass buss|vocals|vocal|vox|voices|' +
+                'vocal bus|vocals bus|music|instruments|instrument|guitars|';
+  NEUTRAL_NAMES = '|other|others|returns|return|reverb|delay|sends|fx|sfx|effects|';
 var
   Names, Paths: TStringList;          // alle Audiodateien (relativ / voll)
   Dirs: TStringList;                  // Unterordner (relativ) -> Index-Liste
-  Root, Dir, DirName, NormDir, Prefix, Key, Txt: string;
-  Files, Norms: TStringList;          // Dateien eines Ordners (voll) / normalisierte Namen
+  Root, Dir, DirName, NormDir, Prefix, Key, Txt, Why: string;
+  Files, Norms, Cleans: TStringList;  // Dateien eines Ordners (voll) / normalisiert / bereinigt
   Roles: array of Integer;
-  d, i, j, r, Known, Unknown, Distinct: Integer;
+  d, i, j, r, Distinct, NMaster, NSum, NNumbered, NStems: Integer;
   Seen: array[1..ROLE_COUNT - 1] of Boolean;
+  HasGroup, HasPart, HasBus: array[1..ROLE_COUNT - 1] of Boolean;
+  RoleFiles: array[1..ROLE_COUNT - 1] of Integer;
+  Numbered: Boolean;                  // Spurname endet nur auf eine Nummer
   S: TPackSong;
   Masters: TStringList;
   Seen2: TStringList;                 // Dateiname (klein) -> Index in Files, sortiert
-  Same: TStringList;                  // bereinigte Namen, um Sample-Ordner zu erkennen
-  Artist, Title: string;
-  AtEnd: Boolean;                     // Spurwort am Ende des Dateinamens
-  NMaster: Integer;                   // Master-Kandidaten im Ordner
-  Dup: Boolean;                       // zwei Dateien mit gleichem Namen bis auf die Nummer
-  Version: Boolean;                   // eine Datei ist eine andere Fassung (Remix ...)
-  Pair: string;                       // Name einer links/rechts geteilten Spur
-  SortedNorms: TStringList;           // Norms sortiert, für schnelles Suchen
-  NormTitle, Why: string;             // Titel normalisiert / Grund fürs Überspringen
-  DupGroups: Integer;                 // Anzahl Namen, die mehrfach mit Nummer vorkommen
-  HasBus: array[1..ROLE_COUNT - 1] of Boolean;   // Rolle hat eine Gruppen-/Bus-Spur
-  RoleFiles: array[1..ROLE_COUNT - 1] of Integer; // Dateien pro Rolle
-  DrumWhole, DrumPart: Boolean;       // "Drums" und einzelne Teile ("Kick") zugleich
+  Same: TStringList;                  // Spurname ohne Zusätze -> schon gesehen
+  Sorted: TStringList;                // Cleans sortiert, für schnelles Suchen
+  Done: TStringList;                  // SubDir+Name der schon gefundenen Songs
+  Artist, Title, NormTitle, NormName, Base: string;
 
-  { Gibt es zu einer Datei "x l"/"x left"/"x dry" die Gegenseite
-    "x r"/"x right"/"x wet"? Ergebnis: der Name ohne Seite, sonst '' }
-  function LeftRightPair: string;
+  { Name aus Wörtern ohne Zusätze und Nummern am Ende }
+  function TailLess(const N: string): string;
+  var
+    T: TStringList;
+    k: Integer;
+  begin
+    T := TStringList.Create;
+    try
+      SplitWords(N, T);
+      StripTailWords(T);
+      Result := '';
+      for k := 0 to T.Count - 1 do
+      begin
+        if Result <> '' then Result := Result + ' ';
+        Result := Result + T[k];
+      end;
+    finally
+      T.Free;
+    end;
+  end;
+
+  { Gibt es zu "x l"/"x left"/"x dry" die Gegenseite? Ergebnis: x, sonst '' }
+  function SplitPair: string;
   const
     SIDES: array[0..2, 0..1] of string = ((' l', ' r'), (' left', ' right'), (' dry', ' wet'));
   var
     a, b: Integer;
-    N, Base: string;
+    N: string;
   begin
     Result := '';
-    SortedNorms.Clear;
-    SortedNorms.AddStrings(Norms);                     // sortiert: IndexOf ist schnell
-    for a := 0 to Norms.Count - 1 do
+    for a := 0 to Cleans.Count - 1 do
     begin
-      N := Norms[a];
+      N := DawStripTail(Cleans[a]);
       for b := 0 to High(SIDES) do
         if (Length(N) > Length(SIDES[b, 0])) and
            (Copy(N, Length(N) - Length(SIDES[b, 0]) + 1, MaxInt) = SIDES[b, 0]) then
         begin
-          Base := Copy(N, 1, Length(N) - Length(SIDES[b, 0]));
-          if SortedNorms.IndexOf(Base + SIDES[b, 1]) >= 0 then Exit(Base);
+          Result := Copy(N, 1, Length(N) - Length(SIDES[b, 0]));
+          if (Sorted.IndexOf(Result + SIDES[b, 1]) >= 0) then Exit;
+          Result := '';
         end;
     end;
   end;
@@ -807,10 +916,53 @@ var
     Result := (k < Length(T) - 1) and (k > 1) and (T[k] = '(') and (T[k - 1] = ' ');
   end;
 
-  { Enthält der normalisierte Name N die Wortfolge W (ganze Wörter)? }
-  function ContainsWords(const N, W: string): Boolean;
+  { Liegt unter Dir (relativ) noch ein Ordner mit Audiodateien? }
+  function HasAudioSubDir(const ADir: string): Boolean;
+  var k: Integer;
   begin
-    Result := (W <> '') and (Pos(' ' + W + ' ', ' ' + N + ' ') > 0);
+    Result := False;
+    k := Dirs.IndexOf(ADir);
+    if k < 0 then Exit;
+    while (k < Dirs.Count) and (Dirs[k] = ADir) do Inc(k);
+    Result := (k < Dirs.Count) and (Copy(Dirs[k], 1, Length(ADir)) = ADir);
+  end;
+
+  { Normalisierter Name besteht aus dem Songtitel (oder Ordnernamen) und
+    sonst nur Master-Wörtern: "Titel", "Titel (Master)", "Titel v2" }
+  function IsTitleFile(const N: string): Boolean;
+  var
+    k: Integer;
+    Rest: string;
+  begin
+    Result := False;
+    if N = '' then Exit;
+    if (N = NormDir) or (N = NormName) or ((NormTitle <> '') and (N = NormTitle)) then Exit(True);
+    for k := 0 to 2 do
+    begin
+      case k of
+        0: Rest := NormDir;
+        1: Rest := NormName;
+        else Rest := NormTitle;
+      end;
+      if (Rest = '') or (Pos(' ' + Rest + ' ', ' ' + N + ' ') = 0) then Continue;
+      Rest := Trim(StringReplace(' ' + N + ' ', ' ' + Rest + ' ', ' ', []));
+      if (Rest = '') or (Cfg.ClassifyEx(Rest, '', '', Txt) = 0) then Exit(True);
+    end;
+  end;
+
+  { Liste sortiert, Gross/Klein genau (Schlüssel sind schon klein) }
+  procedure PrepSorted(L: TStringList);
+  begin
+    L.CaseSensitive := True;
+    L.UseLocale := False;
+    L.Sorted := True;
+    L.Duplicates := dupAccept;
+  end;
+
+  procedure Skip(const Reason: string);
+  begin
+    if Log <> nil then
+      Log.Add(Format('  %s: %s, Ordner wird übersprungen', [DirName, Reason]));
   end;
 
 begin
@@ -822,29 +974,30 @@ begin
   Dirs := TStringList.Create;
   Files := TStringList.Create;
   Norms := TStringList.Create;
+  Cleans := TStringList.Create;
   Masters := TStringList.Create;
   Seen2 := TStringList.Create;
-  Seen2.CaseSensitive := True;                         // Schlüssel sind schon klein
-  Seen2.UseLocale := False;
-  Seen2.Sorted := True;
   Same := TStringList.Create;
-  Same.CaseSensitive := True;
-  Same.UseLocale := False;
-  Same.Sorted := True;
-  SortedNorms := TStringList.Create;
-  SortedNorms.CaseSensitive := True;
-  SortedNorms.UseLocale := False;
-  SortedNorms.Sorted := True;
-  SortedNorms.Duplicates := dupAccept;
+  Sorted := TStringList.Create;
+  Done := TStringList.Create;
+  PrepSorted(Seen2);                                   // Schlüssel sind schon normalisiert
+  PrepSorted(Same);
+  PrepSorted(Sorted);
+  PrepSorted(Done);
   try
     ListAudio(Root, True, Names, Paths);
-    { nach Ordner gruppieren (Objects = Index in Names) }
+    { nach Ordner gruppieren (Objects = Index in Names); Reste von
+      Mac-ZIPs (__MACOSX, ._Datei) auslassen }
     Dirs.CaseSensitive := True;                        // Pfade genau so, wie gelistet
     Dirs.UseLocale := False;
     Dirs.Sorted := True;
     Dirs.Duplicates := dupAccept;
     for i := 0 to Names.Count - 1 do
+    begin
+      if Pos('__MACOSX', Names[i]) > 0 then Continue;
+      if Copy(ExtractFileName(Names[i]), 1, 2) = '._' then Continue;
       Dirs.AddObject(ExtractFilePath(Names[i]), TObject(PtrInt(i)));
+    end;
 
     d := 0;
     while d < Dirs.Count do
@@ -859,12 +1012,9 @@ begin
       begin
         i := PtrInt(Dirs.Objects[d]);
         Key := UTF8LowerCase(ExtractFileNameOnly(Names[i]));
-        j := Seen2.IndexOf(Key);                       // sortiert: schnell auch bei vielen Dateien
+        j := Seen2.IndexOf(Key);
         if j < 0 then
-        begin
-          Seen2.AddObject(Key, TObject(PtrInt(Files.Add(Paths[i]))));
-          Norms.Add(Key);
-        end
+          Seen2.AddObject(Key, TObject(PtrInt(Files.Add(Paths[i]))))
         else
         begin
           j := PtrInt(Seen2.Objects[j]);
@@ -873,222 +1023,255 @@ begin
         Inc(d);
       end;
 
-      { Ordnername (beim gezogenen Ordner selbst: dessen Name) }
+      { 1. Ordnername (beim gezogenen Ordner selbst: dessen Name) }
       if Dir = '' then
         DirName := ExtractFileName(ExcludeTrailingPathDelimiter(Folder))
       else
         DirName := ExtractFileName(ExcludeTrailingPathDelimiter(Dir));
       if DirName = '' then Continue;                   // Laufwerkswurzel (D:\) ist kein Song
       NormDir := DawNormalize(DirName);
-      { Unterordner ohne eigenen Namen ("Künstler - Titel\Stems"): Name,
-        Künstler und Titel kommen vom Ordner darüber }
-      if Cfg.IsExactly(DawStripTail(NormDir), DW_GENERIC) then
+      { Unterordner ohne eigenen Namen ("Künstler - Titel\Stems", "Export",
+        Datum/Uhrzeit): Name, Künstler und Titel vom Ordner darüber }
+      if Dir = '' then
+        Base := ExcludeTrailingPathDelimiter(Folder)
+      else
+        Base := ExcludeTrailingPathDelimiter(Root + Dir);
+      for j := 1 to 3 do                               // höchstens drei Ebenen hinauf
       begin
-        if Dir = '' then
-          Txt := ExtractFileName(ExtractFileDir(ExcludeTrailingPathDelimiter(Folder)))
-        else
-          Txt := ExtractFileName(ExtractFileDir(ExcludeTrailingPathDelimiter(Root + Dir)));
-        if Txt <> '' then DirName := Txt;
+        Txt := DawStripTail(DawNormalize(ExtractFileName(Base)));
+        if not (Cfg.IsExactly(Txt, DW_GENERIC) or IsNumber(StringReplace(Txt, ' ', '', [rfReplaceAll])) or
+                ((Pos(' ', Txt) = LastDelimiter(' ', Txt)) and Cfg.Has(Txt, DW_GENERIC))) then Break;
+        Base := ExtractFileDir(Base);
+        if ExtractFileName(Base) = '' then Break;      // Laufwerkswurzel
+        DirName := ExtractFileName(Base);
       end;
-      { Sample-, Kit- und Album-Ordner sind keine Songs }
+      NormDir := DawNormalize(ExtractFileName(ExcludeTrailingPathDelimiter(Root + Dir)));
+      if HasAudioSubDir(Dir) then
+      begin
+        Skip('enthält Unterordner mit Audiodateien');
+        Continue;
+      end;
       if Cfg.Has(DawNormalize(DirName), DW_FOLDER) then
       begin
-        if Log <> nil then
-          Log.Add(Format('  %s: Ordnername klingt nach Samples/Album, wird übersprungen', [DirName]));
+        Skip('Name klingt nach Samples/Kit/Album');
         Continue;
       end;
-      for i := 0 to Norms.Count - 1 do
-        Norms[i] := DawNormalize(ExtractFileNameOnly(Files[i]));
-      { links/rechts geteilte Mono-Spuren ("Kick L", "Kick R") würden zu
-        Mono zusammengemischt: solche Ordner nicht automatisch packen }
-      Pair := LeftRightPair;
-      if Pair <> '' then
-      begin
-        if Log <> nil then
-          Log.Add(Format('  %s: Spur „%s“ ist geteilt (links/rechts oder dry/wet), Ordner wird übersprungen',
-            [DirName, Pair]));
-        Continue;
-      end;
-      { Kopie einer Datei ("Drums (1)" vom Herunterladen) wäre doppelt laut }
-      Why := '';
-      for i := 0 to Files.Count - 1 do
-        if CopyNumber(ExtractFileNameOnly(Files[i])) then
-          Why := ExtractFileName(Files[i]);
-      if Why <> '' then
-      begin
-        if Log <> nil then
-          Log.Add(Format('  %s: %s sieht nach einer Kopie aus, Ordner wird übersprungen', [DirName, Why]));
-        Continue;
-      end;
+      NormName := DawNormalize(DirName);
       SplitArtistTitle(DirName, Artist, Title);
       if IsNumber(DawNormalize(Artist)) then Artist := ''; // "01 - Intro": keine Künstlerangabe
       NormTitle := DawNormalize(Title);
-      if Length(NormTitle) < 3 then NormTitle := '';   // "A - B": zu kurz zum Vergleichen
-      Prefix := CommonPrefix(Norms);
-      { Ist der gemeinsame Anfang selbst ein Spurname ("drums" neben
-        "drums 2", "bass" neben "bass guitar"), ist er kein Projektname.
-        "Deep Bass" oder "Synth Wave" bleiben Projektnamen. }
-      if (Prefix <> '') and Cfg.IsTrackName(Prefix) then Prefix := '';
+      if Length(NormTitle) < 3 then NormTitle := '';    // "A - B": zu kurz zum Vergleichen
 
-      { jede Datei zuordnen }
-      SetLength(Roles, Files.Count);
-      Known := 0; Unknown := 0; Distinct := 0;
-      for r := 1 to ROLE_COUNT - 1 do Seen[r] := False;
-      NMaster := 0;
-      Dup := False;
-      DupGroups := 0;
-      Version := False;
-      Same.Clear;
-      for r := 1 to ROLE_COUNT - 1 do begin HasBus[r] := False; RoleFiles[r] := 0; end;
-      DrumWhole := False; DrumPart := False;
-      for i := 0 to Files.Count - 1 do
-      begin
-        Roles[i] := Cfg.ClassifyEx(ExtractFileNameOnly(Files[i]), Prefix, NormDir, AtEnd);
-        { Unbekannte Datei mit dem Songtitel ("Titel v2", "Titel (Final)")
-          oder "Premaster", "Bounce": ganzer Song, nie zu Other mischen,
-          sondern Master-Kandidat }
-        if (Roles[i] = DAW_UNKNOWN) and
-           (ContainsWords(Norms[i], NormTitle) or Cfg.Has(Norms[i], DW_BOUNCE)) then
-          Roles[i] := 0;
-        { gleicher Name bis auf eine Nummer ("Kick 1", "Kick 2") }
-        Key := DawStripTail(Norms[i]);
-        j := Same.IndexOf(Key);
-        if j >= 0 then
-        begin
-          Dup := True;
-          if Same.Objects[j] = nil then
-          begin
-            Inc(DupGroups);
-            Same.Objects[j] := TObject(PtrInt(1));     // Gruppe nur einmal zählen
-          end;
-        end
-        else
-          Same.Add(Key);
-        { Gruppen-/Bus-Spuren und Schlagzeug als Ganzes neben Einzelteilen }
-        if (Roles[i] >= 1) and (Roles[i] < ROLE_COUNT) then
-        begin
-          Inc(RoleFiles[Roles[i]]);
-          if Cfg.Has(Norms[i], DW_BUS) then HasBus[Roles[i]] := True;
-          if Roles[i] = 1 then
-          begin
-            if Cfg.Has(Norms[i], DW_DRUMPART) then
-              DrumPart := True
-            else if (Key = 'drums') or (Key = 'drum') or (Key = 'drumkit') or
-                    (Key = 'drum kit') or (Key = 'kit') then
-              DrumWhole := True;
-          end;
-        end;
-        if Roles[i] = DAW_VERSION then
-          Version := True
-        else if Roles[i] = 0 then
-        begin
-          Inc(NMaster);
-          if NMaster > 1 then Inc(Unknown);            // zweiter Master: unklar
-        end
-        else if (Roles[i] >= 1) and not AtEnd then
-          Inc(Unknown)                                   // "Bass Lover": zählt nicht als Spurname
-        else if Roles[i] >= 1 then
-        begin
-          Inc(Known);
-          if not Seen[Roles[i]] then begin Seen[Roles[i]] := True; Inc(Distinct); end;
-        end
-        else if Roles[i] = DAW_UNKNOWN then
-          Inc(Unknown);
-      end;
-      { Song nur mit mindestens zwei verschiedenen Stems, nicht mehr
-        unbekannten als bekannten Dateien und ohne andere Fassungen
-        (Promo-Ordner mit Remix, Radio Edit ...) }
-      if (Distinct < 2) or (Unknown > Known) or Version then Continue;
-      { Gruppenspur ("Drum Bus") oder "Drums" neben den Einzelteilen
-        ("Kick", "Snare"): das Schlagzeug wäre doppelt drin }
+      { 2. Kopien vom Herunterladen ("Drums (1)") }
       Why := '';
-      for r := 1 to ROLE_COUNT - 1 do
-        if HasBus[r] and (RoleFiles[r] > 1) then Why := ROLE_NAMES[r];
-      if DrumWhole and DrumPart then Why := ROLE_NAMES[1];
+      for i := 0 to Files.Count - 1 do
+        if CopyNumber(ExtractFileNameOnly(Files[i])) then Why := ExtractFileName(Files[i]);
       if Why <> '' then
       begin
-        if Log <> nil then
-          Log.Add(Format('  %s: %s als Gruppe und als Einzelspuren, Ordner wird übersprungen',
-            [DirName, Why]));
+        Skip(Why + ' sieht nach einer Kopie aus');
         Continue;
       end;
-      { Ordner ohne "Künstler - Titel" und ohne Master: streng, alle vier
-        Stems nötig. Mit "Künstler - Titel" ohne Master: mindestens drei.
-        Mehrere nummerierte Gruppen (Kick 1, Kick 2, Snare 1, Snare 2)
-        sehen nach Samples aus. Sonst wäre ein Sample-Ordner ein Song. }
-      if (NMaster = 0) and (((Artist = '') and ((Distinct < 4) or Dup)) or
-                            ((Artist <> '') and (Distinct < 3))) then Continue;
-      if DupGroups >= 2 then Continue;
 
-      S := TPackSong.Create;
-      S.Name := DirName;
-      if Dir = '' then
-        S.SubDir := ''
-      else
-        S.SubDir := ExtractFilePath(ExcludeTrailingPathDelimiter(Dir));
-      S.Artist := Artist;
-      S.Title := Title;
-      Masters.Clear;
-      { Dateien alphabetisch, damit die Reihenfolge immer gleich ist }
+      { 3. jede Datei zuordnen }
       for i := 0 to Files.Count - 1 do
-        Files.Objects[i] := TObject(PtrInt(Roles[i]));
-      Files.Sort;
+        Norms.Add(DawNormalize(ExtractFileNameOnly(Files[i])));
+      Prefix := CommonPrefix(Norms);
+      { Ist der gemeinsame Anfang selbst ein Spurname ("drums" neben
+        "drums 2"), ist er kein Projektname. "Deep Bass" bleibt Projektname. }
+      if (Prefix <> '') and Cfg.IsTrackName(Prefix) then Prefix := '';
+      SetLength(Roles, Files.Count);
+      Cleans.Clear;
+      Why := '';
       for i := 0 to Files.Count - 1 do
       begin
-        r := PtrInt(Files.Objects[i]);
-        if (r = DAW_UNKNOWN) and Cfg.UnknownToOther then r := 3;
-        if r = 0 then
-          Masters.Add(Files[i])
-        else if r >= 1 then
-          S.AddRoleFile(r, Files[i])
-        else if Log <> nil then
-          Log.Add(Format('  %s: %s wird nicht verwendet', [DirName, ExtractFileName(Files[i])]));
+        if IsTitleFile(Norms[i]) then
+        begin
+          Roles[i] := 0;                               // ganzer Song: Master-Kandidat
+          Cleans.Add('');
+          { Titel ist selbst ein Spurname ("Artist - Voices\Voices.wav"):
+            Master oder Vocals? Nicht raten. }
+          if (NormTitle <> '') and Cfg.IsTrackName(NormTitle) and
+             (Norms[i] = NormTitle) then
+            Why := ExtractFileName(Files[i]) + ' kann Master oder Spur sein';
+        end
+        else
+        begin
+          Roles[i] := Cfg.ClassifyEx(ExtractFileNameOnly(Files[i]), Prefix, NormDir, Txt);
+          Cleans.Add(Txt);
+        end;
+        if (Roles[i] = DAW_UNKNOWN) and not (Cfg.UnknownMode in [dumOther, dumIgnore]) then
+          Why := ExtractFileName(Files[i]) + ' ist kein bekannter Spurname';
+        if Roles[i] = DAW_VERSION then
+          Why := ExtractFileName(Files[i]) + ' ist eine andere Fassung oder Kopie';
+        if (Roles[i] = DAW_UNKNOWN) and (Cfg.UnknownMode = dumOther) then Roles[i] := 3;
+        if (Roles[i] = DAW_UNKNOWN) and (Cfg.UnknownMode = dumIgnore) then Roles[i] := DAW_IGNORE;
       end;
-      { Master: genau eine Datei. Mehrere Kandidaten -> die, die wie der
-        Ordner heisst, sonst die erste; die übrigen nicht verwenden }
-      if Masters.Count > 0 then
+      if Why <> '' then begin Skip(Why); Continue; end;
+
+      { 4. geteilte Spuren (links/rechts, dry/wet) }
+      Sorted.Clear;
+      for i := 0 to Cleans.Count - 1 do Sorted.Add(DawStripTail(Cleans[i]));
+      Txt := SplitPair;
+      if Txt <> '' then
       begin
-        j := 0;
-        for i := 0 to Masters.Count - 1 do
-          if DawNormalize(ExtractFileNameOnly(Masters[i])) = NormDir then begin j := i; Break; end;
-        S.Files[0] := Masters[j];
-        if Log <> nil then
-          for i := 0 to Masters.Count - 1 do
-            if i <> j then
-              Log.Add(Format('  %s: zweiter Master %s wird nicht verwendet',
-                [DirName, ExtractFileName(Masters[i])]));
+        Skip('Spur „' + Txt + '“ ist geteilt (links/rechts oder dry/wet)');
+        Continue;
       end;
-      { Zuordnung als Text: "Other = Guitar + Piano + Other" }
-      Txt := '';
+
+      { 5. zählen: Stems, Master, Summen, Doppel, Sammel- neben Einzelspuren }
+      Distinct := 0; NMaster := 0; NSum := 0; NNumbered := 0; NStems := 0;
       for r := 1 to ROLE_COUNT - 1 do
-        if S.RoleFileCount(r) > 1 then
-        begin
-          if Txt <> '' then Txt := Txt + '; ';
-          Txt := Txt + ROLE_NAMES[r] + ' = ' + ExtractFileNameOnly(S.Files[r]);
-          for i := 0 to S.More[r].Count - 1 do
-            Txt := Txt + ' + ' + ExtractFileNameOnly(S.More[r][i]);
-        end;
-      S.Info := Txt;
-      if Log <> nil then
       begin
-        Txt := '';
-        for r := 0 to ROLE_COUNT - 1 do
-        begin
-          Txt := Txt + ' | ' + ROLE_NAMES[r] + ': ';
-          if S.Files[r] = '' then
-            Txt := Txt + '-'
-          else
-          begin
-            Txt := Txt + ExtractFileName(S.Files[r]);
-            if S.More[r] <> nil then
-              for i := 0 to S.More[r].Count - 1 do
-                Txt := Txt + ' + ' + ExtractFileName(S.More[r][i]);
-          end;
-        end;
-        Log.Add('  ' + DirName + Txt);
+        Seen[r] := False; HasGroup[r] := False; HasPart[r] := False;
+        HasBus[r] := False; RoleFiles[r] := 0;
       end;
-      Songs.Add(S);
-      Inc(Result);
+      Same.Clear;
+      for i := 0 to Files.Count - 1 do
+      begin
+        r := Roles[i];
+        if r = 0 then Inc(NMaster)
+        else if r = DAW_SUM then Inc(NSum)
+        else if r >= 1 then
+        begin
+          Inc(NStems);
+          Inc(RoleFiles[r]);
+          if not Seen[r] then begin Seen[r] := True; Inc(Distinct); end;
+          Base := TailLess(Cleans[i]);                 // "vox dbl 2" -> "vox"
+          { nur eine Nummer am Ende ("bv 2"), kein anderer Zusatz }
+          Numbered := (Base <> Cleans[i]) and (DawStripTail(Cleans[i]) = Base);
+          if Numbered then Inc(NNumbered);
+          { dieselbe Spur zweimal: erlaubt nur als nummerierte Reihe
+            ("BV 1", "BV 2"), nicht "Bass" + "Bass 2" oder "Vox" + "Vox Dbl" }
+          j := Same.IndexOf(Base);
+          if j >= 0 then
+          begin
+            if not Numbered or (Same.Objects[j] = nil) then
+              Why := 'Spur „' + Base + '“ ist mehrfach da';
+          end
+          else if Numbered then
+            Same.AddObject(Base, TObject(PtrInt(1)))
+          else
+            Same.AddObject(Base, nil);
+          if Pos('|' + Base + '|', NEUTRAL_NAMES) > 0 then
+            { Rest und Effekte ("Other", "Returns") zählen weder als
+              Sammel- noch als Einzelspur }
+          else if (Pos('|' + Base + '|', GROUP_NAMES) > 0) or Cfg.Has(Base, DW_BUS) then
+            HasGroup[r] := True
+          else
+            HasPart[r] := True;
+          if Cfg.Has(Base, DW_BUS) then HasBus[r] := True;
+        end;
+      end;
+      if Why <> '' then begin Skip(Why); Continue; end;
+      { Sammelspur neben Einzelteilen derselben Rolle ("Drums" + "Kick",
+        "Vocals" + "Lead Vox"); Bus-Spur neben jeder anderen Spur der Rolle.
+        Zwei Sammelspuren sind erlaubt (Bitwig: Drums und Percussion). }
+      for r := 1 to ROLE_COUNT - 1 do
+        if (HasGroup[r] and HasPart[r]) or (HasBus[r] and (RoleFiles[r] > 1)) then
+          Why := ROLE_NAMES[r] + ' als Sammelspur und als Einzelspuren';
+      if Why <> '' then begin Skip(Why); Continue; end;
+      if (NSum > 0) and (Distinct < 4) then
+      begin
+        Skip('Instrumental/Acapella ohne alle vier Einzelstems');
+        Continue;
+      end;
+      { Mindestzahl der Stems }
+      if (Distinct < 3) or ((Artist = '') and (NMaster = 0) and (Distinct < 4)) then
+      begin
+        if (Distinct >= 2) and (Log <> nil) then
+          Skip(Format('nur %d verschiedene Stems', [Distinct]));
+        Continue;
+      end;
+      { Sample-Ordner: ohne Master sind alle Spuren am Ende nummeriert }
+      if (NMaster = 0) and (NStems > 1) and (NNumbered = NStems) then
+      begin
+        Skip('alle Spuren nummeriert (Sample-Ordner?)');
+        Continue;
+      end;
+
+      { 6. Song anlegen }
+      S := TPackSong.Create;
+      try
+        S.Name := DirName;
+        if Dir = '' then
+          S.SubDir := ''
+        else
+          S.SubDir := ExtractFilePath(ExcludeTrailingPathDelimiter(Dir));
+        { zwei Unterordner mit gleichem Namen ("Stems", "Stems 2"): der
+          zweite würde die Datei des ersten überschreiben }
+        if Done.IndexOf(UTF8LowerCase(S.SubDir + S.Name)) >= 0 then
+        begin
+          Skip('gleicher Songname wie ein anderer Ordner');
+          FreeAndNil(S);
+          Continue;
+        end;
+        Done.Add(UTF8LowerCase(S.SubDir + S.Name));
+        S.Artist := Artist;
+        S.Title := Title;
+        Masters.Clear;
+        { Dateien alphabetisch, damit die Reihenfolge immer gleich ist }
+        for i := 0 to Files.Count - 1 do
+          Files.Objects[i] := TObject(PtrInt(Roles[i]));
+        Files.Sort;
+        for i := 0 to Files.Count - 1 do
+        begin
+          r := PtrInt(Files.Objects[i]);
+          if r = 0 then
+            Masters.Add(Files[i])
+          else if r >= 1 then
+            S.AddRoleFile(r, Files[i])
+          else if Log <> nil then
+            Log.Add(Format('  %s: %s wird nicht verwendet', [DirName, ExtractFileName(Files[i])]));
+        end;
+        { Master: genau eine Datei. Mehrere Kandidaten -> die, die wie der
+          Ordner heisst, sonst die erste; die übrigen nicht verwenden }
+        if Masters.Count > 0 then
+        begin
+          j := 0;
+          for i := 0 to Masters.Count - 1 do
+            if DawNormalize(ExtractFileNameOnly(Masters[i])) = NormDir then begin j := i; Break; end;
+          S.Files[0] := Masters[j];
+          if Log <> nil then
+            for i := 0 to Masters.Count - 1 do
+              if i <> j then
+                Log.Add(Format('  %s: zweiter Master %s wird nicht verwendet',
+                  [DirName, ExtractFileName(Masters[i])]));
+        end;
+        { Zuordnung als Text: "Other = Guitar + Piano + Other" }
+        Txt := '';
+        for r := 1 to ROLE_COUNT - 1 do
+          if S.RoleFileCount(r) > 1 then
+          begin
+            if Txt <> '' then Txt := Txt + '; ';
+            Txt := Txt + ROLE_NAMES[r] + ' = ' + ExtractFileNameOnly(S.Files[r]);
+            for i := 0 to S.More[r].Count - 1 do
+              Txt := Txt + ' + ' + ExtractFileNameOnly(S.More[r][i]);
+          end;
+        S.Info := Txt;
+        if Log <> nil then
+        begin
+          Txt := '';
+          for r := 0 to ROLE_COUNT - 1 do
+          begin
+            Txt := Txt + ' | ' + ROLE_NAMES[r] + ': ';
+            if S.Files[r] = '' then
+              Txt := Txt + '-'
+            else
+            begin
+              Txt := Txt + ExtractFileName(S.Files[r]);
+              if S.More[r] <> nil then
+                for i := 0 to S.More[r].Count - 1 do
+                  Txt := Txt + ' + ' + ExtractFileName(S.More[r][i]);
+            end;
+          end;
+          Log.Add('  ' + DirName + Txt);
+        end;
+        Songs.Add(S);
+        S := nil;
+        Inc(Result);
+      finally
+        S.Free;                                        // nur bei einer Ausnahme noch gesetzt
+      end;
     end;
   finally
     Names.Free;
@@ -1096,10 +1279,12 @@ begin
     Dirs.Free;
     Files.Free;
     Norms.Free;
+    Cleans.Free;
     Masters.Free;
     Seen2.Free;
     Same.Free;
-    SortedNorms.Free;
+    Sorted.Free;
+    Done.Free;
   end;
 end;
 
@@ -1144,8 +1329,9 @@ begin
     L.Add('Woerter=');
     L.Add('');
     L.Add('[Einstellungen]');
-    L.Add('; Unbekannte Spurnamen: Other (zu Other mischen) oder Ignorieren');
-    L.Add('Unbekannt=Other');
+    L.Add('; Unbekannte Spurnamen: Ueberspringen (Ordner nicht packen, sicher),');
+    L.Add('; Other (zu Other mischen) oder Ignorieren (Datei weglassen)');
+    L.Add('Unbekannt=Ueberspringen');
     try
       L.SaveToFile(FileName);
       Result := True;

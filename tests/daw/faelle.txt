@@ -1,0 +1,854 @@
+#bitwig1
+Artist - Title/Vocals.wav
+Artist - Title/Drums.wav
+Artist - Title/Bass.wav
+Artist - Title/Guitar.wav
+Artist - Title/Piano.wav
+Artist - Title/Other.wav
+#bitwig_master
+Artist - Title/Vocals.wav
+Artist - Title/Drums.wav
+Artist - Title/Bass.wav
+Artist - Title/Guitar.wav
+Artist - Title/Piano.wav
+Artist - Title/Other.wav
+Artist - Title/Master.wav
+#bitwig62
+Künstler - Titel/Drums.wav
+Künstler - Titel/Percussion.wav
+Künstler - Titel/Bass.wav
+Künstler - Titel/Keys.wav
+Künstler - Titel/Synth.wav
+Künstler - Titel/Pads.wav
+Künstler - Titel/FX.wav
+Künstler - Titel/Vocals.wav
+Künstler - Titel/Master.wav
+#bitwig62_nomaster
+Künstler - Titel/Drums.wav
+Künstler - Titel/Percussion.wav
+Künstler - Titel/Bass.wav
+Künstler - Titel/Keys.wav
+Künstler - Titel/Synth.wav
+Künstler - Titel/Pads.wav
+Künstler - Titel/FX.wav
+Künstler - Titel/Vocals.wav
+#bitwig_dragsong
+Vocals.wav
+Drums.wav
+Bass.wav
+Other.wav
+#bitwig_instr
+A - B Song/Drums.wav
+A - B Song/Bass.wav
+A - B Song/Other.wav
+#bitwig_drum_vocal_bass_only
+A - Tune/Drums.wav
+A - Tune/Bass.wav
+A - Tune/Vocals.wav
+#parent_multi
+X - One/Drums.wav
+X - One/Bass.wav
+X - One/Vocals.wav
+X - One/Other.wav
+X - Two/Drums.flac
+X - Two/Bass.flac
+X - Two/Vocals.flac
+X - Two/Guitar.flac
+X - Two/Master.flac
+#unicode
+Björk – Jóga/Drums.wav
+Björk – Jóga/Bass.wav
+Björk – Jóga/Vocals.wav
+Björk – Jóga/Strings.wav
+Sigur Rós - Hoppípolla (Stems)/Drums.wav
+Sigur Rós - Hoppípolla (Stems)/Bass.wav
+Sigur Rós - Hoppípolla (Stems)/Vocals.wav
+Sigur Rós - Hoppípolla (Stems)/Piano.wav
+坂本龍一 - 戦場のメリークリスマス/Drums.wav
+坂本龍一 - 戦場のメリークリスマス/Bass.wav
+坂本龍一 - 戦場のメリークリスマス/Vocals.wav
+坂本龍一 - 戦場のメリークリスマス/Piano.wav
+#bitwig_title_words
+Artist - Pack It Up/Drums.wav
+Artist - Pack It Up/Bass.wav
+Artist - Pack It Up/Vocals.wav
+Artist - Pack It Up/Other.wav
+Artist - Volume One/Drums.wav
+Artist - Volume One/Bass.wav
+Artist - Volume One/Vocals.wav
+Artist - Volume One/Other.wav
+Artist - Kit/Drums.wav
+Artist - Kit/Bass.wav
+Artist - Kit/Vocals.wav
+Artist - Kit/Other.wav
+#subfolder_drums
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Keys.wav
+A - T/Drums/Kick.wav
+A - T/Drums/Snare.wav
+A - T/Drums/Hats.wav
+#subfolder_vocals
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Keys.wav
+A - T/Vocals/Lead.wav
+A - T/Vocals/Backing.wav
+#numbered_lr
+A - T/01 Kick.wav
+A - T/02 Snare.wav
+A - T/03 Piano L.wav
+A - T/04 Piano R.wav
+A - T/05 Bass.wav
+A - T/06 Vox.wav
+#macosx
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Keys.wav
+__MACOSX/A - T/._Drums.wav
+__MACOSX/A - T/._Bass.wav
+__MACOSX/A - T/._Vocals.wav
+__MACOSX/A - T/._Keys.wav
+#bitwig_extra_returns
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Keys.wav
+A - T/Returns.wav
+A - T/Master.wav
+#vocals_named_group_ableton
+A - T/Vocals.wav
+A - T/Lead Vox.wav
+A - T/BV 1.wav
+A - T/BV 2.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Synths.wav
+A - T/Lead.wav
+A - T/Pad.wav
+#album1
+Artist - Greatest/01 Drums of War.mp3
+Artist - Greatest/02 Bass.mp3
+Artist - Greatest/03 Voices.mp3
+Artist - Greatest/04 Piano.mp3
+Artist - Greatest/05 Strings.mp3
+#album2
+Moby - Play/01 - Honey.mp3
+Moby - Play/02 - Find My Baby.mp3
+Moby - Play/03 - Porcelain.mp3
+Moby - Play/04 - Why Does My Heart.mp3
+#album_instr_words
+Kraftwerk - Mix/01 Drums.mp3
+Kraftwerk - Mix/02 Bass.mp3
+Kraftwerk - Mix/03 Voice.mp3
+Kraftwerk - Mix/04 Melody.mp3
+#samplepack
+Vengeance Essential/Kick.wav
+Vengeance Essential/Snare.wav
+Vengeance Essential/Bass.wav
+Vengeance Essential/Lead.wav
+Vengeance Essential/Vocal.wav
+#samplepack2
+Producer - Hits/Kick 01.wav
+Producer - Hits/Kick 02.wav
+Producer - Hits/Snare 01.wav
+Producer - Hits/Bass 01.wav
+Producer - Hits/Vox 01.wav
+#samplepack3
+Splice - Trap/Kick.wav
+Splice - Trap/Snare.wav
+Splice - Trap/808.wav
+Splice - Trap/Vox Chop.wav
+#promo
+Artist - Track/Artist - Track (Original Mix).wav
+Artist - Track/Artist - Track (Instrumental).wav
+Artist - Track/Artist - Track (Acapella).wav
+Artist - Track/Artist - Track (Dub).wav
+#promo2
+Artist - Track/Track Instrumental.wav
+Artist - Track/Track Acapella.wav
+Artist - Track/Track.wav
+#promo3
+Artist - Track/Main.wav
+Artist - Track/Instrumental.wav
+Artist - Track/Acapella.wav
+Artist - Track/Clean.wav
+#promo4
+Artist - Track/Vocal Mix.wav
+Artist - Track/Instrumental Mix.wav
+Artist - Track/Dub Mix.wav
+Artist - Track/Bass Mix.wav
+#instr_acap_drums
+A - B/Instrumental.wav
+A - B/Acapella.wav
+A - B/Drums.wav
+#acap_instr_only
+A - B/Instrumental.wav
+A - B/Acapella.wav
+#acap_with_master
+A - B/Master.wav
+A - B/Instrumental.wav
+A - B/Acapella.wav
+A - B/Drums.wav
+A - B/Bass.wav
+#m00_Master
+A - Title 0/Drums.wav
+A - Title 0/Bass.wav
+A - Title 0/Vocals.wav
+A - Title 0/Guitar.wav
+A - Title 0/Master.wav
+#m01_Full Track
+A - Title 1/Drums.wav
+A - Title 1/Bass.wav
+A - Title 1/Vocals.wav
+A - Title 1/Guitar.wav
+A - Title 1/Full Track.wav
+#m02_Mastered 24bit
+A - Title 2/Drums.wav
+A - Title 2/Bass.wav
+A - Title 2/Vocals.wav
+A - Title 2/Guitar.wav
+A - Title 2/Mastered 24bit.wav
+#m03_Premaster v3
+A - Title 3/Drums.wav
+A - Title 3/Bass.wav
+A - Title 3/Vocals.wav
+A - Title 3/Guitar.wav
+A - Title 3/Premaster v3.wav
+#m04_Rough Mix
+A - Title 4/Drums.wav
+A - Title 4/Bass.wav
+A - Title 4/Vocals.wav
+A - Title 4/Guitar.wav
+A - Title 4/Rough Mix.wav
+#m05_MSTR
+A - Title 5/Drums.wav
+A - Title 5/Bass.wav
+A - Title 5/Vocals.wav
+A - Title 5/Guitar.wav
+A - Title 5/MSTR.wav
+#m06_Final
+A - Title 6/Drums.wav
+A - Title 6/Bass.wav
+A - Title 6/Vocals.wav
+A - Title 6/Guitar.wav
+A - Title 6/Final.wav
+#m07_Print
+A - Title 7/Drums.wav
+A - Title 7/Bass.wav
+A - Title 7/Vocals.wav
+A - Title 7/Guitar.wav
+A - Title 7/Print.wav
+#m08_2-Track
+A - Title 8/Drums.wav
+A - Title 8/Bass.wav
+A - Title 8/Vocals.wav
+A - Title 8/Guitar.wav
+A - Title 8/2-Track.wav
+#m09_Stereo Mix
+A - Title 9/Drums.wav
+A - Title 9/Bass.wav
+A - Title 9/Vocals.wav
+A - Title 9/Guitar.wav
+A - Title 9/Stereo Mix.wav
+#m10_Mix v2
+A - Title 10/Drums.wav
+A - Title 10/Bass.wav
+A - Title 10/Vocals.wav
+A - Title 10/Guitar.wav
+A - Title 10/Mix v2.wav
+#m11_Mix 2
+A - Title 11/Drums.wav
+A - Title 11/Bass.wav
+A - Title 11/Vocals.wav
+A - Title 11/Guitar.wav
+A - Title 11/Mix 2.wav
+#m12_Mixdown 01
+A - Title 12/Drums.wav
+A - Title 12/Bass.wav
+A - Title 12/Vocals.wav
+A - Title 12/Guitar.wav
+A - Title 12/Mixdown 01.wav
+#m13_Mixdown v2
+A - Title 13/Drums.wav
+A - Title 13/Bass.wav
+A - Title 13/Vocals.wav
+A - Title 13/Guitar.wav
+A - Title 13/Mixdown v2.wav
+#m14_Bounce
+A - Title 14/Drums.wav
+A - Title 14/Bass.wav
+A - Title 14/Vocals.wav
+A - Title 14/Guitar.wav
+A - Title 14/Bounce.wav
+#m15_Main Out
+A - Title 15/Drums.wav
+A - Title 15/Bass.wav
+A - Title 15/Vocals.wav
+A - Title 15/Guitar.wav
+A - Title 15/Main Out.wav
+#m16_Stereo Out
+A - Title 16/Drums.wav
+A - Title 16/Bass.wav
+A - Title 16/Vocals.wav
+A - Title 16/Guitar.wav
+A - Title 16/Stereo Out.wav
+#m17_Mix Bus
+A - Title 17/Drums.wav
+A - Title 17/Bass.wav
+A - Title 17/Vocals.wav
+A - Title 17/Guitar.wav
+A - Title 17/Mix Bus.wav
+#m18_Master_24bit_48k
+A - Title 18/Drums.wav
+A - Title 18/Bass.wav
+A - Title 18/Vocals.wav
+A - Title 18/Guitar.wav
+A - Title 18/Master_24bit_48k.wav
+#m19_Master 24-48
+A - Title 19/Drums.wav
+A - Title 19/Bass.wav
+A - Title 19/Vocals.wav
+A - Title 19/Guitar.wav
+A - Title 19/Master 24-48.wav
+#m20_Artist - Title_master
+A - Title 20/Drums.wav
+A - Title 20/Bass.wav
+A - Title 20/Vocals.wav
+A - Title 20/Guitar.wav
+A - Title 20/Artist - Title_master.wav
+#m21_Title_final_master
+A - Title 21/Drums.wav
+A - Title 21/Bass.wav
+A - Title 21/Vocals.wav
+A - Title 21/Guitar.wav
+A - Title 21/Title_final_master.wav
+#m22_Untitled
+A - Title 22/Drums.wav
+A - Title 22/Bass.wav
+A - Title 22/Vocals.wav
+A - Title 22/Guitar.wav
+A - Title 22/Untitled.wav
+#m23_Track Master
+A - Title 23/Drums.wav
+A - Title 23/Bass.wav
+A - Title 23/Vocals.wav
+A - Title 23/Guitar.wav
+A - Title 23/Track Master.wav
+#m24_FullMix
+A - Title 24/Drums.wav
+A - Title 24/Bass.wav
+A - Title 24/Vocals.wav
+A - Title 24/Guitar.wav
+A - Title 24/FullMix.wav
+#m25_Fullmix_v3
+A - Title 25/Drums.wav
+A - Title 25/Bass.wav
+A - Title 25/Vocals.wav
+A - Title 25/Guitar.wav
+A - Title 25/Fullmix_v3.wav
+#m26_Song Master
+A - Title 26/Drums.wav
+A - Title 26/Bass.wav
+A - Title 26/Vocals.wav
+A - Title 26/Guitar.wav
+A - Title 26/Song Master.wav
+#m27_Master (Limited)
+A - Title 27/Drums.wav
+A - Title 27/Bass.wav
+A - Title 27/Vocals.wav
+A - Title 27/Guitar.wav
+A - Title 27/Master (Limited).wav
+#m28_LR Mix
+A - Title 28/Drums.wav
+A - Title 28/Bass.wav
+A - Title 28/Vocals.wav
+A - Title 28/Guitar.wav
+A - Title 28/LR Mix.wav
+#m29_Main
+A - Title 29/Drums.wav
+A - Title 29/Bass.wav
+A - Title 29/Vocals.wav
+A - Title 29/Guitar.wav
+A - Title 29/Main.wav
+#m30_Ref Mix
+A - Title 30/Drums.wav
+A - Title 30/Bass.wav
+A - Title 30/Vocals.wav
+A - Title 30/Guitar.wav
+A - Title 30/Ref Mix.wav
+#m31_Master Track
+A - Title 31/Drums.wav
+A - Title 31/Bass.wav
+A - Title 31/Vocals.wav
+A - Title 31/Guitar.wav
+A - Title 31/Master Track.wav
+#m32_Output
+A - Title 32/Drums.wav
+A - Title 32/Bass.wav
+A - Title 32/Vocals.wav
+A - Title 32/Guitar.wav
+A - Title 32/Output.wav
+#m33_Sum
+A - Title 33/Drums.wav
+A - Title 33/Bass.wav
+A - Title 33/Vocals.wav
+A - Title 33/Guitar.wav
+A - Title 33/Sum.wav
+#m34_Club Master
+A - Title 34/Drums.wav
+A - Title 34/Bass.wav
+A - Title 34/Vocals.wav
+A - Title 34/Guitar.wav
+A - Title 34/Club Master.wav
+#m35_Master 2
+A - Title 35/Drums.wav
+A - Title 35/Bass.wav
+A - Title 35/Vocals.wav
+A - Title 35/Guitar.wav
+A - Title 35/Master 2.wav
+#m36_Master-1
+A - Title 36/Drums.wav
+A - Title 36/Bass.wav
+A - Title 36/Vocals.wav
+A - Title 36/Guitar.wav
+A - Title 36/Master-1.wav
+#m37_Master 24bit
+A - Title 37/Drums.wav
+A - Title 37/Bass.wav
+A - Title 37/Vocals.wav
+A - Title 37/Guitar.wav
+A - Title 37/Master 24bit.wav
+#m38_Master v2
+A - Title 38/Drums.wav
+A - Title 38/Bass.wav
+A - Title 38/Vocals.wav
+A - Title 38/Guitar.wav
+A - Title 38/Master v2.wav
+#m39_Full
+A - Title 39/Drums.wav
+A - Title 39/Bass.wav
+A - Title 39/Vocals.wav
+A - Title 39/Guitar.wav
+A - Title 39/Full.wav
+#m40_Masterbus
+A - Title 40/Drums.wav
+A - Title 40/Bass.wav
+A - Title 40/Vocals.wav
+A - Title 40/Guitar.wav
+A - Title 40/Masterbus.wav
+#m41_Mastered
+A - Title 41/Drums.wav
+A - Title 41/Bass.wav
+A - Title 41/Vocals.wav
+A - Title 41/Guitar.wav
+A - Title 41/Mastered.wav
+#m42_Song
+A - Title 42/Drums.wav
+A - Title 42/Bass.wav
+A - Title 42/Vocals.wav
+A - Title 42/Guitar.wav
+A - Title 42/Song.wav
+#abl_group_unnamed
+A - T/1-Group.wav
+A - T/2-Kick.wav
+A - T/3-Snare.wav
+A - T/4-Bass.wav
+A - T/5-Vocals.wav
+A - T/6-Piano.wav
+A - T/Master.wav
+#abl_group_beat
+A - T/Beat.wav
+A - T/Kick.wav
+A - T/Snare.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Piano.wav
+#abl_group_perc
+A - T/Percussion.wav
+A - T/Shaker.wav
+A - T/Conga.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Piano.wav
+#abl_group_drumrack
+A - T/Drum Rack.wav
+A - T/Kick.wav
+A - T/Snare.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Piano.wav
+#group_vocals
+A - T/Vocals.wav
+A - T/Lead Vocal.wav
+A - T/Backing Vocals.wav
+A - T/Bass.wav
+A - T/Drums.wav
+A - T/Piano.wav
+#group_keys
+A - T/Keys.wav
+A - T/Piano.wav
+A - T/Rhodes.wav
+A - T/Bass.wav
+A - T/Drums.wav
+A - T/Vocals.wav
+#abl_default_names
+A - T/1-Audio.wav
+A - T/2-MIDI.wav
+A - T/3-Drum Rack.wav
+A - T/4-Operator.wav
+A - T/5-Vocals.wav
+A - T/A-Reverb.wav
+A - T/B-Delay.wav
+A - T/Master.wav
+#fl_inserts
+A - T/MySong_Insert 1.wav
+A - T/MySong_Insert 2.wav
+A - T/MySong_Kick.wav
+A - T/MySong_Bass.wav
+A - T/MySong_Vocals.wav
+A - T/MySong_Piano.wav
+A - T/MySong_Master.wav
+#fl_named
+A - T/MySong_Kick.wav
+A - T/MySong_Snare.wav
+A - T/MySong_Hats.wav
+A - T/MySong_808.wav
+A - T/MySong_Lead.wav
+A - T/MySong_Chords.wav
+A - T/MySong_Vox.wav
+A - T/MySong.wav
+#logic
+A - T/Kick#01.wav
+A - T/Snare#01.wav
+A - T/Bass#01.wav
+A - T/Lead Vocal#01.wav
+A - T/Piano#01.wav
+A - T/Stereo Out#01.wav
+#logic2
+A - T/Song_Kick.wav
+A - T/Song_Bass.wav
+A - T/Song_Vox.wav
+A - T/Song_Piano.wav
+A - T/Song_Stereo Out.wav
+#reaper
+A - T/A - T - Kick.wav
+A - T/A - T - Snare.wav
+A - T/A - T - Bass.wav
+A - T/A - T - Vocals.wav
+A - T/A - T - Keys.wav
+A - T/A - T.wav
+#cubase
+A - T/Proj - Audio 01.wav
+A - T/Proj - Kick.wav
+A - T/Proj - Bass.wav
+A - T/Proj - Vocals.wav
+A - T/Proj - Keys.wav
+A - T/Proj - Stereo Out.wav
+#studioone
+A - T/Song - Kick.wav
+A - T/Song - Bass.wav
+A - T/Song - Vocals.wav
+A - T/Song - Keys.wav
+A - T/Song - Main.wav
+#studioone_nomain_prefix_is_song
+My Song/My Song - Kick.wav
+My Song/My Song - Bass.wav
+My Song/My Song - Vocals.wav
+My Song/My Song - Keys.wav
+#x00_Bass v2
+A - Title 0/Drums.wav
+A - Title 0/Bass.wav
+A - Title 0/Vocals.wav
+A - Title 0/Guitar.wav
+A - Title 0/Bass v2.wav
+#x01_Bass_old
+A - Title 1/Drums.wav
+A - Title 1/Bass.wav
+A - Title 1/Vocals.wav
+A - Title 1/Guitar.wav
+A - Title 1/Bass_old.wav
+#x02_Bass alt
+A - Title 2/Drums.wav
+A - Title 2/Bass.wav
+A - Title 2/Vocals.wav
+A - Title 2/Guitar.wav
+A - Title 2/Bass alt.wav
+#x03_Bass NEW
+A - Title 3/Drums.wav
+A - Title 3/Bass.wav
+A - Title 3/Vocals.wav
+A - Title 3/Guitar.wav
+A - Title 3/Bass NEW.wav
+#x04_Bass 2
+A - Title 4/Drums.wav
+A - Title 4/Bass.wav
+A - Title 4/Vocals.wav
+A - Title 4/Guitar.wav
+A - Title 4/Bass 2.wav
+#x05_Bass (2)
+A - Title 5/Drums.wav
+A - Title 5/Bass.wav
+A - Title 5/Vocals.wav
+A - Title 5/Guitar.wav
+A - Title 5/Bass (2).wav
+#x06_Bass final
+A - Title 6/Drums.wav
+A - Title 6/Bass.wav
+A - Title 6/Vocals.wav
+A - Title 6/Guitar.wav
+A - Title 6/Bass final.wav
+#x07_Bass print
+A - Title 7/Drums.wav
+A - Title 7/Bass.wav
+A - Title 7/Vocals.wav
+A - Title 7/Guitar.wav
+A - Title 7/Bass print.wav
+#x08_Bass dry
+A - Title 8/Drums.wav
+A - Title 8/Bass.wav
+A - Title 8/Vocals.wav
+A - Title 8/Guitar.wav
+A - Title 8/Bass dry.wav
+#x09_Bass edit
+A - Title 9/Drums.wav
+A - Title 9/Bass.wav
+A - Title 9/Vocals.wav
+A - Title 9/Guitar.wav
+A - Title 9/Bass edit.wav
+#x10_Bass comp
+A - Title 10/Drums.wav
+A - Title 10/Bass.wav
+A - Title 10/Vocals.wav
+A - Title 10/Guitar.wav
+A - Title 10/Bass comp.wav
+#x11_Bass bounce
+A - Title 11/Drums.wav
+A - Title 11/Bass.wav
+A - Title 11/Vocals.wav
+A - Title 11/Guitar.wav
+A - Title 11/Bass bounce.wav
+#x12_Bass 24bit
+A - Title 12/Drums.wav
+A - Title 12/Bass.wav
+A - Title 12/Vocals.wav
+A - Title 12/Guitar.wav
+A - Title 12/Bass 24bit.wav
+#x13_Bass_v2_final
+A - Title 13/Drums.wav
+A - Title 13/Bass.wav
+A - Title 13/Vocals.wav
+A - Title 13/Guitar.wav
+A - Title 13/Bass_v2_final.wav
+#x14_Bass Take 2
+A - Title 14/Drums.wav
+A - Title 14/Bass.wav
+A - Title 14/Vocals.wav
+A - Title 14/Guitar.wav
+A - Title 14/Bass Take 2.wav
+#x15_Bass reamp
+A - Title 15/Drums.wav
+A - Title 15/Bass.wav
+A - Title 15/Vocals.wav
+A - Title 15/Guitar.wav
+A - Title 15/Bass reamp.wav
+#x16_Bass backup
+A - Title 16/Drums.wav
+A - Title 16/Bass.wav
+A - Title 16/Vocals.wav
+A - Title 16/Guitar.wav
+A - Title 16/Bass backup.wav
+#x17_Bass - Copy
+A - Title 17/Drums.wav
+A - Title 17/Bass.wav
+A - Title 17/Vocals.wav
+A - Title 17/Guitar.wav
+A - Title 17/Bass - Copy.wav
+#x18_Bass muted
+A - Title 18/Drums.wav
+A - Title 18/Bass.wav
+A - Title 18/Vocals.wav
+A - Title 18/Guitar.wav
+A - Title 18/Bass muted.wav
+#x19_Bass orig
+A - Title 19/Drums.wav
+A - Title 19/Bass.wav
+A - Title 19/Vocals.wav
+A - Title 19/Guitar.wav
+A - Title 19/Bass orig.wav
+#x20_Bass_unmastered
+A - Title 20/Drums.wav
+A - Title 20/Bass.wav
+A - Title 20/Vocals.wav
+A - Title 20/Guitar.wav
+A - Title 20/Bass_unmastered.wav
+#x21_Bass Stem
+A - Title 21/Drums.wav
+A - Title 21/Bass.wav
+A - Title 21/Vocals.wav
+A - Title 21/Guitar.wav
+A - Title 21/Bass Stem.wav
+#x22_Bass (Stem)
+A - Title 22/Drums.wav
+A - Title 22/Bass.wav
+A - Title 22/Vocals.wav
+A - Title 22/Guitar.wav
+A - Title 22/Bass (Stem).wav
+#x23_Bass FX
+A - Title 23/Drums.wav
+A - Title 23/Bass.wav
+A - Title 23/Vocals.wav
+A - Title 23/Guitar.wav
+A - Title 23/Bass FX.wav
+#x24_Bass Group
+A - Title 24/Drums.wav
+A - Title 24/Bass.wav
+A - Title 24/Vocals.wav
+A - Title 24/Guitar.wav
+A - Title 24/Bass Group.wav
+#x25_Synth Bass
+A - Title 25/Drums.wav
+A - Title 25/Bass.wav
+A - Title 25/Vocals.wav
+A - Title 25/Guitar.wav
+A - Title 25/Synth Bass.wav
+#x26_Bass Mix
+A - Title 26/Drums.wav
+A - Title 26/Bass.wav
+A - Title 26/Vocals.wav
+A - Title 26/Guitar.wav
+A - Title 26/Bass Mix.wav
+#remixpack
+Artist - Song (Remix Pack)/Drums.wav
+Artist - Song (Remix Pack)/Bass.wav
+Artist - Song (Remix Pack)/Music.wav
+Artist - Song (Remix Pack)/Acapella.wav
+#remixpack2
+Artist - Song/Artist - Song (Acapella).wav
+Artist - Song/Artist - Song (Drums).wav
+Artist - Song/Artist - Song (Bass).wav
+Artist - Song/Artist - Song (Synths).wav
+Artist - Song/Artist - Song.wav
+#remixpack3
+Artist - Song/Drums.wav
+Artist - Song/Bass.wav
+Artist - Song/Synths.wav
+Artist - Song/Vocals Acapella.wav
+#instr_plus_vocals
+Artist - Song/Instrumental.wav
+Artist - Song/Vocals.wav
+Artist - Song/Drums.wav
+#instr_plus_vocals_master
+Artist - Song/Master.wav
+Artist - Song/Instrumental.wav
+Artist - Song/Vocals.wav
+Artist - Song/Drums.wav
+#title_is_trackword
+Artist - Voices/Voices.wav
+Artist - Voices/Drums.wav
+Artist - Voices/Bass.wav
+Artist - Voices/Other.wav
+#title_is_trackword2
+Artist - Strings/Strings.wav
+Artist - Strings/Drums.wav
+Artist - Strings/Bass.wav
+Artist - Strings/Vocals.wav
+#title_prefix
+Artist - Voices/Voices - Drums.wav
+Artist - Voices/Voices - Bass.wav
+Artist - Voices/Voices - Keys.wav
+Artist - Voices/Voices - Lead Vox.wav
+Artist - Voices/Voices.wav
+#title_piano_man
+Billy - Piano Man/Piano Man.wav
+Billy - Piano Man/Drums.wav
+Billy - Piano Man/Bass.wav
+Billy - Piano Man/Vocals.wav
+Billy - Piano Man/Harmonica.wav
+#title_master_with_suffix
+Artist - Bassline/Bassline (Master).wav
+Artist - Bassline/Drums.wav
+Artist - Bassline/Bass.wav
+Artist - Bassline/Vocals.wav
+Artist - Bassline/Keys.wav
+#folder_trackword_dragroot
+Drums.wav
+Bass.wav
+Vocals.wav
+Synth.wav
+#bw_exported
+My Track/exported/2026-12-21 13-40-11/My Track - Drums.wav
+My Track/exported/2026-12-21 13-40-11/My Track - Bass.wav
+My Track/exported/2026-12-21 13-40-11/My Track - Vocals.wav
+My Track/exported/2026-12-21 13-40-11/My Track - Keys.wav
+My Track/exported/2026-12-21 13-40-11/My Track - Master.wav
+#exported_audio
+Song X/Exported Audio/Drums.wav
+Song X/Exported Audio/Bass.wav
+Song X/Exported Audio/Vocals.wav
+Song X/Exported Audio/Keys.wav
+Song X/Exported Audio/Master.wav
+#stems_sub
+A - T/Stems/Drums.wav
+A - T/Stems/Bass.wav
+A - T/Stems/Vocals.wav
+A - T/Stems/Keys.wav
+A - T/A - T.wav
+#two_subs_same_parent
+A - T/Stems/Drums.wav
+A - T/Stems/Bass.wav
+A - T/Stems/Vocals.wav
+A - T/Stems/Keys.wav
+A - T/Stems 2/Drums.wav
+A - T/Stems 2/Bass.wav
+A - T/Stems 2/Vocals.wav
+A - T/Stems 2/Keys.wav
+#only_two_stems_master
+A - T/Master.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#mono_master_kick
+A - T/Kick.wav
+A - T/Snare.wav
+A - T/Mix.wav
+#looppack
+Prod - House Grooves/Drum Loop 01 128bpm.wav
+Prod - House Grooves/Bass Loop 01 128bpm Am.wav
+Prod - House Grooves/Synth Loop 01 128bpm Am.wav
+Prod - House Grooves/Vox Loop 01 128bpm Am.wav
+#looppack2
+Prod - House Grooves/128_Am_Drums.wav
+Prod - House Grooves/124_Cm_Bass.wav
+Prod - House Grooves/126_Fm_Piano.wav
+Prod - House Grooves/120_Gm_Vocals.wav
+#oneshots
+Prod - Essentials/Kick 01.wav
+Prod - Essentials/Kick 02.wav
+Prod - Essentials/Snare.wav
+Prod - Essentials/808.wav
+Prod - Essentials/Vox Shot.wav
+Prod - Essentials/Lead Stab.wav
+#oneshots2
+Prod - Essentials/Prod_Kick_Hard.wav
+Prod - Essentials/Prod_Snare_Tight.wav
+Prod - Essentials/Prod_Bass_Sub.wav
+Prod - Essentials/Prod_Vocal_Hey.wav
+Prod - Essentials/Prod_Piano_C.wav
+#multitrack_live
+Band - Live at X/01 Kick In.wav
+Band - Live at X/02 Kick Out.wav
+Band - Live at X/03 Snare Top.wav
+Band - Live at X/04 Snare Bottom.wav
+Band - Live at X/05 OH L.wav
+Band - Live at X/06 OH R.wav
+Band - Live at X/07 Bass DI.wav
+Band - Live at X/08 Gtr.wav
+Band - Live at X/09 Vox.wav
+#dl_folder
+Downloads/Song A.mp3
+Downloads/Drums.wav
+Downloads/Bass Lesson.mp3
+Downloads/Vocals.wav
+Downloads/Piano.wav
+Downloads/Guitar.wav

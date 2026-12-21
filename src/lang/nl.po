@@ -70,12 +70,12 @@ msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wäh
 msgstr "Geef een uitvoermap op (of kies ‘naast het masterbestand’)."
 
 #: packerform.pas:1813
-msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
+msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Kies in het volgende venster ffmpeg.exe (bijv. uit StemMaker\\tools\\)."
 
 #: packerform.pas:2044 packerform.pas:2138
-msgid "Breche ab ..."
-msgstr "Bezig met annuleren ..."
+msgid "Breche ab …"
+msgstr "Bezig met annuleren …"
 
 #: packerform.pas:671
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
@@ -146,7 +146,7 @@ msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Kleur van de stem in Traktor (klik om te wijzigen)"
 
 #: packerform.pas:668
-msgid "Fehlende Stems still füllen"
+msgid "Fehlende Stems mit Stille füllen"
 msgstr "Ontbrekende stems met stilte vullen"
 
 #: packerform.pas:1646
@@ -315,7 +315,7 @@ msgstr "Map kiezen …"
 
 #: packerform.pas:1611
 msgid "Packe %s"
-msgstr "Bezig met %s"
+msgstr "Bezig met verpakken: %s"
 
 #: packerform.pas:2069
 msgid "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien."
@@ -418,7 +418,7 @@ msgid "bereit"
 msgstr "klaar"
 
 #: packerform.pas:1429
-msgid "bereit, still gefüllt: "
+msgid "bereit, mit Stille gefüllt: "
 msgstr "klaar, met stilte gevuld: "
 
 #: packerform.pas:1505
@@ -474,8 +474,8 @@ msgid "neben die Master-Datei"
 msgstr "naast het masterbestand"
 
 #: packerform.pas:1594
-msgid "wird gepackt ..."
-msgstr "bezig met verpakken ..."
+msgid "wird gepackt …"
+msgstr "bezig met verpakken …"
 
 #: packerform.pas:1390
 msgid "ähnlich: „%s“"

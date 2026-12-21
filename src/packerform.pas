@@ -665,7 +665,7 @@ begin
   Opt3.BorderSpacing.Right := Scale96ToForm(10);
   LExtras := NewLabel(Opt3, _('Extras:'), alLeft, 64);
   LExtras.Font.Style := [fsBold];
-  FChkFill := NewCheck(Opt3, _('Fehlende Stems still füllen'), 200);
+  FChkFill := NewCheck(Opt3, _('Fehlende Stems mit Stille füllen'), 200);
   FChkFill.Hint := _('Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen.');
   FChkFill.ShowHint := True;
   FChkCover := NewCheck(Opt3, _('Cover aus dem Ordner, wenn die Datei keins hat'), 300);
@@ -1426,7 +1426,7 @@ begin
       else
       begin
         if S.StemCount < 4 then
-          Why := _('bereit, still gefüllt: ') + MissingText(S)
+          Why := _('bereit, mit Stille gefüllt: ') + MissingText(S)
         else
           Why := _('bereit');
         { DAW-Modus: welche Dateien zusammengemischt werden }
@@ -1591,7 +1591,7 @@ begin
     if Warn <> '' then Log('Achtung: ' + Warn);
 
     { 3. MP4 mit 5 Spuren }
-    SetRowStatus(Row, _('wird gepackt ...'));
+    SetRowStatus(Row, _('wird gepackt …'));
     BuildPackArgs(Song, GetOptions, Cover, TmpFile, Tags, Args);
     { DAW-Modus mit sehr vielen Spuren: Windows erlaubt höchstens 32767
       Zeichen pro Befehlszeile. Lieber verständlich melden als ffmpeg
@@ -1810,7 +1810,7 @@ var
 begin
   if (FFFmpeg <> '') and FileExists(FFFmpeg) then Exit(True);
   MessageDlg(APP_TITLE, _('ffmpeg.exe wurde nicht gefunden.') + LineEnding +
-    _('Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\tools\).'),
+    _('Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\ von StemMaker).'),
     mtInformation, [mbOK], 0);
   Dlg := TOpenDialog.Create(nil);
   try
@@ -2041,7 +2041,7 @@ end;
 procedure TPackerForm.BtnCancelClick(Sender: TObject);
 begin
   FCancel := True;
-  FStatus.Caption := _('Breche ab ...');
+  FStatus.Caption := _('Breche ab …');
 end;
 
 procedure TPackerForm.ListSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
@@ -2135,7 +2135,7 @@ begin
   begin
     FCancel := True;
     FCloseAfter := True;
-    FStatus.Caption := _('Breche ab ...');
+    FStatus.Caption := _('Breche ab …');
     CanClose := False;
     Exit;
   end;

@@ -143,7 +143,7 @@ begin
     { Ableton, Logic, Reaper, FL }
     C('1-Drums', 1); C('2-Bass', 2); C('Drums#01', 1); C('Vocals_02', 4);
     C('Insert 3', -2); C('Kick 2', 1); C('808', 2); C('Bass Guitar', 2);
-    C('Synth Bass', 2); C('Drum Mix', 1); C('Mix', 0); C('Full Mix', 0);
+    C('Synth Bass', 2); C('Drum Mix', -2); C('Mix', 0); C('Full Mix', 0);
     C('Backing Vocals', 4); C('Choir', 4); C('BVs', 4); C('Click', -1);
     C('Metronome', -1); C('Drums Returns', 1); C('Vox (Dbl)', 4);
     C('Acoustic Guitar', 3); C('Gesang', 4); C('Something', -2);
@@ -151,8 +151,8 @@ begin
     C('VOCALS', 4); C('vocals.final', 4);
     { Zusätze am Ende, schwache Master-Wörter }
     C('Kick In', 1); C('Snare Top', 1); C('OH L', 1); C('Bass DI', 2); C('Vox Dbl', 4);
-    C('Drums (L)', 1); C('Love Song', -2); C('Original Mix', -4); C('Main', 0);
-    C('Stereo Mix', 0); C('Lead Me', 3);
+    C('Drums (L)', 1); C('Love Song', -2); C('Original Mix', 0); C('Main', 0);
+    C('Stereo Mix', 0); C('Lead Me', -2);
     { Summen, Fassungen, Ignorieren überall, deutsche Namen, schwache Wörter }
     C('Instrumental', -3); C('Acapella', -3); C('A Cappella', -3); C('Karaoke', -3);
     C('Remix', -4); C('Radio Edit', -4); C('Extended', -4);
@@ -209,13 +209,13 @@ begin
     Expect('b7', 'Ordner||Ordner|0:Song7.wav|1:Song7 Drums.wav|2:Song7 Bass.wav|3:|4:Song7 Vocals.wav');
     { 8: "drums" und "drums 2" -> kein Projektname, beides Drums }
     for i := 0 to 3 do Touch('b8/A - S/' + B8[i] + '.wav');
-    Expect('b8', 'A - S|A|S|0:|1:drums 2.wav+drums.wav|2:bass.wav|3:|4:vocals.wav');
+    Expect('b8', '');                  // "drums" + "drums 2": doppelt, nicht packen
     { 9: Projektname mit Spurwort ("Synth Wave") bleibt Projektname -> Master }
     for i := 0 to 3 do Touch('b9/Neu/' + B9[i] + '.wav');
     Expect('b9', 'Neu||Neu|0:Synth Wave.wav|1:Synth Wave Drums.wav|2:Synth Wave Bass.wav|3:|4:Synth Wave Vocals.wav');
     { 10: Spur "Love Song" ist kein Master, sondern Other }
     for i := 0 to 3 do Touch('b10/K - T/' + B10[i] + '.wav');
-    Expect('b10', 'K - T|K|T|0:|1:Drums.wav|2:Bass.wav|3:Love Song.wav|4:Vocals.wav');
+    Expect('b10', '');                 // "Love Song" ist kein Spurname
     { 11: Promo-Ordner mit Mix-Fassungen -> kein Song }
     for i := 0 to 5 do Touch('b11/Promo/Track X (' + B11[i] + ').wav');
     Expect('b11', '');
@@ -224,7 +224,9 @@ begin
     Expect('b12', '');
     { 13: Mehrspur-Namen mit Zusätzen }
     for i := 0 to 5 do Touch('b13/A - B/' + B13[i] + '.wav');
-    Expect('b13', 'A - B|A|B|0:|1:Kick In.wav+OH L.wav+Snare Top.wav|2:Bass DI.wav|3:|4:Vox Dbl.wav+Vox.wav');
+    Expect('b13', '');                 // "Vox" + "Vox Dbl": doppelt
+    for i := 0 to 4 do Touch('b13b/A - B/' + B13[i] + '.wav');
+    Expect('b13b', 'A - B|A|B|0:|1:Kick In.wav+OH L.wav+Snare Top.wav|2:Bass DI.wav|3:|4:Vox.wav');
 
     { 15: Projektname "Deep Bass" bleibt Projektname -> Master }
     for i := 0 to 3 do Touch('b15/Neu/' + B15[i] + '.wav');
@@ -299,7 +301,7 @@ begin
     Cfg := TDawConfig.Create;
     Cfg.LoadFromFile(Root + 'vorlage.ini');           // leere Vorlage ändert nichts
     C('Piano', 3); C('Lead', 3); C('Something', -2);
-    Check(Cfg.UnknownToOther, 'Vorlage: Unbekannt=Other');
+    Check(Cfg.UnknownMode = dumSkip, 'Vorlage: Unbekannt=Ueberspringen');
     with TStringList.Create do
     try
       Add('[Einstellungen]'); Add('Unbekannt=Ignorieren');
@@ -308,7 +310,7 @@ begin
       Free;
     end;
     Cfg.LoadFromFile(Root + 'ign.ini');
-    Check(not Cfg.UnknownToOther, 'Unbekannt=Ignorieren');
+    Check(Cfg.UnknownMode = dumIgnore, 'Unbekannt=Ignorieren');
     Touch('b14/A - B/Drums.wav'); Touch('b14/A - B/Bass.wav'); Touch('b14/A - B/Insert 3.wav');
     Touch('b14/A - B/Vocals.wav');
     Expect('b14', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:|4:Vocals.wav');
