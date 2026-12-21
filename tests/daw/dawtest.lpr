@@ -15,7 +15,7 @@ program dawtest;
 {$mode objfpc}{$H+}
 
 uses
-  Classes, SysUtils, FileUtil, LazFileUtils, packmatch, packdaw;
+  Classes, SysUtils, FileUtil, LazFileUtils, packmatch, packdaw, packjob;
 
 var
   Cfg: TDawConfig;
@@ -110,6 +110,39 @@ const
 var
   A, T: string;
   i: Integer;
+
+{ Tags aus dem Ordnernamen (packjob): Master mit Titel, aber ohne
+  Künstler -> Künstler vom Ordner; Master mit Künstler -> nicht überschreiben }
+procedure TagChecks;
+var
+  S: TPackSong;
+  Opt: TPackOptions;
+  Tags: TSrcTags;
+  Args: TStringList;
+begin
+  S := TPackSong.Create;
+  Args := TStringList.Create;
+  try
+    S.Name := 'Artist - Song'; S.Artist := 'Artist'; S.Title := 'Song';
+    S.Files[0] := '/x/Song.wav'; S.Files[1] := '/x/Drums.wav'; S.Files[2] := '/x/Bass.wav';
+    S.Files[3] := '/x/Keys.wav'; S.Files[4] := '/x/Vocals.wav';
+    Opt := Default(TPackOptions); Opt.AacKbps := 320;
+    Tags := Default(TSrcTags); Tags.Title := 'Song (Original Mix)';
+    BuildPackArgs(S, Opt, '', '/x/o.mp4', Tags, Args);
+    Check(Args.IndexOf('artist=Artist') >= 0, 'Tags: Master-Titel ohne Künstler -> Künstler vom Ordner');
+    Check(Args.IndexOf('title=Song') < 0, 'Tags: Master-Titel bleibt');
+    Args.Clear; Tags.Artist := 'Someone';
+    BuildPackArgs(S, Opt, '', '/x/o.mp4', Tags, Args);
+    Check(Args.IndexOf('artist=Artist') < 0, 'Tags: Master-Künstler bleibt');
+    Args.Clear; Tags := Default(TSrcTags);
+    BuildPackArgs(S, Opt, '', '/x/o.mp4', Tags, Args);
+    Check((Args.IndexOf('artist=Artist') >= 0) and (Args.IndexOf('title=Song') >= 0), 'Tags: ohne Master-Tags vom Ordner');
+  finally
+    Args.Free;
+    S.Free;
+  end;
+end;
+
 begin
   Fails := 0; Checks := 0;
   Cfg := TDawConfig.Create;
@@ -319,6 +352,7 @@ begin
   finally
     Cfg.Free;
   end;
+  TagChecks;
   WriteLn(Checks, ' Prüfungen, ', Fails, ' Fehler');
   if Fails > 0 then Halt(1);
 end.

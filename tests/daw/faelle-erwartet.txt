@@ -658,7 +658,7 @@
    log  Song | Master: Song.wav | Drums: Song_drums.wav | Bass: Song_bass.wav | Other: Song_other.wav | Vocals: Song_vocals.wav
    SONG B - T [B|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
    SONG Song [|Song] 0:Song.wav 1:Song_drums.wav 2:Song_bass.wav 3:Song_other.wav 4:Song_vocals.wav
-   bisher 5 Songs, DAW-Vorrang=FALSE
+   bisher 5 Songs, DAW-Vorrang=TRUE
 == r5r_bw62_prefix_dash  old=1
    log  Artist - Song | Master: Artist - Song - Master.wav | Drums: Artist - Song - Drums.wav | Bass: Artist - Song - Bass.wav | Other: Artist - Song - FX.wav + Artist - Song - Keys.wav + Artist - Song - Pads.wav + Artist - Song - Synth.wav | Vocals: Artist - Song - Vocals.wav
    SONG Artist - Song [Artist|Song] 0:Artist - Song - Master.wav 1:Artist - Song - Drums.wav 2:Artist - Song - Bass.wav 3:Artist - Song - FX.wav+Artist - Song - Keys.wav+Artist - Song - Pads.wav+Artist - Song - Synth.wav 4:Artist - Song - Vocals.wav
@@ -1154,7 +1154,7 @@
 == r6_v_perc  old=1
    log  Artist - Song | Master: Song.wav | Drums: Song_drums.wav + Song_percussion.wav | Bass: Song_bass.wav | Other: Song_other.wav | Vocals: Song_vocals.wav
    SONG Artist - Song [Artist|Song] 0:Song.wav 1:Song_drums.wav+Song_percussion.wav 2:Song_bass.wav 3:Song_other.wav 4:Song_vocals.wav
-   bisher 2 Songs, DAW-Vorrang=FALSE
+   bisher 2 Songs, DAW-Vorrang=TRUE
 == r6_v_demucs6  old=0
    log  Song | Master: - | Drums: drums.wav | Bass: bass.wav | Other: guitar.wav + other.wav + piano.wav | Vocals: vocals.wav
    SONG htdemucs_6s/Song [|Song] 0: 1:drums.wav 2:bass.wav 3:guitar.wav+other.wav+piano.wav 4:vocals.wav
@@ -1169,7 +1169,7 @@
 == r6_v_old_synth_other  old=1
    log  Artist - Song | Master: - | Drums: Song - Drums.wav | Bass: Song - Bass.wav | Other: Song - Guitar.wav + Song - Synth.wav | Vocals: Song - Vocals.wav
    SONG Artist - Song [Artist|Song] 0: 1:Song - Drums.wav 2:Song - Bass.wav 3:Song - Guitar.wav+Song - Synth.wav 4:Song - Vocals.wav
-   bisher 1 Songs, DAW-Vorrang=FALSE
+   bisher 1 Songs, DAW-Vorrang=TRUE
 == r6_v_old_music  old=1
    log  Artist - Song: Song - Music.wav ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)
@@ -1179,8 +1179,8 @@
    (kein Song)
    bisher 1 Songs, DAW-Vorrang=FALSE
 == r6_v_lib_old_plus_bitwig  old=1
-   log  Lib | Master: - | Drums: One_drums.wav | Bass: One_bass.wav | Other: One_keys.wav + One_other.wav | Vocals: One_vocals.wav
-   SONG Lib [|Lib] 0: 1:One_drums.wav 2:One_bass.wav 3:One_keys.wav+One_other.wav 4:One_vocals.wav
+   log  One | Master: - | Drums: One_drums.wav | Bass: One_bass.wav | Other: One_keys.wav + One_other.wav | Vocals: One_vocals.wav
+   SONG One [|One] 0: 1:One_drums.wav 2:One_bass.wav 3:One_keys.wav+One_other.wav 4:One_vocals.wav
    bisher 1 Songs, DAW-Vorrang=FALSE
 == r6_v_vocal_vox  old=1
    log  Artist - Song: Vocals als Sammelspur und als Einzelspuren, Ordner wird übersprungen
@@ -1304,5 +1304,212 @@
    log  A - S: S.wav ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)
 == r6_title_cleanversion  old=0
+   log  A - S: S (Clean).wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_p1  old=1
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack - Drums.wav + MyTrack - Percussion.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav + MyTrack - Synth.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack - Drums.wav+MyTrack - Percussion.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav+MyTrack - Synth.wav 4:MyTrack - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=TRUE
+== r7_p2  old=1
+   log  MyTrack | Master: MyTrack.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Guitar.wav + MyTrack - Other.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Guitar.wav+MyTrack - Other.wav 4:MyTrack - Vocals.wav
+   bisher 2 Songs, DAW-Vorrang=FALSE
+== r7_p3  old=0
+   log  A - B | Master: A - B.wav | Drums: A - B - Drums.wav | Bass: A - B - Bass.wav | Other: A - B - Keys.wav + A - B - Pads.wav | Vocals: A - B - Vocals.wav
+   SONG A - B [A|B] 0:A - B.wav 1:A - B - Drums.wav 2:A - B - Bass.wav 3:A - B - Keys.wav+A - B - Pads.wav 4:A - B - Vocals.wav
+== r7_p4  old=1
+   log  r7_p4: Song2 - Vocals.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+   bisher 2 Songs, DAW-Vorrang=FALSE
+== r7_p5  old=1
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav + MyTrack - Returns.wav + MyTrack - Synth.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav+MyTrack - Returns.wav+MyTrack - Synth.wav 4:MyTrack - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=TRUE
+== r7_p6  old=0
+   log  Artist - Song: mehrere mögliche Master-Dateien, Ordner wird übersprungen
+   (kein Song)
+== r7_p7  old=0
+   log  Artist - Song | Master: Song.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG Artist - Song [Artist|Song] 0:Song.wav 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== r7_p8  old=1
+   log  Artist - Song | Master: - | Drums: Song - Drums.wav | Bass: Song - Bass.wav | Other: Song - Keys.wav + Song - Synth.wav | Vocals: Song - Vocals.wav
+   SONG Artist - Song [Artist|Song] 0: 1:Song - Drums.wav 2:Song - Bass.wav 3:Song - Keys.wav+Song - Synth.wav 4:Song - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=TRUE
+== r7_p9  old=1
+   log  Artist - Song | Master: Song.wav | Drums: Song_Drums.wav | Bass: Song_Bass.wav | Other: Song_Keys.wav + Song_Other.wav | Vocals: Song_Vocals.wav
+   SONG Artist - Song [Artist|Song] 0:Song.wav 1:Song_Drums.wav 2:Song_Bass.wav 3:Song_Keys.wav+Song_Other.wav 4:Song_Vocals.wav
+   bisher 2 Songs, DAW-Vorrang=FALSE
+== r7_t1  old=0
+   log  Artist - Bass Face | Master: Bass Face.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Artist - Bass Face [Artist|Bass Face] 0:Bass Face.wav 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r7_t2  old=0
+   log  Artist - Drums: Drums.wav kann Master oder Spur sein, Ordner wird übersprungen
+   (kein Song)
+== r7_t3  old=0
+   log  Artist - Title: Title (Instrumental).wav wird nicht verwendet
+   log  Artist - Title | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r7_t4  old=0
+   log  Artist - Title: Title Vocals.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_t5  old=1
+   log  Artist - Title | Master: Title - Master.wav | Drums: Title - Drums.wav | Bass: Title - Bass.wav | Other: Title - Other.wav | Vocals: Title - Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Title - Master.wav 1:Title - Drums.wav 2:Title - Bass.wav 3:Title - Other.wav 4:Title - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=FALSE
+== r7_t6  old=0
+   log  Artist - Title: Artist - Title (Extended Mix).wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_t7  old=0
+   log  Artist - Title: Artist - Title (Radio Edit).wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_t8  old=0
+   log  Artist - Love Song | Master: Song.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Artist - Love Song [Artist|Love Song] 0:Song.wav 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r7_t9  old=0
+   log  Artist - Title | Master: Mix.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Mix.wav 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r7_t10  old=0
+   log  Artist - Title | Master: Full.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Full.wav 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r7_t11  old=0
+   log  Artist - Vocal Song | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocal.wav
+   SONG Artist - Vocal Song [Artist|Vocal Song] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocal.wav
+== r7_t12  old=0
+   log  Artist - Title | Master: Main.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Main.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_t13  old=0
+   log  Artist - Title | Master: - | Drums: Hats.wav + Kick.wav + Snare.wav | Bass: Bass.wav | Other: Piano.wav | Vocals: Backing Vocals.wav + Lead Vocal.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Hats.wav+Kick.wav+Snare.wav 2:Bass.wav 3:Piano.wav 4:Backing Vocals.wav+Lead Vocal.wav
+== r7_t14  old=0
+   log  Artist - Title: Bass als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== r7_t15  old=0
+   log  Artist - Title | Master: Master.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Master.wav 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== r7_t16  old=0
+   log  Artist - Title: Vocals als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== r7_q1  old=1
+   log  MyTrack | Master: MyTrack.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav + MyTrack - Synth.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav+MyTrack - Synth.wav 4:MyTrack - Vocals.wav
+   bisher 2 Songs, DAW-Vorrang=TRUE
+== r7_q2  old=1
+   log  MyTrack | Master: - | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav + MyTrack - Synth.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav+MyTrack - Synth.wav 4:MyTrack - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=TRUE
+== r7_q3  old=0
+   log  MyTrack | Master: - | Drums: MyTrack - Drums.wav + MyTrack - Percussion.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack - Drums.wav+MyTrack - Percussion.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav 4:MyTrack - Vocals.wav
+== r7_q4  old=1
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Guitar.wav + MyTrack - Other.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Guitar.wav+MyTrack - Other.wav 4:MyTrack - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=FALSE
+== r7_r1  old=0
+   log  r7_r1: nur manche Dateien haben nach „mytrack“ eine Zahl (zwei Projekte?), Ordner wird übersprungen
+   (kein Song)
+== r7_r2  old=0
+   log  Artist - Title: Spur „key“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== r7_r3  old=0
+   log  Artist - Title | Master: - | Drums: 1 Drums.wav | Bass: 2 Bass.wav | Other: 4 Keys.wav | Vocals: 3 Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:1 Drums.wav 2:2 Bass.wav 3:4 Keys.wav 4:3 Vocals.wav
+== r7_r4  old=0
+   log  Artist - Title: mehrere mögliche Master-Dateien, Ordner wird übersprungen
+   (kein Song)
+== r7_r5  old=0
+   log  Artist - Title | Master: Artist - Title - Master.wav | Drums: Artist - Title - Drums.wav | Bass: Artist - Title - Bass.wav | Other: Artist - Title - Keys.wav | Vocals: Artist - Title - Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Artist - Title - Master.wav 1:Artist - Title - Drums.wav 2:Artist - Title - Bass.wav 3:Artist - Title - Keys.wav 4:Artist - Title - Vocals.wav
+== r7_r6  old=0
+   log  Artist - Title | Master: Title Master 2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Title Master 2.wav 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== r7_r7  old=1
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav + MyTrack - Synth.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav+MyTrack - Synth.wav 4:MyTrack - Vocals.wav
+   bisher 1 Songs, DAW-Vorrang=TRUE
+== r7_r8  old=0
+   log  MyTrack | Master: - | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - Vocals.wav
+   log  MyTrack | Master: - | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - Vocals.wav
+   log  MyTrack: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   log  MyTrack: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   (kein Song)
+== r7_s1  old=0
+   log  Artist - Title | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_s2  old=0
+   log  Artist - Title: Artist - Title (Preview).mp3 ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_s3  old=0
+   log  Artist - Title: Artist - Title_snippet.mp3 ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_s4  old=0
+   log  Artist - Title: Title 30sec.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s5  old=0
+   log  Artist - Title: Title Short.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s6  old=0
+   log  Artist - Title: Title Clip.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s7  old=0
+   log  Artist - Title: Title Teaser.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s8  old=0
+   log  Artist - Title: Title Instrumental Master.wav wird nicht verwendet
+   log  Artist - Title | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_s9  old=0
+   log  Artist - Title: Title Acapella.wav wird nicht verwendet
+   log  Artist - Title | Master: Title.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Title.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_s10  old=0
+   log  Artist - Title: Title (No Vocals).wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s11  old=0
+   log  Artist - Title: Title (TV Mix).wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_s12  old=0
+   log  Artist - Title | Master: Title Mix 2.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0:Title Mix 2.wav 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_s13  old=0
+   log  Artist - Title: Master Instrumental.wav wird nicht verwendet
+   log  Artist - Title | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Guitar.wav | Vocals: Vocals.wav
+   SONG Artist - Title [Artist|Title] 0: 1:Drums.wav 2:Bass.wav 3:Guitar.wav 4:Vocals.wav
+== r7_s14  old=0
+   log  Artist - Title: Title 128.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_u1  old=1
+   log  One | Master: - | Drums: One_drums.wav | Bass: One_bass.wav | Other: One_keys.wav + One_other.wav | Vocals: One_vocals.wav
+   SONG One [|One] 0: 1:One_drums.wav 2:One_bass.wav 3:One_keys.wav+One_other.wav 4:One_vocals.wav
+   bisher 1 Songs, DAW-Vorrang=FALSE
+== r7_u2  old=1
+   log  Tune | Master: - | Drums: Tune_drums.wav | Bass: Tune_bass.wav | Other: Tune_keys.wav + Tune_other.wav | Vocals: Tune_vocals.wav
+   SONG Tune [|Tune] 0: 1:Tune_drums.wav 2:Tune_bass.wav 3:Tune_keys.wav+Tune_other.wav 4:Tune_vocals.wav
+   bisher 1 Songs, DAW-Vorrang=FALSE
+== r7_v1  old=0
+   log  One | Master: One - Master.wav | Drums: One - Drums.wav | Bass: One - Bass.wav | Other: One - Keys.wav + One - Pads.wav | Vocals: One - Vocals.wav
+   SONG One [|One] 0:One - Master.wav 1:One - Drums.wav 2:One - Bass.wav 3:One - Keys.wav+One - Pads.wav 4:One - Vocals.wav
+== r7_v2  old=0
+   log  Final Countdown | Master: - | Drums: Final Countdown - Drums.wav | Bass: Final Countdown - Bass.wav | Other: Final Countdown - Keys.wav + Final Countdown - Pads.wav | Vocals: Final Countdown - Vocals.wav
+   SONG Final Countdown [|Final Countdown] 0: 1:Final Countdown - Drums.wav 2:Final Countdown - Bass.wav 3:Final Countdown - Keys.wav+Final Countdown - Pads.wav 4:Final Countdown - Vocals.wav
+== r7_v3  old=0
+   log  One | Master: - | Drums: One - Drums.wav | Bass: One - Bass.wav | Other: One - Keys.wav + One - Pads.wav | Vocals: One - Vocals.wav
+   SONG One [|One] 0: 1:One - Drums.wav 2:One - Bass.wav 3:One - Keys.wav+One - Pads.wav 4:One - Vocals.wav
+== r7_preview  old=0
+   log  A - S: Preview.mp3 ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_snippet_old  old=1
+   log  A - S: Song_snippet.mp3 ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+   bisher 1 Songs, DAW-Vorrang=FALSE
+== r7_demo  old=0
+   log  A - S: Demo.wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
+   (kein Song)
+== r7_premaster_title  old=0
+   log  A - S: S (Unmastered).wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_title_instr_only  old=0
+   log  A - S: S.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r7_title_cleanversion  old=0
    log  A - S: S (Clean).wav ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)

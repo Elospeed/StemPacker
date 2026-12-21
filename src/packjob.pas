@@ -31,7 +31,9 @@
     0.5  (21.12.2026)  DAW-Export: mehrere Dateien pro Stem werden ohne
                        Pegeländerung gemischt (amix normalize=0), beim
                        Master-Mischen zählen sie mit. Künstler und Titel aus
-                       dem Ordnernamen (Song.Title gesetzt). Ohne
+                       dem Ordnernamen (Song.Title gesetzt); hat der
+                       Master einen Titel, gilt er, der Künstler kommt
+                       dann nur bei leerem Künstler-Tag vom Ordner. Ohne
                        weitere Dateien und ohne Künstler/Titel sind die
                        Parameter genau dieselben wie in 0.4.
   ============================================================================ }
@@ -57,7 +59,7 @@ type
   { Was ffmpeg in MP4 nicht von selbst übernimmt (wie in StemMaker) }
   TSrcTags = record
     Title, Bpm, Key, Publisher, ISRC: string;
-    Artist: string;            // gelesen, derzeit nur zur Auskunft (Künstler kommt sonst über -map_metadata)
+    Artist: string;            // gelesen: leer -> Künstler aus dem Ordnernamen (DAW-Export)
   end;
 
 { Datei, aus der Tags und Cover kommen: Master, sonst der erste Stem }
@@ -238,8 +240,15 @@ begin
       if Song.Artist <> '' then
         Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
     end
-    else if Trim(Tags.Title) = '' then
-      Args.AddStrings(['-metadata', 'title=' + Song.Name]);
+    else
+    begin
+      if Trim(Tags.Title) = '' then
+        Args.AddStrings(['-metadata', 'title=' + Song.Name]);
+      { Master hat einen Titel, aber keinen Künstler: Künstler aus dem
+        Ordnernamen trotzdem nehmen }
+      if (Song.Artist <> '') and (Song.Files[0] <> '') and (Trim(Tags.Artist) = '') then
+        Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
+    end;
     { Nur der Master ist aktiv, normale Player spielen dann nur ihn }
     Args.AddStrings(['-disposition:a:0', 'default',
       '-disposition:a:1', '0', '-disposition:a:2', '0',

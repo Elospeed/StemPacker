@@ -120,5 +120,5 @@
  "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Error: too many tracks for one pass (command line too long)",
  "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Always on for DAW exports: missing stems are filled with silence.",
  "Ordner übersprungen: %d (Grund im Log).": "Folders skipped: %d (reason in the log).",
- "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "No songs recognised, folders skipped: %d (reason in the log)."
+ "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "No songs detected, folders skipped: %d (reason in the log)."
 }

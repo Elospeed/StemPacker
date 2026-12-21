@@ -5,91 +5,91 @@ msgstr ""
 "X-Source-Language: de\n"
 "Project-Id-Version: Elospeed StemPacker\n"
 
-#: packerform.pas:1587
+#: packerform.pas:1597
 msgid "%s ist %s s kürzer als %s"
 msgstr "%s é %s s mais curto que %s"
 
-#: packerform.pas:1590
+#: packerform.pas:1600
 msgid "%s ist %s s länger als %s"
 msgstr "%s é %s s mais longo que %s"
 
-#: packerform.pas:1463
+#: packerform.pas:1473
 msgid "%s „%s“"
 msgstr "%s “%s”"
 
-#: packerform.pas:415
+#: packerform.pas:416
 msgid "(Tags und Cover)"
 msgstr "(tags e capa)"
 
-#: packerform.pas:661
+#: packerform.pas:662
 msgid "24 Bit / 96 kHz ist noch nicht in Traktor geprüft. Bitte zuerst mit einem Song testen."
 msgstr "24 bits / 96 kHz ainda não foi testado no Traktor. Teste primeiro com uma música."
 
-#: packerform.pas:567
+#: packerform.pas:568
 msgid "5.1-DVD: „Song (DOWNMIX #1)“ + „Song (A)“ … „(D)“"
 msgstr "DVD 5.1: “Song (DOWNMIX #1)” + “Song (A)” … “(D)”"
 
-#: packerform.pas:658
+#: packerform.pas:659
 msgid "AAC 320 kbit/s (wie Traktor-Stems)"
 msgstr "AAC 320 kbit/s (como os stems do Traktor)"
 
-#: packerform.pas:660
+#: packerform.pas:661
 msgid "ALAC 24 Bit, Original-Abtastrate (Test)"
 msgstr "ALAC 24 bits, taxa de amostragem original (teste)"
 
-#: packerform.pas:659
+#: packerform.pas:660
 msgid "ALAC verlustfrei, 16 Bit / 44,1 kHz"
 msgstr "ALAC sem perdas, 16 bits / 44,1 kHz"
 
-#: packerform.pas:731
+#: packerform.pas:732
 msgid "Abbrechen"
 msgstr "Cancelar"
 
-#: packerform.pas:722
+#: packerform.pas:723
 msgid "Alle packen"
 msgstr "Empacotar tudo"
 
-#: packerform.pas:577
+#: packerform.pas:578
 msgid "Auch in Unterordnern suchen. Die Unterordner müssen in allen Ordnern gleich heissen."
 msgstr "Procurar também nas subpastas. As subpastas devem ter o mesmo nome em todas as pastas."
 
-#: packerform.pas:642
+#: packerform.pas:643
 msgid "Ausgabeordner (Unterordner werden übernommen)"
 msgstr "Pasta de saída (as subpastas são mantidas)"
 
-#: packerform.pas:2069
+#: packerform.pas:2079
 msgid "Ausgabeordner wählen"
 msgstr "Escolher a pasta de saída"
 
-#: packerform.pas:860
+#: packerform.pas:861
 msgid "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt."
 msgstr "Sempre ativado em exportações da DAW: stems ausentes são preenchidos com silêncio."
 
-#: packerform.pas:427
+#: packerform.pas:428
 msgid "Beispiel: „* (A)“ findet „Hello (A).wav“, der Song heisst dann „Hello“."
 msgstr "Exemplo: “* (A)” encontra “Hello (A).wav”, e a música passa a se chamar “Hello”."
 
-#: packerform.pas:1391
+#: packerform.pas:1400
 msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wählen)."
 msgstr "Informe uma pasta de saída (ou escolha “ao lado do arquivo master”)."
 
-#: packerform.pas:1888
+#: packerform.pas:1898
 msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "Selecione o ffmpeg.exe na próxima janela (por exemplo, em StemMaker\\tools\\)."
 
-#: packerform.pas:2119 packerform.pas:2213
+#: packerform.pas:2129 packerform.pas:2223
 msgid "Breche ab …"
 msgstr "Cancelando…"
 
-#: packerform.pas:677
+#: packerform.pas:678
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
 msgstr "Capa da pasta, se o arquivo não tiver"
 
-#: packerform.pas:568
+#: packerform.pas:569
 msgid "DAW-Export: „Song“ + „Song_drums“ … „_vocals“"
 msgstr "Exportação da DAW: “Song” + “Song_drums” … “_vocals”"
 
-#: packerform.pas:2146
+#: packerform.pas:2156
 msgid "Danke an Cuiusquemodi für die Idee, den Test mit 178 Songs und die vielen Rückmeldungen."
 msgstr "Obrigado a Cuiusquemodi pela ideia, pelo teste com 178 músicas e pelos muitos retornos."
 
@@ -97,179 +97,179 @@ msgstr "Obrigado a Cuiusquemodi pela ideia, pelo teste com 178 músicas e pelos 
 msgid "Danke fürs Update auf StemPacker %s!"
 msgstr "Obrigado por atualizar para o StemPacker %s!"
 
-#: packerform.pas:426
+#: packerform.pas:427
 msgid "Dateiname ohne Endung, * steht für den Songnamen."
 msgstr "Nome do arquivo sem extensão, * representa o nome da música."
 
-#: packerform.pas:1389
+#: packerform.pas:1398
 msgid "Der Ordner %s existiert nicht mehr."
 msgstr "A pasta %s não existe mais."
 
-#: packerform.pas:1384
+#: packerform.pas:1393
 msgid "Der Ordner von „%s“ fehlt oder existiert nicht."
 msgstr "A pasta de “%s” está faltando ou não existe."
 
-#: packerform.pas:550 packerform.pas:2014
+#: packerform.pas:551 packerform.pas:2024
 msgid "Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“."
 msgstr "A nomenclatura é reconhecida sozinha, por exemplo “Song_drums”, “Song (Vocals)”, “Song (A)” ou “Song_1”."
 
-#: packerform.pas:1179
+#: packerform.pas:1188
 msgid "Die Datei %s konnte nicht angelegt werden."
 msgstr "Não foi possível criar o arquivo %s."
 
-#: packerform.pas:1804
+#: packerform.pas:1814
 msgid "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?"
 msgstr "Os arquivos podem ser carregados direto no Traktor. Abrir a pasta agora?"
 
-#: packerform.pas:570
+#: packerform.pas:571
 msgid "Eigene Muster"
 msgstr "Padrões próprios"
 
-#: packerform.pas:546
+#: packerform.pas:547
 msgid "Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen."
 msgstr "Adicione seus próprios nomes de faixa para Drums, Bass, Other, Vocals, Master ou “Ignorieren” (ignorar) em StemPacker-DAW.ini e arraste a pasta de novo."
 
-#: packerform.pas:1143
+#: packerform.pas:1152
 msgid "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d."
 msgstr "Exportação da DAW reconhecida, músicas: %d."
 
-#: packerform.pas:1004
+#: packerform.pas:1005
 msgid "Erkannt: „%s“ … „%s“, %s."
 msgstr "Reconhecido: “%s” … “%s”, %s."
 
-#: packerform.pas:672
+#: packerform.pas:673
 msgid "Extras:"
 msgstr "Extras:"
 
-#: packerform.pas:587
+#: packerform.pas:588
 msgid "Farbe"
 msgstr "Cor"
 
-#: packerform.pas:395
+#: packerform.pas:396
 msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Cor do stem no Traktor (clique para mudar)"
 
-#: packerform.pas:674
+#: packerform.pas:675
 msgid "Fehlende Stems mit Stille füllen"
 msgstr "Preencher stems ausentes com silêncio"
 
-#: packerform.pas:1721
+#: packerform.pas:1731
 msgid "Fehler: Datei konnte nicht gespeichert werden"
 msgstr "Erro: não foi possível salvar o arquivo"
 
-#: packerform.pas:1715
+#: packerform.pas:1725
 msgid "Fehler: Ergebnis hat nicht 5 Spuren"
 msgstr "Erro: o resultado não tem 5 faixas"
 
-#: packerform.pas:1709
+#: packerform.pas:1719
 msgid "Fehler: Stem-Block"
 msgstr "Erro: bloco stem"
 
-#: packerform.pas:1696
+#: packerform.pas:1706
 msgid "Fehler: ffmpeg Code %d (siehe Log)"
 msgstr "Erro: ffmpeg código %d (veja o log)"
 
-#: packerform.pas:1682
+#: packerform.pas:1692
 msgid "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)"
 msgstr "Erro: faixas demais para uma única passagem (linha de comando longa demais)"
 
-#: packerform.pas:675 packerform.pas:862
+#: packerform.pas:676 packerform.pas:863
 msgid "Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen."
 msgstr "Se faltar um stem, uma faixa silenciosa é usada em vez de pular a música."
 
-#: packerform.pas:1790
+#: packerform.pas:1800
 msgid "Fertig: %d, Fehler: %d, übersprungen: %d."
 msgstr "Concluídos: %d, erros: %d, ignorados: %d."
 
-#: packerform.pas:649
+#: packerform.pas:650
 msgid "Format:"
 msgstr "Formato:"
 
-#: packerform.pas:2148
+#: packerform.pas:2158
 msgid "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL)."
 msgstr "Livre sob a licença MIT. Inclui ffmpeg (LGPL)."
 
-#: packerform.pas:535
+#: packerform.pas:536
 msgid "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen."
 msgstr "Para nomes que não são reconhecidos: informe você mesmo a pasta, o padrão de nome, o nome do stem e a cor de cada faixa."
 
-#: packerform.pas:573
+#: packerform.pas:574
 msgid "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt."
 msgstr "Para músicas sem master pronto: os quatro stems são mixados juntos sem alterar o volume."
 
-#: packerform.pas:678
+#: packerform.pas:679
 msgid "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen."
 msgstr "Se o arquivo master não tiver capa, é usado <música>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg ou cover.jpg (também .jpeg/.png) da pasta dele."
 
-#: packerform.pas:755
+#: packerform.pas:756
 msgid "Hilfe (F1)"
 msgstr "Ajuda (F1)"
 
-#: packerform.pas:1378
+#: packerform.pas:1387
 msgid "Im Muster von „%s“ fehlt der Stern * für den Songnamen."
 msgstr "No padrão de “%s” falta o asterisco * para o nome da música."
 
-#: packerform.pas:746
+#: packerform.pas:747
 msgid "Info"
 msgstr "Sobre"
 
-#: packerform.pas:1805
+#: packerform.pas:1815
 msgid "Ja"
 msgstr "Sim"
 
-#: packerform.pas:689 packerform.pas:2163 udankfenster.pas:129
+#: packerform.pas:690 packerform.pas:2173 udankfenster.pas:129
 msgid "Kaffee spendieren"
 msgstr "Me paga um café"
 
-#: packerform.pas:943
+#: packerform.pas:944
 msgid "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log)."
 msgstr "Nenhuma música reconhecida, pastas ignoradas: %d (motivo no log)."
 
-#: packerform.pas:1519
+#: packerform.pas:1529
 msgid "Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname)."
 msgstr "Nenhuma música encontrada. Verifique as pastas e os padrões (asterisco * = nome da música)."
 
-#: packerform.pas:934
+#: packerform.pas:935
 msgid "Keine bekannte Benennung gefunden. Bitte Ordner und Muster selbst einstellen."
 msgstr "Nenhuma nomenclatura conhecida encontrada. Ajuste você mesmo as pastas e os padrões."
 
-#: packerform.pas:739
+#: packerform.pas:740
 msgid "Log anzeigen"
 msgstr "Mostrar log"
 
-#: packerform.pas:1568
+#: packerform.pas:1578
 msgid "Längen prüfen"
 msgstr "Verificando durações"
 
-#: packerform.pas:1799
+#: packerform.pas:1809
 msgid "Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst."
 msgstr "Aviso de duração em %d música(s): uma faixa é mais curta ou mais longa que as outras (veja a lista). Ouça no Traktor se tudo está sincronizado."
 
-#: packerform.pas:359
+#: packerform.pas:360
 msgid "Master"
 msgstr "Master"
 
-#: packerform.pas:1000
+#: packerform.pas:1001
 msgid "Master aus den Stems gemischt"
 msgstr "master mixado a partir dos stems"
 
-#: packerform.pas:572
+#: packerform.pas:573
 msgid "Master aus den Stems mischen"
 msgstr "Mixar o master a partir dos stems"
 
-#: packerform.pas:1002
+#: packerform.pas:1003
 msgid "Master „%s“"
 msgstr "master “%s”"
 
-#: packerform.pas:406
+#: packerform.pas:407
 msgid "Name des Stems, so zeigt ihn Traktor an"
 msgstr "Nome do stem, como o Traktor mostra"
 
-#: packerform.pas:591
+#: packerform.pas:592
 msgid "Namensmuster (* = Songname)"
 msgstr "Padrão de nome (* = nome da música)"
 
-#: packerform.pas:1805
+#: packerform.pas:1815
 msgid "Nein"
 msgstr "Não"
 
@@ -277,103 +277,103 @@ msgstr "Não"
 msgid "Nicht mehr fragen"
 msgstr "Não perguntar mais"
 
-#: packerform.pas:569
+#: packerform.pas:570
 msgid "Nummern: „Song_0“ (Master) bis „Song_4“"
 msgstr "Números: “Song_0” (master) até “Song_4”"
 
-#: packerform.pas:593
+#: packerform.pas:594
 msgid "Ordner"
 msgstr "Pasta"
 
-#: packerform.pas:447
+#: packerform.pas:448
 msgid "Ordner mit den Master-Dateien"
 msgstr "Pasta com os arquivos master"
 
-#: packerform.pas:528
+#: packerform.pas:529
 msgid "Ordner mit den Spuren hier hineinziehen"
 msgstr "Arraste para cá a pasta com as faixas"
 
-#: packerform.pas:299
+#: packerform.pas:300
 msgid "Ordner mit den Spuren hineinziehen oder „Ordner wählen …“ klicken."
 msgstr "Arraste a pasta com as faixas ou clique em “Escolher pasta…”."
 
-#: packerform.pas:2027
+#: packerform.pas:2037
 msgid "Ordner mit den Spuren wählen"
 msgstr "Escolher a pasta com as faixas"
 
-#: packerform.pas:836
+#: packerform.pas:837
 msgid "Ordner mit den Stems"
 msgstr "Pasta com os stems"
 
-#: packerform.pas:297
+#: packerform.pas:298
 msgid "Ordner und Muster einstellen, dann „Songs suchen“."
 msgstr "Ajuste as pastas e os padrões e depois clique em “Procurar músicas”."
 
-#: packerform.pas:532
+#: packerform.pas:533
 msgid "Ordner und Muster selbst einstellen"
 msgstr "Ajustar pastas e padrões manualmente"
 
-#: packerform.pas:439 packerform.pas:2052
+#: packerform.pas:440 packerform.pas:2062
 msgid "Ordner wählen"
 msgstr "Escolher pasta"
 
-#: packerform.pas:525
+#: packerform.pas:526
 msgid "Ordner wählen …"
 msgstr "Escolher pasta…"
 
-#: packerform.pas:1146
+#: packerform.pas:1155
 msgid "Ordner übersprungen: %d (Grund im Log)."
 msgstr "Pastas ignoradas: %d (motivo no log)."
 
-#: packerform.pas:1686
+#: packerform.pas:1696
 msgid "Packe %s"
 msgstr "Empacotando %s"
 
-#: packerform.pas:2144
+#: packerform.pas:2154
 msgid "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien."
 msgstr "Junta faixas separadas já prontas (master e 4 stems) em arquivos stem do Traktor, sem separação por IA."
 
-#: packerform.pas:773
+#: packerform.pas:774
 msgid "Song"
 msgstr "Música"
 
-#: packerform.pas:1776
+#: packerform.pas:1786
 msgid "Song %d von %d: %s"
 msgstr "Música %d de %d: %s"
 
-#: packerform.pas:1521
+#: packerform.pas:1531
 msgid "Songs gefunden: %d, bereit zum Packen: %d."
 msgstr "Músicas encontradas: %d, prontas para empacotar: %d."
 
-#: packerform.pas:714
+#: packerform.pas:715
 msgid "Songs suchen"
 msgstr "Procurar músicas"
 
-#: packerform.pas:664
+#: packerform.pas:665
 msgid "Sonst werden Songs übersprungen, deren Stem-Datei es schon gibt."
 msgstr "Caso contrário, as músicas cujo arquivo stem já existe são ignoradas."
 
-#: packerform.pas:586
+#: packerform.pas:587
 msgid "Spur"
 msgstr "Faixa"
 
-#: packerform.pas:545
+#: packerform.pas:546
 msgid "Spurnamen …"
 msgstr "Nomes das faixas…"
 
-#: packerform.pas:775
+#: packerform.pas:776
 msgid "Status"
 msgstr "Status"
 
-#: packerform.pas:360
+#: packerform.pas:361
 msgid "Stem %d"
 msgstr "Stem %d"
 
-#: packerform.pas:1802
+#: packerform.pas:1812
 msgid "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d."
 msgstr "Arquivos stem criados: %d, erros: %d, ignorados: %d."
 
-#: packerform.pas:589
+#: packerform.pas:590
 msgid "Stem-Name"
 msgstr "Nome do stem"
 
@@ -381,11 +381,11 @@ msgstr "Nome do stem"
 msgid "StemPacker bleibt gratis, ohne Abo und ohne Werbung. Ich entwickle es in meiner Freizeit, mit viel Zeit und Herzblut."
 msgstr "O StemPacker continua grátis, sem assinatura e sem anúncios. Eu o desenvolvo no meu tempo livre, com muito tempo e dedicação."
 
-#: packerform.pas:774
+#: packerform.pas:775
 msgid "Stems"
 msgstr "Stems"
 
-#: packerform.pas:1639
+#: packerform.pas:1649
 msgid "Tags lesen"
 msgstr "Lendo tags"
 
@@ -393,15 +393,15 @@ msgstr "Lendo tags"
 msgid "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!"
 msgstr "E se não, tudo bem. Bom set!"
 
-#: packerform.pas:576
+#: packerform.pas:577
 msgid "Unterordner durchsuchen"
 msgstr "Procurar nas subpastas"
 
-#: packerform.pas:663
+#: packerform.pas:664
 msgid "Vorhandene überschreiben"
 msgstr "Sobrescrever existentes"
 
-#: packerform.pas:561
+#: packerform.pas:562
 msgid "Vorlage:"
 msgstr "Modelo:"
 
@@ -413,83 +413,83 @@ msgstr "Continuar"
 msgid "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht."
 msgstr "Se o StemPacker economiza seu tempo, um café ajuda a mantê-lo vivo."
 
-#: packerform.pas:776
+#: packerform.pas:777
 msgid "Ziel"
 msgstr "Destino"
 
-#: packerform.pas:611
+#: packerform.pas:612
 msgid "Ziel:"
 msgstr "Destino:"
 
-#: packerform.pas:1690
+#: packerform.pas:1700
 msgid "abgebrochen"
 msgstr "cancelado"
 
-#: packerform.pas:1506
+#: packerform.pas:1516
 msgid "bereit"
 msgstr "pronto"
 
-#: packerform.pas:1504
+#: packerform.pas:1514
 msgid "bereit, mit Stille gefüllt: "
 msgstr "pronto, preenchido com silêncio: "
 
-#: packerform.pas:1580
+#: packerform.pas:1590
 msgid "der Master"
 msgstr "o master"
 
-#: packerform.pas:1580
+#: packerform.pas:1590
 msgid "die längste Spur"
 msgstr "a faixa mais longa"
 
-#: packerform.pas:1498
+#: packerform.pas:1508
 msgid "fehlt: "
 msgstr "faltando: "
 
-#: packerform.pas:1731
+#: packerform.pas:1741
 msgid "fertig"
 msgstr "concluído"
 
-#: packerform.pas:1727
+#: packerform.pas:1737
 msgid "fertig, Achtung: "
 msgstr "concluído, atenção: "
 
-#: packerform.pas:277
+#: packerform.pas:278
 msgid "fertige Spuren zu Stem-Dateien packen"
 msgstr "empacotar faixas prontas em arquivos stem"
 
-#: packerform.pas:295
+#: packerform.pas:296
 msgid "ffmpeg.exe nicht gefunden – wird beim ersten Gebrauch abgefragt."
 msgstr "ffmpeg.exe não encontrado – será solicitado no primeiro uso."
 
-#: packerform.pas:1887
+#: packerform.pas:1897
 msgid "ffmpeg.exe wurde nicht gefunden."
 msgstr "ffmpeg.exe não foi encontrado."
 
-#: packerform.pas:1500
+#: packerform.pas:1510
 msgid "gibt es schon, wird übersprungen"
 msgstr "já existe, será ignorado"
 
-#: packerform.pas:629
+#: packerform.pas:630
 msgid "in diesen Ordner:"
 msgstr "nesta pasta:"
 
-#: packerform.pas:449 packerform.pas:838
+#: packerform.pas:450 packerform.pas:839
 msgid "leer = wie Master"
 msgstr "vazio = igual ao master"
 
-#: packerform.pas:451
+#: packerform.pas:452
 msgid "leer = wie Stem %d"
 msgstr "vazio = igual ao stem %d"
 
-#: packerform.pas:619
+#: packerform.pas:620
 msgid "neben die Master-Datei"
 msgstr "ao lado do arquivo master"
 
-#: packerform.pas:1669
+#: packerform.pas:1679
 msgid "wird gepackt …"
 msgstr "empacotando…"
 
-#: packerform.pas:1465
+#: packerform.pas:1475
 msgid "ähnlich: „%s“"
 msgstr "parecido: “%s”"
 

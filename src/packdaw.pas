@@ -83,7 +83,12 @@
     Findet die bisherige Erkennung (packdetect) Songs, liesse dabei aber
     Spuren liegen (Bitwig mit Projektnamen: "Song - Keys", "Song - Pads"
     neben "Song - Synth"), gewinnt die DAW-Erkennung, wenn sie alle
-    Dateien der bisherigen Songs mitnimmt (DawVorrang).
+    Dateien der bisherigen Songs mitnimmt (DawVorrang). Nur Stems zählen
+    als liegengelassen (ein bisheriger Song mit nur einer Master-Datei
+    "Song - Keys" deckt Keys nicht ab). Heisst der bisherige Song nur wie
+    der Titel ("Song" im Ordner "Artist - Song"), gilt der Name als gleich.
+    Liegt neben "Other" noch eine weitere Spur in Other, bleibt es bei der
+    bisherigen Erkennung (Other enthält die Spur vielleicht schon).
 
   Benutzung
     Cfg := TDawConfig.Create;  Cfg.LoadFromFile(...);
@@ -107,7 +112,11 @@
                        Nummer vor "Künstler - Titel"; nach sechster
                        Prüfung: DawVorrang, Akzente falten, Unterordner
                        "Stems 24bit" u. ä., Sammelordner mit Projektnamen,
-                       weitere Kategorien, zwei Master -> überspringen
+                       weitere Kategorien, zwei Master -> überspringen;
+                       nach siebter Prüfung: Zahl nur bei manchen Dateien
+                       nach dem Projektnamen -> überspringen, Projektname
+                       "One"/"Studio" ist ein Songname, Vorrang zählt nur
+                       Stems und kennt Titel-Namen
   ============================================================================ }
 unit packdaw;
 
@@ -1110,6 +1119,7 @@ var
   Found: TList;                       // gefundene Songs, vor dem Doppel-Test
   Num, NExact: Integer;
   OtherTxt: TStringList;              // Spurnamen der Rolle Other (Kategorie-Test)
+  PNums: TStringList;                 // Wörter nach dem Projektnamen (Nummern-Test)
   Above: Boolean;                     // Songname kommt von oberhalb des gezogenen Ordners
   Walked: Boolean;                    // Songname vom Ordner darüber ("\Stems" weggelassen)
   PrefixNamed: Boolean;               // Songname kommt vom Projektnamen der Dateien
@@ -1226,6 +1236,31 @@ var
         if not (IsNumber(T[k]) or Cfg.IsExactly(T[k], DW_GENERIC) or IsMasterExtra(T[k]) or
                 (T[k] = 'bpm') or (Copy(T[k], Length(T[k]) - 2, 3) = 'bpm') or
                 (Pos(' ' + T[k] + ' ', ' studio one fl pro tools ') > 0) or
+                ((Length(T[k]) >= 2) and (T[k][1] = 'v') and IsNumber(Copy(T[k], 2, MaxInt)))) then Exit;
+      Result := True;
+    finally
+      T.Free;
+    end;
+  end;
+
+  { Ist der gemeinsame Projektname der Dateien nur ein allgemeines Wort?
+    Strenger als AllGeneric: "One", "Studio", "Pro" sind hier echte
+    Songnamen. Allgemein nur: genau ein Eintrag der Liste ("Stems",
+    "Final Mix") oder nur Zahlen, "v2", "bpm" und Listenwörter. }
+  function PrefixGeneric(const N: string): Boolean;
+  var
+    T: TStringList;
+    k: Integer;
+  begin
+    Result := False;
+    if N = '' then Exit;
+    if Cfg.IsExactly(N, DW_GENERIC) then Exit(True);
+    T := TStringList.Create;
+    try
+      SplitWords(N, T);
+      for k := 0 to T.Count - 1 do
+        if not (IsNumber(T[k]) or Cfg.IsExactly(T[k], DW_GENERIC) or
+                (T[k] = 'bpm') or (Copy(T[k], Length(T[k]) - 2, 3) = 'bpm') or
                 ((Length(T[k]) >= 2) and (T[k][1] = 'v') and IsNumber(Copy(T[k], 2, MaxInt)))) then Exit;
       Result := True;
     finally
@@ -1446,6 +1481,7 @@ begin
   Nums := TStringList.Create;
   Found := TList.Create;
   OtherTxt := TStringList.Create;
+  PNums := TStringList.Create;
   PrepSorted(Seen2);
   PrepSorted(Nums);                                   // Schlüssel sind schon normalisiert
   PrepSorted(Same);
@@ -1594,12 +1630,34 @@ begin
         end;
         Prefix := '';
       end;
+      { Nach dem Projektnamen tragen nur manche Dateien eine Zahl
+        ("MyTrack - Drums" neben "MyTrack 2 - Synth"): die Zahl gehört
+        wohl zum Namen eines zweiten Projekts, keine Spurnummer. Nicht
+        mischen. "808" ist ein Spurname und zählt nicht als Nummer. }
+      if Prefix <> '' then
+      begin
+        j := 0;
+        for i := 0 to Norms.Count - 1 do
+          if Copy(Norms[i], 1, Length(Prefix) + 1) = Prefix + ' ' then
+          begin
+            SplitWords(Copy(Norms[i], Length(Prefix) + 2, MaxInt), PNums);
+            if (PNums.Count > 1) and IsNumber(PNums[0]) and not Cfg.IsTrackName(PNums[0]) then
+              Inc(j, 100)
+            else
+              Inc(j);
+          end;
+        if (j div 100 > 0) and (j mod 100 > 0) then
+        begin
+          Skip('nur manche Dateien haben nach „' + Prefix + '“ eine Zahl (zwei Projekte?)');
+          Continue;
+        end;
+      end;
       { Ordner ohne "Künstler - Titel", alle Dateien mit gemeinsamem
         Projektnamen ("Bitwig Exports\MyTrack - Drums.wav ..."): der
         Projektname ist der Songname (der Ordner ist oft nur ein Sammelordner) }
       PrefixNamed := False;
       if (Artist = '') and (Prefix <> '') and (Prefix <> NormDir) and (Prefix <> NormName) and
-         not AllGeneric(Prefix) then
+         not PrefixGeneric(Prefix) then
       begin
         Txt := OrigPrefix(ExtractFileNameOnly(Files[0]), Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1);
         if Txt <> '' then
@@ -1889,6 +1947,7 @@ begin
     Nums.Free;
     Found.Free;
     OtherTxt.Free;
+    PNums.Free;
     Names.Free;
     Paths.Free;
     Dirs.Free;
@@ -1912,6 +1971,7 @@ end;
 function DawVorrang(OldSongs, DawSongs: TList): Boolean;
 var
   OldF, DawF, StemF: TStringList;     // Dateien bisher / DAW (alle) / DAW nur Stems
+  OldStem: TStringList;               // Dateien bisher, nur Stems (ohne Master)
   i, r, k, d: Integer;
   S, D2: TPackSong;
   Lost, Found: Boolean;
@@ -1946,16 +2006,22 @@ begin
   OldF := TStringList.Create;
   DawF := TStringList.Create;
   StemF := TStringList.Create;
+  OldStem := TStringList.Create;
   T := TStringList.Create;
   try
     OldF.CaseSensitive := True; OldF.Sorted := True; OldF.Duplicates := dupIgnore;
     DawF.CaseSensitive := True; DawF.Sorted := True; DawF.Duplicates := dupIgnore;
     StemF.CaseSensitive := True; StemF.Sorted := True; StemF.Duplicates := dupIgnore;
+    OldStem.CaseSensitive := True; OldStem.Sorted := True; OldStem.Duplicates := dupIgnore;
     for i := 0 to OldSongs.Count - 1 do
     begin
       S := TPackSong(OldSongs[i]);
       for r := 0 to ROLE_COUNT - 1 do
-        if S.Files[r] <> '' then OldF.Add(Key(S.Files[r]));
+        if S.Files[r] <> '' then
+        begin
+          OldF.Add(Key(S.Files[r]));
+          if r > 0 then OldStem.Add(Key(S.Files[r]));
+        end;
     end;
     for i := 0 to DawSongs.Count - 1 do
     begin
@@ -1977,7 +2043,7 @@ begin
       nicht nimmt (ein Master zählt nicht) }
     Lost := False;
     for i := 0 to StemF.Count - 1 do
-      if OldF.IndexOf(StemF[i]) < 0 then begin Lost := True; Break; end;
+      if OldStem.IndexOf(StemF[i]) < 0 then begin Lost := True; Break; end;
     if not Lost then Exit;
     for i := 0 to OldF.Count - 1 do
       if DawF.IndexOf(OldF[i]) < 0 then Exit;     // bisheriger Song ginge verloren
@@ -1996,7 +2062,10 @@ begin
             Found := True;
         if Found then
         begin
-          if DawNormalize(StemTailLess(S.Name)) <> DawNormalize(D2.Name) then Exit;
+          { gleicher Name, oder bisher nur der Titel ("Song" im Ordner
+            "Artist - Song"): der DAW-Name ist dann vollständiger }
+          if (DawNormalize(StemTailLess(S.Name)) <> DawNormalize(D2.Name)) and
+             ((D2.Title = '') or (DawNormalize(StemTailLess(S.Name)) <> DawNormalize(D2.Title))) then Exit;
           Break;
         end;
       end;
@@ -2006,6 +2075,7 @@ begin
     OldF.Free;
     DawF.Free;
     StemF.Free;
+    OldStem.Free;
     T.Free;
   end;
 end;

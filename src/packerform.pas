@@ -31,7 +31,8 @@
                         Liesse die bisherige Erkennung Spuren liegen (Bitwig
                         mit Projektnamen), gewinnt die DAW-Erkennung
                         (DawStattBisher, DawVorrang). Spalte "Stems", Zahl
-                        übersprungener Ordner in der Statuszeile.
+                        übersprungener Ordner in der Statuszeile, auch nach
+                        „Songs suchen“ (ShowDawState).
   ----------------------------------------------------------------------------
   ZWECK: Hauptfenster des Elospeed StemPacker
 
@@ -157,6 +158,7 @@ type
     procedure ShowExpert;
     procedure RunDetect(const Folder: string);
     function  RunDawDetect(const Folder: string): Boolean;
+    procedure ShowDawState;
     function  DawStattBisher(const Folder: string; const Det: TDetectResult): Boolean;
     procedure FindDaw(Songs: TList; Log: Boolean);
     procedure LeaveDaw;
@@ -1140,6 +1142,14 @@ begin
   UpdateEnabled;
   Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
   ShowSongs;
+  ShowDawState;
+end;
+
+{ TPackerForm.ShowDawState
+  Erkennungszeile und Statuszeile im DAW-Modus nach jeder Suche
+  nachführen (Anzahl Songs, übersprungene Ordner) }
+procedure TPackerForm.ShowDawState;
+begin
   FDetect.Caption := Format(_('Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.'), [FSongs.Count]);
   if FDawSkipped > 0 then
     FStatus.Caption := FStatus.Caption + '  ' +
@@ -1407,6 +1417,7 @@ begin
     FindSongs(GetRules, FSongs);
   Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
   ShowSongs;
+  if FDaw then ShowDawState;
 end;
 
 procedure TPackerForm.ShowSongs;
