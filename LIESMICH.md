@@ -8,7 +8,7 @@ Macht aus **fertigen Einzelspuren Traktor-Stem-Dateien** (`*.stem.mp4`), **ohne 
 
 Der StemPacker gehört zur Familie von [Elospeed StemMaker](https://github.com/Elospeed/StemMaker). StemMaker *trennt* Musik mit KI in Stems, der StemPacker *verpackt* Stems, die es schon gibt.
 
-> **Stand:** Version 0.3, Version 0.1 mit 178 Songs in Traktor Pro 4 getestet. Bitte mit Kopien der eigenen Dateien arbeiten.
+> **Stand:** Version 0.5, Version 0.1 mit 178 Songs in Traktor Pro 4 getestet. Bitte mit Kopien der eigenen Dateien arbeiten.
 
 ## Funktionen
 
@@ -53,7 +53,7 @@ Lazarus 3.8 (Free Pascal 3.2.2), keine Zusatzpakete:
 lazbuild -B --os=win64 --cpu=x86_64 --ws=win32 src/StemPacker.lpi
 ```
 
-Die Exe landet in `bin\`. Sprachdateien: `python lang-tools/i18n.py src src/lang` (Übersetzungen in `lang-tools/en.json` und `es.json`). Download-ZIP: `tools/release-zip.sh bin/StemPacker.exe ausgabe`. Jeder Push und Pull Request wird von GitHub Actions gebaut (`.github/workflows/build.yml`).
+Die Exe landet in `bin\`. Sprachdateien: `python lang-tools/i18n.py src src/lang` (Übersetzungen in `lang-tools/<Code>.json`, eine Datei pro Sprache). Download-ZIP: `tools/release-zip.sh bin/StemPacker.exe ausgabe`. Jeder Push und Pull Request wird von GitHub Actions gebaut (`.github/workflows/build.yml`).
 
 Entwickler-Dokumente: [CHANGELOG](CHANGELOG.md), [ROADMAP](ROADMAP.md), [TODO](TODO.md), [Entwicklungsregeln](docs/ENTWICKLUNGSREGELN.md), [Entwicklungslog](docs/ENTWICKLUNGSLOG.md), [Testversionen](docs/TESTVERSIONEN.md), [Ideen](docs/IDEEN.md).
 

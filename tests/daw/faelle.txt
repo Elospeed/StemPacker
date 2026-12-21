@@ -852,3 +852,102 @@ Downloads/Bass Lesson.mp3
 Downloads/Vocals.wav
 Downloads/Piano.wav
 Downloads/Guitar.wav
+#r3_lead_vocal
+X - Lead/Drums.wav
+X - Lead/Bass.wav
+X - Lead/Synth Lead.wav
+X - Lead/Vox Lead.wav
+X - Lead/Main Vocal 2.wav
+#r3_vocals_vox_dup
+X - Dup/Drums.wav
+X - Dup/Bass.wav
+X - Dup/Other.wav
+X - Dup/Vocals.wav
+X - Dup/Vox.wav
+#r3_bv_same_number
+X - BV/Drums.wav
+X - BV/Bass.wav
+X - BV/Other.wav
+X - BV/BV 1.wav
+X - BV/BV 01.wav
+#r3_guitars_music
+X - GM/Drums.wav
+X - GM/Bass.wav
+X - GM/Guitars.wav
+X - GM/Music.wav
+X - GM/Vocals.wav
+#r3_drums_perc_ok
+X - DP/Drums.wav
+X - DP/Percussion.wav
+X - DP/Bass.wav
+X - DP/Keys.wav
+X - DP/Vocals.wav
+#r3_ableton_returns
+X - Abl/1-Drums.wav
+X - Abl/2-Bass.wav
+X - Abl/3-Keys.wav
+X - Abl/4-Vocals.wav
+X - Abl/A-Reverb.wav
+X - Abl/B-Delay.wav
+#r3_pack_ancestor
+Loopmasters Deep House/X - Y/Drums.wav
+Loopmasters Deep House/X - Y/Bass.wav
+Loopmasters Deep House/X - Y/Keys.wav
+Loopmasters Deep House/X - Y/Vocals.wav
+#r3_stems_v1_folder
+X - Z/Stems v1/Drums.wav
+X - Z/Stems v1/Bass.wav
+X - Z/Stems v1/Keys.wav
+X - Z/Stems v1/Vocals.wav
+#r3_generic_mp3_folder
+X - M/MP3/Drums.mp3
+X - M/MP3/Bass.mp3
+X - M/MP3/Keys.mp3
+X - M/MP3/Vocals.mp3
+#r3_fullwidth
+アーティスト－曲 (Stems)/Drums.wav
+アーティスト－曲 (Stems)/Bass.wav
+アーティスト－曲 (Stems)/Other.wav
+アーティスト－曲 (Stems)/Vocals.wav
+#r3_master_artist_title
+Art - Tune (Stems)/Art - Tune.wav
+Art - Tune (Stems)/Drums.wav
+Art - Tune (Stems)/Bass.wav
+Art - Tune (Stems)/Other.wav
+Art - Tune (Stems)/Vocals.wav
+#r3_name_collision
+Coll - Song/Drums.wav
+Coll - Song/Bass.wav
+Coll - Song/Other.wav
+Coll - Song/Vocals.wav
+Coll - Song (Stems)/Drums.wav
+Coll - Song (Stems)/Bass.wav
+Coll - Song (Stems)/Other.wav
+Coll - Song (Stems)/Vocals.wav
+#r3_vocals_numbered
+X - VN/Drums.wav
+X - VN/Bass.wav
+X - VN/Other.wav
+X - VN/Vocals 1.wav
+X - VN/Vocals 2.wav
+#r3_fx_words
+X - FX/Drums.wav
+X - FX/Bass.wav
+X - FX/Riser.wav
+X - FX/Impact.wav
+X - FX/Sax.wav
+X - FX/Vocals.wav
+#r3_stems_v1_v2
+X - V/Stems v1/Drums.wav
+X - V/Stems v1/Bass.wav
+X - V/Stems v1/Keys.wav
+X - V/Stems v1/Vocals.wav
+X - V/Stems v2/Drums.wav
+X - V/Stems v2/Bass.wav
+X - V/Stems v2/Keys.wav
+X - V/Stems v2/Vocals.wav
+#r3_remix_stems
+X - R/Remix Stems/Drums.wav
+X - R/Remix Stems/Bass.wav
+X - R/Remix Stems/Keys.wav
+X - R/Remix Stems/Vocals.wav

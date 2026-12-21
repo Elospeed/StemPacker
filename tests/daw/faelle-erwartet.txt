@@ -29,7 +29,7 @@
    log  Sigur Rós - Hoppípolla (Stems) | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Piano.wav | Vocals: Vocals.wav
    log  坂本龍一 - 戦場のメリークリスマス | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Piano.wav | Vocals: Vocals.wav
    SONG Björk – Jóga [Björk|Jóga] 0: 1:Drums.wav 2:Bass.wav 3:Strings.wav 4:Vocals.wav
-   SONG Sigur Rós - Hoppípolla (Stems) [Sigur Rós|Hoppípolla] 0: 1:Drums.wav 2:Bass.wav 3:Piano.wav 4:Vocals.wav
+   SONG Sigur Rós - Hoppípolla [Sigur Rós|Hoppípolla] 0: 1:Drums.wav 2:Bass.wav 3:Piano.wav 4:Vocals.wav
    SONG 坂本龍一 - 戦場のメリークリスマス [坂本龍一|戦場のメリークリスマス] 0: 1:Drums.wav 2:Bass.wav 3:Piano.wav 4:Vocals.wav
 == bitwig_title_words  old=0
    log  Artist - Kit: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
@@ -68,10 +68,10 @@
    log  Vengeance Essential | Master: - | Drums: Kick.wav + Snare.wav | Bass: Bass.wav | Other: Lead.wav | Vocals: Vocal.wav
    SONG Vengeance Essential [|Vengeance Essential] 0: 1:Kick.wav+Snare.wav 2:Bass.wav 3:Lead.wav 4:Vocal.wav
 == samplepack2  old=0
-   log  Producer - Hits: alle Spuren nummeriert (Sample-Ordner?), Ordner wird übersprungen
+   log  Producer - Hits: Sammelspur „vox“ ist nummeriert, Ordner wird übersprungen
    (kein Song)
 == samplepack3  old=0
-   log  Splice - Trap: Vox Chop.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   log  Splice - Trap: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
    (kein Song)
 == promo  old=0
    log  Artist - Track: Artist - Track (Dub).wav ist eine andere Fassung oder Kopie, Ordner wird übersprungen
@@ -395,8 +395,10 @@
    SONG A - T/A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
 == two_subs_same_parent  old=0
    log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   log  A - T | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
    log  A - T: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
-   SONG A - T/A - T [A|T] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+   log  A - T: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   (kein Song)
 == only_two_stems_master  old=0
    log  A - T: nur 2 verschiedene Stems, Ordner wird übersprungen
    (kein Song)
@@ -420,3 +422,57 @@
 == dl_folder  old=0
    log  Downloads: Bass Lesson.mp3 ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)
+== r3_lead_vocal  old=0
+   log  X - Lead | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Synth Lead.wav | Vocals: Main Vocal 2.wav + Vox Lead.wav
+   SONG X - Lead [X|Lead] 0: 1:Drums.wav 2:Bass.wav 3:Synth Lead.wav 4:Main Vocal 2.wav+Vox Lead.wav
+== r3_vocals_vox_dup  old=0
+   log  X - Dup: Spur „vocal“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== r3_bv_same_number  old=0
+   log  X - BV: Spur „bv 01“ ist mehrfach da, Ordner wird übersprungen
+   (kein Song)
+== r3_guitars_music  old=0
+   log  X - GM: Other hat zwei Sammelspuren, Ordner wird übersprungen
+   (kein Song)
+== r3_drums_perc_ok  old=0
+   log  X - DP | Master: - | Drums: Drums.wav + Percussion.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG X - DP [X|DP] 0: 1:Drums.wav+Percussion.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== r3_ableton_returns  old=0
+   log  X - Abl | Master: - | Drums: 1-Drums.wav | Bass: 2-Bass.wav | Other: 3-Keys.wav + A-Reverb.wav + B-Delay.wav | Vocals: 4-Vocals.wav
+   SONG X - Abl [X|Abl] 0: 1:1-Drums.wav 2:2-Bass.wav 3:3-Keys.wav+A-Reverb.wav+B-Delay.wav 4:4-Vocals.wav
+== r3_pack_ancestor  old=0
+   log  X - Y: Name klingt nach Samples/Kit/Album, Ordner wird übersprungen
+   (kein Song)
+== r3_stems_v1_folder  old=0
+   log  X - Z | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG X - Z/X - Z [X|Z] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav
+== r3_generic_mp3_folder  old=0
+   log  X - M | Master: - | Drums: Drums.mp3 | Bass: Bass.mp3 | Other: Keys.mp3 | Vocals: Vocals.mp3
+   SONG X - M/X - M [X|M] 0: 1:Drums.mp3 2:Bass.mp3 3:Keys.mp3 4:Vocals.mp3
+== r3_fullwidth  old=0
+   log  アーティスト－曲 (Stems) | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG アーティスト－曲 [|アーティスト－曲] 0: 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r3_master_artist_title  old=0
+   log  Art - Tune (Stems) | Master: Art - Tune.wav | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   SONG Art - Tune [Art|Tune] 0:Art - Tune.wav 1:Drums.wav 2:Bass.wav 3:Other.wav 4:Vocals.wav
+== r3_name_collision  old=0
+   log  Coll - Song (Stems) | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   log  Coll - Song | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Other.wav | Vocals: Vocals.wav
+   log  Coll - Song: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   log  Coll - Song: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   (kein Song)
+== r3_vocals_numbered  old=0
+   log  X - VN: Sammelspur „vocals“ ist nummeriert, Ordner wird übersprungen
+   (kein Song)
+== r3_fx_words  old=0
+   log  X - FX | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Impact.wav + Riser.wav + Sax.wav | Vocals: Vocals.wav
+   SONG X - FX [X|FX] 0: 1:Drums.wav 2:Bass.wav 3:Impact.wav+Riser.wav+Sax.wav 4:Vocals.wav
+== r3_stems_v1_v2  old=0
+   log  X - V | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   log  X - V | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   log  X - V: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   log  X - V: gleicher Songname wie ein anderer Ordner, Ordner wird übersprungen
+   (kein Song)
+== r3_remix_stems  old=0
+   log  Remix Stems | Master: - | Drums: Drums.wav | Bass: Bass.wav | Other: Keys.wav | Vocals: Vocals.wav
+   SONG X - R/Remix Stems [|Remix Stems] 0: 1:Drums.wav 2:Bass.wav 3:Keys.wav 4:Vocals.wav

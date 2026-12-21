@@ -65,7 +65,7 @@ the right; Traktor shows them directly.
 
 SETTINGS
 --------
-- Target: next to the master file, or into a folder of your choice
+- Destination: next to the master file, or into a folder of your choice
   (subfolders are kept).
 - Format: AAC 320 kbit/s (like Traktor stems), ALAC lossless 16 bit /
   44.1 kHz, or ALAC 24 bit at the original sample rate (TEST: not yet
@@ -106,7 +106,7 @@ FOLDER CONTENTS
   StemPacker-User-Guide.pdf   full guide with pictures (English)
   Example\                    3 short test songs (test tones) to try it
   LICENSE.txt                 licence (MIT)
-  lang\                       language files (English, Spanish)
+  lang\                       language files (8 languages besides German)
   tools\ffmpeg.exe            FFmpeg (LGPL), does the actual audio work
   tools\FFMPEG-LICENSE.txt    FFmpeg licence
   tools\FFMPEG-SOURCE.txt     FFmpeg source code

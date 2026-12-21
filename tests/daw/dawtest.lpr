@@ -247,7 +247,7 @@ begin
     Expect('b19', 'Vier||Vier|0:|1:Schlagzeug.wav|2:Bass.wav|3:Gitarre.wav|4:Gesang.wav');
     { 20: "(Stems)" im Ordnernamen gehört nicht zum Titel }
     for i := 0 to 2 do Touch('b20/A - B (Stems)/' + B3[i] + '.wav');
-    Expect('b20', 'A - B (Stems)|A|B|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:');
+    Expect('b20', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:');
 
     { 21: Gesamtmix mit Titel im Namen wird Master, nicht Other }
     for i := 0 to 3 do Touch('b21/Artist - Title/' + B17[i] + '.wav');

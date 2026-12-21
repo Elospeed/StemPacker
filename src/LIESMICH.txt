@@ -108,7 +108,7 @@ INHALT DES ORDNERS
   StemPacker-User-Guide.pdf   ausführliche Anleitung mit Bildern (Englisch)
   Example\                    3 kurze Test-Songs (Testtöne) zum Ausprobieren
   LICENSE.txt                 Lizenz (MIT)
-  lang\                       Sprachdateien (Englisch, Spanisch)
+  lang\                       Sprachdateien (8 Sprachen ausser Deutsch)
   tools\ffmpeg.exe            FFmpeg (LGPL), macht die eigentliche Tonarbeit
   tools\FFMPEG-LICENSE.txt    Lizenz von FFmpeg
   tools\FFMPEG-SOURCE.txt     Quellcode von FFmpeg
