@@ -107,6 +107,7 @@ type
     FBtnDaw    : TButton;                                  // „Spurnamen …“ (nur im DAW-Modus sichtbar)
     FDaw       : Boolean;                                  // DAW-Modus: ein Ordner pro Song (packdaw.pas)
     FDawRoot   : string;                                   // gezogener Ordner im DAW-Modus
+    FFillVorDaw: Boolean;                                  // „still füllen“ vor dem DAW-Modus (wird gespeichert)
     FPTop      : TPanel;                                   // Vorlage + Schalter (nur im erweiterten Modus)
     FHead      : TPanel;                                   // Spaltenüberschriften der fünf Zeilen
     FOptPanels : array[0..2] of TPanel;                    // Ziel, Format, Extras (für die Reihenfolge)
@@ -805,7 +806,7 @@ begin
   FRbNext.Enabled := not FBusy;
   FRbFolder.Enabled := not FBusy;
   FCbFormat.Enabled := not FBusy;
-  FChkFill.Enabled := not FBusy;
+  FChkFill.Enabled := not FBusy and not FDaw;           // DAW-Modus: immer still füllen
   FChkCover.Enabled := not FBusy;
   FChkOver.Enabled := not FBusy;
   FBtnScan.Enabled := not FBusy;
@@ -999,6 +1000,9 @@ begin
   end;
   FDaw := True;
   Log(Format('Erkennung: DAW-Export in %s', [Folder]));
+  { Im DAW-Modus werden fehlende Stems immer still gefüllt (Instrumental
+    ohne Vocals). Der Haken zeigt das, gespeichert wird die eigene Wahl. }
+  FFillVorDaw := FChkFill.Checked;
   { Stem-Namen und Farben wie StemMaker (Drums, Bass, Other, Vox) }
   FLoading := True;
   try
@@ -1010,22 +1014,40 @@ begin
   finally
     FLoading := False;
   end;
+  FLoading := True;
+  try
+    FChkFill.Checked := True;
+  finally
+    FLoading := False;
+  end;
   FBtnDaw.Visible := True;
   FDetect.Font.Color := clGrayText;
   FDetect.Hint := Folder;
   UpdateEnabled;
   ScanSongs;
-  FDetect.Caption := Format(_('Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.'),
-    [FSongs.Count]);
+  FDetect.Caption := Format(_('Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.'), [FSongs.Count]);
 end;
 
 { TPackerForm.LeaveDaw
   DAW-Modus aus (neuer Ordner, „selbst einstellen“) }
 procedure TPackerForm.LeaveDaw;
 begin
+  if FDaw then
+  begin
+    FLoading := True;
+    try
+      FChkFill.Checked := FFillVorDaw;                     // eigene Wahl zurück
+    finally
+      FLoading := False;
+    end;
+  end;
   FDaw := False;
   FDawRoot := '';
-  if FBtnDaw <> nil then FBtnDaw.Visible := False;
+  if FBtnDaw <> nil then
+  begin
+    FBtnDaw.Visible := False;
+    UpdateEnabled;
+  end;
 end;
 
 { TPackerForm.BtnDawClick
@@ -1139,7 +1161,10 @@ begin
       Ini.WriteBool('Ziel', 'EigenerOrdner', FRbFolder.Checked);
       Ini.WriteString('Ziel', 'Ordner', Trim(FEdOut.Text));
       Ini.WriteInteger('Ziel', 'Format', FCbFormat.ItemIndex);
-      Ini.WriteBool('Ziel', 'StilleFuellen', FChkFill.Checked);
+      if FDaw then
+        Ini.WriteBool('Ziel', 'StilleFuellen', FFillVorDaw)   // DAW-Modus: Haken ist nur Anzeige
+      else
+        Ini.WriteBool('Ziel', 'StilleFuellen', FChkFill.Checked);
       Ini.WriteBool('Ziel', 'CoverAusOrdner', FChkCover.Checked);
       Ini.WriteBool('Ziel', 'Ueberschreiben', FChkOver.Checked);
       Ini.WriteBool('Ansicht', 'SelbstEinstellen', FChkExpert.Checked);
@@ -1840,6 +1865,9 @@ begin
     LeaveDaw;
     FreeSongs(FSongs);
     FList.Items.Clear;
+    FDetect.Font.Color := clGrayText;
+    FDetect.Caption := _('Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“.');
+    FStatus.Caption := '';
   end;
   ShowExpert;
 end;

@@ -112,7 +112,7 @@
  "Weiter": "Continuar",
  "Der Ordner %s existiert nicht mehr.": "La carpeta %s ya no existe.",
  "Die Datei %s konnte nicht angelegt werden.": "No se pudo crear el archivo %s.",
- "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Detectado: exportación de DAW, una carpeta por canción (%d). El artista y el título se toman del nombre de la carpeta.",
  "Spurnamen …": "Nombres de pistas …",
- "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Qué nombres de pista pertenecen a Drums, Bass, Other y Vocals. Añade tus propias palabras para tu DAW y vuelve a arrastrar la carpeta."
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Qué nombres de pista pertenecen a Drums, Bass, Other y Vocals. Añade tus propias palabras para tu DAW y vuelve a arrastrar la carpeta.",
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detectado: exportación de DAW, %d carpetas de canción «Artista - Título»."
 }

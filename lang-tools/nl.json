@@ -112,7 +112,7 @@
  "Weiter": "Verder",
  "Der Ordner %s existiert nicht mehr.": "De map %s bestaat niet meer.",
  "Die Datei %s konnte nicht angelegt werden.": "Het bestand %s kon niet worden aangemaakt.",
- "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Herkend: DAW-export, één map per nummer (%d). Artiest en titel komen uit de mapnaam.",
  "Spurnamen …": "Spoornamen …",
- "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Welke spoornamen bij Drums, Bass, Other en Vocals horen. Voeg eigen woorden voor je DAW toe en sleep de map daarna opnieuw."
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Welke spoornamen bij Drums, Bass, Other en Vocals horen. Voeg eigen woorden voor je DAW toe en sleep de map daarna opnieuw.",
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Herkend: DAW-export, %d nummermappen „Artiest - Titel”."
 }

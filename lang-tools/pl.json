@@ -112,7 +112,7 @@
  "Weiter": "Dalej",
  "Der Ordner %s existiert nicht mehr.": "Folder %s już nie istnieje.",
  "Die Datei %s konnte nicht angelegt werden.": "Nie można utworzyć pliku %s.",
- "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Wykryto: eksport z DAW, jeden folder na utwór (%d). Wykonawca i tytuł pochodzą z nazwy folderu.",
  "Spurnamen …": "Nazwy ścieżek …",
- "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Które nazwy ścieżek należą do Drums, Bass, Other i Vocals. Dodaj własne słowa dla swojego DAW, a potem przeciągnij folder ponownie."
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Które nazwy ścieżek należą do Drums, Bass, Other i Vocals. Dodaj własne słowa dla swojego DAW, a potem przeciągnij folder ponownie.",
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Wykryto: eksport z DAW, %d folderów utworów „Wykonawca - Tytuł”."
 }
