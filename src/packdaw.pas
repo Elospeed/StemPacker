@@ -1144,6 +1144,8 @@ var
   NumSeen: TStringList;               // Projektnummern schon gesehen (Nummern-Test)
   NNum, NPlain, PWords, pk: Integer;  // Dateien mit / ohne Projektnummer, Wörter im Projektnamen, Stelle
   ProjHit, Dup: Boolean;              // sicheres Zeichen für ein zweites Projekt / Zahl mehrmals
+  SepHit, DashDup: Boolean;           // Trenner nach der Zahl / "- 2 -" mehrmals
+  NPlainStem: Integer;                // Spuren ohne Zahl (ohne Master)
   PlainDash, NumNoDash: Boolean;      // "MyTrack - Drums" / "MyTrack 2 Keys": Stil verschieden
   OrigRest, Before, After, Dummy: string; // Originaltext nach dem Projektnamen
   Above: Boolean;                     // Songname kommt von oberhalb des gezogenen Ordners
@@ -1664,7 +1666,9 @@ begin
         übersprungen, wenn auch Dateien ohne Zahl da sind und
           - nur eine Datei eine Zahl trägt, oder
           - eine Zahl mehrmals vorkommt, oder
-          - nach der Zahl ein Trenner folgt ("2 - ", "2_", "2)"), oder
+          - nach der Zahl ein Trenner folgt ("2 - ", "2_", "2)") und nur
+            eine Datei eine Zahl trägt oder mindestens zwei Spuren keine
+            (Reaper "MyTrack 01 - Kick" + "MyTrack - Master" bleibt), oder
           - nach der Zahl nichts oder ein Master kommt ("MyTrack 2 - Mix"),
             oder
           - Dateien ohne Zahl einen Strich tragen ("MyTrack - Drums"), solche
@@ -1677,7 +1681,8 @@ begin
       if Prefix <> '' then
       begin
         NumSeen.Clear;
-        NNum := 0; NPlain := 0; ProjHit := False; Dup := False;
+        NNum := 0; NPlain := 0; NPlainStem := 0; ProjHit := False; Dup := False;
+        SepHit := False; DashDup := False;
         PlainDash := False; NumNoDash := False;
         PWords := Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1;
         for i := 0 to Norms.Count - 1 do
@@ -1695,6 +1700,8 @@ begin
             while (pk <= Length(OrigRest)) and not (OrigRest[pk] in ['0'..'9', 'a'..'z', 'A'..'Z']) and
                   (Ord(OrigRest[pk]) < $C3) do Inc(pk);
             if HasDash(Copy(OrigRest, 1, pk - 1)) then PlainDash := True;
+            if Cfg.ClassifyEx(Copy(Norms[i], Length(Prefix) + 2, MaxInt), '', '', Dummy) <> 0 then
+              Inc(NPlainStem);                         // Spur ohne Zahl (kein Master)
             Continue;
           end;
           pk := 1;
@@ -1705,6 +1712,10 @@ begin
           if HasDash(Before) and (Pos(' ', Before) > 0) then
           begin
             Inc(NPlain);                               // "MyTrack - 2 Vocals": Spurnummer
+            { dieselbe Zahl zweimal ("MyTrack - 2 - Keys", "MyTrack - 2 -
+              Synth"): keine Spurnummer, sondern Projekt "MyTrack - 2" }
+            Txt := 'd' + IntToStr(StrToIntDef(PNums[0], -1));
+            if NumSeen.IndexOf(Txt) >= 0 then DashDup := True else NumSeen.Add(Txt);
             Continue;
           end;
           Inc(NNum);
@@ -1714,7 +1725,7 @@ begin
             derselbe wie davor ("MyTrack_01_Kick": nur Worttrenner) }
           if (After <> '') and ((After[1] in ['-', '_', ')', ']', '.', '+', '#']) or HasDash(Copy(After, 1, 3))) and
              not ((Trim(Before) <> '') and (Copy(After, 1, Length(Trim(Before))) = Trim(Before))) then
-            ProjHit := True;
+            SepHit := True;
           { ohne jeden Strich ("MyTrack 2 Keys") neben "MyTrack - Drums":
             anderer Stil, wohl ein anderes Projekt }
           if not HasDash(Before) and not HasDash(Copy(After, 1, 3)) then NumNoDash := True;
@@ -1734,8 +1745,13 @@ begin
           und mindestens zwei verschiedene ("MyTrack 1 - Drums", "MyTrack 1 -
           Bass", "MyTrack 2 - Synth"): Spurnummern wiederholen sich nie }
         if PlainDash and NumNoDash then ProjHit := True;
+        { Trenner nach der Zahl allein reicht nicht: Reaper "MyTrack 01 -
+          Kick", "MyTrack 02 - Bass" ... neben "MyTrack - Master" sind
+          Spurnummern. Erst mit nur einer Zahl oder mindestens zwei Spuren
+          ohne Zahl ist es ein zweites Projekt. }
+        if SepHit and ((NNum = 1) or (NPlainStem >= 2)) then ProjHit := True;
         if ((NNum > 0) and (NPlain > 0) and (ProjHit or (NNum = 1))) or
-           (Dup and (NumSeen.Count >= 2)) then
+           (Dup and (NumSeen.Count >= 2)) or DashDup then
         begin
           Skip('zwei Projekte im Ordner? „' + Prefix + '“ und „' + Prefix + ' <Zahl>“');
           Continue;

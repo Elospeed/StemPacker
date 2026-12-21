@@ -26,7 +26,7 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 
 ### Entwicklung
 - Neue Unit `src/packdaw.pas` (Erkennung und Zuordnung), `TPackSong` mit weiteren Dateien pro Stem, Künstler und Titel; `BuildPackArgs` mischt mehrere Dateien mit `amix normalize=0`.
-- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, über 350 Ordner-Fälle in `faelle.txt`, Tontest mit Nulltest).
+- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, über 550 Ordner-Fälle in `faelle.txt`, Tontest mit Nulltest).
 
 ---
 

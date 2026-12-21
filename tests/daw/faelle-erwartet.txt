@@ -1604,8 +1604,8 @@
    log  MyTrack: MyTrack 04 Blorf.wav ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)
 == r8c_n_tracknums_dash  old=0
-   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
-   (kein Song)
+   log  MyTrack | Master: - | Drums: MyTrack 01 - Kick.wav | Bass: MyTrack 02 - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack 04 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack 01 - Kick.wav 2:MyTrack 02 - Bass.wav 3:MyTrack - Keys.wav 4:MyTrack 04 - Vocals.wav
 == r8c_o_diffnums_nosep_twoproj  old=0
    log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
    (kein Song)
@@ -1650,4 +1650,112 @@
    (kein Song)
 == r8c_ac_prefix_twonum  old=0
    log  X: zwei Projekte im Ordner? „song 2“ und „song 2 <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_dash2dup  old=0
+   log  r9_dash2dup: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_dash2dupb  old=0
+   log  r9_dash2dupb: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_v2  old=0
+   log  MyTrack: MyTrack v2 - Bass.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_nospace2  old=0
+   log  r9_nospace2: MyTrack2 - Synth.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_reaper_num_dash_master  old=0
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack 01 - Kick.wav | Bass: MyTrack 02 - Bass.wav | Other: MyTrack 04 - Keys.wav | Vocals: MyTrack 03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack 01 - Kick.wav 2:MyTrack 02 - Bass.wav 3:MyTrack 04 - Keys.wav 4:MyTrack 03 - Vocals.wav
+== r9_reaper_num_dash_plain  old=0
+   log  MyTrack | Master: MyTrack Master.wav | Drums: MyTrack 01 - Kick.wav | Bass: MyTrack 02 - Bass.wav | Other: - | Vocals: MyTrack 03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack Master.wav 1:MyTrack 01 - Kick.wav 2:MyTrack 02 - Bass.wav 3: 4:MyTrack 03 - Vocals.wav
+== r9_ableton_returns  old=0
+   log  r9_ableton_returns: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_ableton_master  old=0
+   log  MyTrack | Master: MyTrack Master.wav | Drums: MyTrack 1-Kick.wav | Bass: MyTrack 2-Bass.wav | Other: - | Vocals: MyTrack 3-Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack Master.wav 1:MyTrack 1-Kick.wav 2:MyTrack 2-Bass.wav 3: 4:MyTrack 3-Vocals.wav
+== r9_ableton_plain  old=0
+   log  r9_ableton_plain | Master: Master.wav | Drums: 1-Kick.wav | Bass: 2-Bass.wav | Other: A-Reverb.wav | Vocals: 3-Vocals.wav
+   SONG r9_ableton_plain [|r9_ableton_plain] 0:Master.wav 1:1-Kick.wav 2:2-Bass.wav 3:A-Reverb.wav 4:3-Vocals.wav
+== r9_fl_insert  old=0
+   log  MyTrack: MyTrack_Insert 2.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_fl_us  old=0
+   log  MyTrack | Master: - | Drums: MyTrack_01_Kick.wav | Bass: MyTrack_02_Bass.wav | Other: MyTrack_Keys.wav | Vocals: MyTrack_04_Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack_01_Kick.wav 2:MyTrack_02_Bass.wav 3:MyTrack_Keys.wav 4:MyTrack_04_Vocals.wav
+== r9_logic_hash  old=0
+   log  r9_logic_hash: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_logic_hash2  old=0
+   log  r9_logic_hash2: alle Spuren nummeriert (Sample-Ordner?), Ordner wird übersprungen
+   (kein Song)
+== r9_reaper_std  old=0
+   log  MyTrack | Master: MyTrack - Master.wav | Drums: MyTrack - 01 - Kick.wav | Bass: MyTrack - 02 - Bass.wav | Other: - | Vocals: MyTrack - 03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - Master.wav 1:MyTrack - 01 - Kick.wav 2:MyTrack - 02 - Bass.wav 3: 4:MyTrack - 03 - Vocals.wav
+== r9_reaper_nospace  old=0
+   log  MyTrack | Master: MyTrack-Master.wav | Drums: MyTrack-01-Kick.wav | Bass: MyTrack-02-Bass.wav | Other: - | Vocals: MyTrack-03-Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack-Master.wav 1:MyTrack-01-Kick.wav 2:MyTrack-02-Bass.wav 3: 4:MyTrack-03-Vocals.wav
+== r9_reaper_us_dash  old=0
+   log  MyTrack | Master: MyTrack_Master.wav | Drums: MyTrack_01 - Kick.wav | Bass: MyTrack_02 - Bass.wav | Other: - | Vocals: MyTrack_03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack_Master.wav 1:MyTrack_01 - Kick.wav 2:MyTrack_02 - Bass.wav 3: 4:MyTrack_03 - Vocals.wav
+== r9_studioone  old=0
+   log  MyTrack | Master: MyTrack Master.wav | Drums: MyTrack(01) Kick.wav | Bass: MyTrack(02) Bass.wav | Other: - | Vocals: MyTrack(03) Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack Master.wav 1:MyTrack(01) Kick.wav 2:MyTrack(02) Bass.wav 3: 4:MyTrack(03) Vocals.wav
+== r9_studioone2  old=0
+   log  MyTrack: nur 3 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r9_numdot  old=0
+   log  MyTrack | Master: MyTrack Master.wav | Drums: MyTrack 01. Kick.wav | Bass: MyTrack 02. Bass.wav | Other: - | Vocals: MyTrack 03. Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack Master.wav 1:MyTrack 01. Kick.wav 2:MyTrack 02. Bass.wav 3: 4:MyTrack 03. Vocals.wav
+== r9_numdotdash  old=0
+   log  MyTrack: nur 2 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r9_same_kick  old=0
+   log  r9_same_kick: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_bpm  old=0
+   log  MyTrack: MyTrack 128 BPM - Vocals.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_bpm2  old=0
+   log  r9_bpm2: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_year  old=0
+   log  r9_year: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_huge  old=0
+   log  MyTrack: nur 3 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r9_emdash  old=0
+   log  r9_emdash: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_roman  old=0
+   log  MyTrack: MyTrack II - Bass.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_dash2_other  old=0
+   log  r9_dash2_other: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_dash2_other_b  old=0
+   log  r9_dash2_other_b: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_v2_other  old=0
+   log  MyTrack: MyTrack v2 - Keys.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r9_paren_dash  old=0
+   log  r9_paren_dash: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_nodash_distinct  old=0
+   log  MyTrack | Master: - | Drums: MyTrack Drums.wav | Bass: MyTrack Bass.wav | Other: MyTrack 2 Keys.wav + MyTrack 3 Synth.wav | Vocals: MyTrack Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack Drums.wav 2:MyTrack Bass.wav 3:MyTrack 2 Keys.wav+MyTrack 3 Synth.wav 4:MyTrack Vocals.wav
+== r9_dash_alt_2  old=0
+   log  r9_dash_alt_2: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r9_master_plainfile  old=0
+   log  MyTrack | Master: MyTrack.wav | Drums: MyTrack 01 - Kick.wav | Bass: MyTrack 02 - Bass.wav | Other: - | Vocals: MyTrack 03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack.wav 1:MyTrack 01 - Kick.wav 2:MyTrack 02 - Bass.wav 3: 4:MyTrack 03 - Vocals.wav
+== r9_numdash_withfx  old=0
+   log  MyTrack | Master: - | Drums: MyTrack 01 - Kick.wav | Bass: MyTrack 02 - Bass.wav | Other: MyTrack - FX.wav | Vocals: MyTrack 03 - Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack 01 - Kick.wav 2:MyTrack 02 - Bass.wav 3:MyTrack - FX.wav 4:MyTrack 03 - Vocals.wav
+== r9_tn_project  old=0
+   log  r9_tn_project: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
    (kein Song)

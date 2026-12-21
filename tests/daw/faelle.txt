@@ -3145,3 +3145,190 @@ X/MyTrack-2-Synth.wav
 X/Song 2 - Drums.wav
 X/Song 2 - Bass.wav
 X/Song 2 3 - Synth.wav
+#r9_dash2dup
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - 2 - Drums.wav
+MyTrack - 2 - Bass.wav
+#r9_dash2dupb
+MyTrack - Drums.wav
+MyTrack - Vocals.wav
+MyTrack - 2 Synth.wav
+MyTrack - 2 Pads.wav
+#r9_v2
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack v2 - Drums.wav
+MyTrack v2 - Bass.wav
+#r9_nospace2
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack2 - Synth.wav
+MyTrack2 - Pads.wav
+#r9_reaper_num_dash_master
+MyTrack 01 - Kick.wav
+MyTrack 02 - Bass.wav
+MyTrack 03 - Vocals.wav
+MyTrack 04 - Keys.wav
+MyTrack - Master.wav
+#r9_reaper_num_dash_plain
+MyTrack 01 - Kick.wav
+MyTrack 02 - Bass.wav
+MyTrack 03 - Vocals.wav
+MyTrack Master.wav
+#r9_ableton_returns
+MyTrack 1-Kick.wav
+MyTrack 2-Bass.wav
+MyTrack 3-Vocals.wav
+MyTrack A-Reverb.wav
+MyTrack B-Delay.wav
+#r9_ableton_master
+MyTrack 1-Kick.wav
+MyTrack 2-Bass.wav
+MyTrack 3-Vocals.wav
+MyTrack Master.wav
+#r9_ableton_plain
+1-Kick.wav
+2-Bass.wav
+3-Vocals.wav
+A-Reverb.wav
+Master.wav
+#r9_fl_insert
+MyTrack_Insert 1.wav
+MyTrack_Insert 2.wav
+MyTrack_Kick.wav
+MyTrack_Bass.wav
+MyTrack_Master.wav
+#r9_fl_us
+MyTrack_01_Kick.wav
+MyTrack_02_Bass.wav
+MyTrack_Keys.wav
+MyTrack_04_Vocals.wav
+#r9_logic_hash
+MyTrack#01.wav
+MyTrack#02.wav
+MyTrack Kick.wav
+MyTrack Bass.wav
+#r9_logic_hash2
+Kick#01.wav
+Bass#01.wav
+Vocals#01.wav
+Keys#02.wav
+#r9_reaper_std
+MyTrack - 01 - Kick.wav
+MyTrack - 02 - Bass.wav
+MyTrack - 03 - Vocals.wav
+MyTrack - Master.wav
+#r9_reaper_nospace
+MyTrack-01-Kick.wav
+MyTrack-02-Bass.wav
+MyTrack-03-Vocals.wav
+MyTrack-Master.wav
+#r9_reaper_us_dash
+MyTrack_01 - Kick.wav
+MyTrack_02 - Bass.wav
+MyTrack_03 - Vocals.wav
+MyTrack_Master.wav
+#r9_studioone
+MyTrack(01) Kick.wav
+MyTrack(02) Bass.wav
+MyTrack(03) Vocals.wav
+MyTrack Master.wav
+#r9_studioone2
+MyTrack - Kick(1).wav
+MyTrack - Bass(2).wav
+MyTrack - Vocals.wav
+#r9_numdot
+MyTrack 01. Kick.wav
+MyTrack 02. Bass.wav
+MyTrack 03. Vocals.wav
+MyTrack Master.wav
+#r9_numdotdash
+MyTrack - 01. Kick.wav
+MyTrack - 02. Bass.wav
+MyTrack - Master.wav
+#r9_same_kick
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack 1 Drums.wav
+MyTrack 2 Bass.wav
+#r9_bpm
+MyTrack 128 BPM - Drums.wav
+MyTrack 128 BPM - Bass.wav
+MyTrack 128 BPM - Vocals.wav
+MyTrack.wav
+#r9_bpm2
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack 128 BPM.wav
+#r9_year
+MyTrack 2024 - Drums.wav
+MyTrack 2024 - Bass.wav
+MyTrack 2024 - Vocals.wav
+MyTrack - Master.wav
+#r9_huge
+MyTrack 99999999999 Kick.wav
+MyTrack 88888888888 Bass.wav
+MyTrack Keys.wav
+#r9_emdash
+MyTrack – Drums.wav
+MyTrack – Bass.wav
+MyTrack 2 – Synth.wav
+MyTrack 2 – Pads.wav
+#r9_roman
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack II - Drums.wav
+MyTrack II - Bass.wav
+#r9_dash2_other
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack - 2 - Keys.wav
+MyTrack - 2 - Synth.wav
+#r9_dash2_other_b
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack - 2 Keys.wav
+MyTrack - 2 Synth.wav
+#r9_v2_other
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack v2 - Keys.wav
+MyTrack v2 - Synth.wav
+#r9_paren_dash
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack - (2) Keys.wav
+MyTrack - (2) Synth.wav
+#r9_nodash_distinct
+MyTrack Drums.wav
+MyTrack Bass.wav
+MyTrack Vocals.wav
+MyTrack 2 Keys.wav
+MyTrack 3 Synth.wav
+#r9_dash_alt_2
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack – 2 – Keys.wav
+MyTrack – 2 – Synth.wav
+#r9_master_plainfile
+MyTrack.wav
+MyTrack 01 - Kick.wav
+MyTrack 02 - Bass.wav
+MyTrack 03 - Vocals.wav
+#r9_numdash_withfx
+MyTrack 01 - Kick.wav
+MyTrack 02 - Bass.wav
+MyTrack 03 - Vocals.wav
+MyTrack - FX.wav
+#r9_tn_project
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Vocals.wav
+MyTrack 909 - Keys.wav
+MyTrack 909 - Synth.wav
