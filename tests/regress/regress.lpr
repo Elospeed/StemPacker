@@ -139,6 +139,10 @@ begin
   { j: Stems nur mit Nummer in Klammern + Master mit Zusatz }
   Touch('j/Song (1).wav'); Touch('j/Song (2).wav'); Touch('j/Song (3).wav'); Touch('j/Song (4).wav');
 
-  for s in ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'] do RunCase(s);
+  { k: Bitwig mit Projektname vorne ("Proj - Drums") - die bisherige
+    Erkennung findet das schon (" - " + Wort), sie gewinnt weiterhin }
+  for i := 1 to 6 do Touch('k/A - S/Proj - ' + BW6[i] + '.wav');
+
+  for s in ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'] do RunCase(s);
   DeleteDirectory(Root, False);
 end.

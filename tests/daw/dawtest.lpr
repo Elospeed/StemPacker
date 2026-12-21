@@ -95,6 +95,11 @@ const
   B3: array[0..2] of string = ('Drums', 'Bass', 'Other');
   B7: array[0..3] of string = ('Song7', 'Song7 Drums', 'Song7 Bass', 'Song7 Vocals');
   B8: array[0..3] of string = ('drums', 'drums 2', 'bass', 'vocals');
+  B9: array[0..3] of string = ('Synth Wave', 'Synth Wave Drums', 'Synth Wave Bass', 'Synth Wave Vocals');
+  B10: array[0..3] of string = ('Drums', 'Bass', 'Love Song', 'Vocals');
+  B11: array[0..5] of string = ('Original Mix', 'Instrumental', 'Acapella', 'Extended Mix', 'Club Mix', 'Radio Edit');
+  B12: array[0..3] of string = ('Kick 1', 'Kick 2', 'Bass 1', 'Pad 1');
+  B13: array[0..5] of string = ('Kick In', 'Snare Top', 'OH L', 'Bass DI', 'Vox', 'Vox Dbl');
   { for-in über ein Array-Literal nähme die Länge des ersten Texts als
     Kurzstring-Länge, darum feste Konstanten }
 var
@@ -135,6 +140,10 @@ begin
     C('Acoustic Guitar', 3); C('Gesang', -2); C('Something', -2);
     C('Electric Bass', 2); C('Bass Drum', 1); C('Drum Bus', 1);
     C('VOCALS', 4); C('vocals.final', 4);
+    { Zusätze am Ende, schwache Master-Wörter }
+    C('Kick In', 1); C('Snare Top', 1); C('OH L', 1); C('Bass DI', 2); C('Vox Dbl', 4);
+    C('Drums (L)', 1); C('Love Song', -2); C('Original Mix', -2); C('Main', 0);
+    C('Stereo Mix', 0); C('Lead Me', 3);
 
     { --- Song-Ordner --- }
     Root := IncludeTrailingPathDelimiter(GetTempDir) + 'stempacker-dawtest' + PathDelim;
@@ -176,8 +185,23 @@ begin
     for i := 0 to 3 do Touch('b7/Ordner/' + B7[i] + '.wav');
     Expect('b7', 'Ordner||Ordner|0:Song7.wav|1:Song7 Drums.wav|2:Song7 Bass.wav|3:|4:Song7 Vocals.wav');
     { 8: "drums" und "drums 2" -> kein Projektname, beides Drums }
-    for i := 0 to 3 do Touch('b8/S/' + B8[i] + '.wav');
-    Expect('b8', 'S||S|0:|1:drums 2.wav+drums.wav|2:bass.wav|3:|4:vocals.wav');
+    for i := 0 to 3 do Touch('b8/A - S/' + B8[i] + '.wav');
+    Expect('b8', 'A - S|A|S|0:|1:drums 2.wav+drums.wav|2:bass.wav|3:|4:vocals.wav');
+    { 9: Projektname mit Spurwort ("Synth Wave") bleibt Projektname -> Master }
+    for i := 0 to 3 do Touch('b9/Neu/' + B9[i] + '.wav');
+    Expect('b9', 'Neu||Neu|0:Synth Wave.wav|1:Synth Wave Drums.wav|2:Synth Wave Bass.wav|3:|4:Synth Wave Vocals.wav');
+    { 10: Spur "Love Song" ist kein Master, sondern Other }
+    for i := 0 to 3 do Touch('b10/K - T/' + B10[i] + '.wav');
+    Expect('b10', 'K - T|K|T|0:|1:Drums.wav|2:Bass.wav|3:Love Song.wav|4:Vocals.wav');
+    { 11: Promo-Ordner mit Mix-Fassungen -> kein Song }
+    for i := 0 to 5 do Touch('b11/Promo/Track X (' + B11[i] + ').wav');
+    Expect('b11', '');
+    { 12: Sample-Ordner ohne Künstler-Titel -> kein Song }
+    for i := 0 to 3 do Touch('b12/Pack/' + B12[i] + '.wav');
+    Expect('b12', '');
+    { 13: Mehrspur-Namen mit Zusätzen }
+    for i := 0 to 5 do Touch('b13/A - B/' + B13[i] + '.wav');
+    Expect('b13', 'A - B|A|B|0:|1:Kick In.wav+OH L.wav+Snare Top.wav|2:Bass DI.wav|3:|4:Vox Dbl.wav+Vox.wav');
 
     { --- Datei aus StemPacker-DAW.ini --- }
     with TStringList.Create do
@@ -196,6 +220,17 @@ begin
     Cfg.LoadFromFile(Root + 'vorlage.ini');           // leere Vorlage ändert nichts
     C('Piano', 3); C('Lead', 3); C('Something', -2);
     Check(Cfg.UnknownToOther, 'Vorlage: Unbekannt=Other');
+    with TStringList.Create do
+    try
+      Add('[Einstellungen]'); Add('Unbekannt=Ignorieren');
+      SaveToFile(Root + 'ign.ini');
+    finally
+      Free;
+    end;
+    Cfg.LoadFromFile(Root + 'ign.ini');
+    Check(not Cfg.UnknownToOther, 'Unbekannt=Ignorieren');
+    Touch('b14/A - B/Drums.wav'); Touch('b14/A - B/Bass.wav'); Touch('b14/A - B/Insert 3.wav');
+    Expect('b14', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:|4:');
 
     DeleteDirectory(Root, False);
   finally

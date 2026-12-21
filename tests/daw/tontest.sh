@@ -10,6 +10,9 @@
 set -e
 PA="$1"; W=$(mktemp -d); S="$W/in/Test Artist - Test Title"; O="$W/out"; mkdir -p "$S" "$O"
 gen(){ ffmpeg -v error -f lavfi -i "sine=frequency=$2:duration=5:sample_rate=${3:-44100}" -af "volume=0.2" -ac ${4:-2} "$S/$1.wav"; }
+# zweiter Song (Ordner sortiert danach): Master vorhanden, Drums aus Kick + Snare
+S2="$W/in/Zweiter - Song"; mkdir -p "$S2"
+for x in "Master 150" "Kick 60" "Snare 200" "Bass 45" "Vocals 500"; do set -- $x; ffmpeg -v error -f lavfi -i "sine=frequency=$2:duration=5" -af volume=0.2 -ac 2 "$S2/$1.wav"; done
 gen Drums 100; gen Bass 55; gen Vocals 440; gen Guitar 660 48000 1; gen Piano 880; gen Other 1320
 "$PA" "$W/in" "$O"
 mapfile -t A < "$O/0.args"
@@ -33,4 +36,8 @@ cmp(){ # $1 = Spur, $2.. = Quelldateien
 }
 cmp 1 Drums; cmp 2 Bass; cmp 3 Guitar Other Piano; cmp 4 Vocals
 cmp 0 Drums Bass Guitar Other Piano Vocals
+# Song 2: Master unverändert, Drums = Kick + Snare, Other still
+mapfile -t A < "$O/1.args"; ffmpeg -v error "${A[@]}"
+S="$S2"; cp "$O/1.mp4" "$O/0.mp4"
+cmp 0 Master; cmp 1 Kick Snare; cmp 2 Bass; cmp 4 Vocals
 echo "TONTEST OK"; rm -rf "$W"

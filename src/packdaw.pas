@@ -151,6 +151,12 @@ const
     'click, clicktrack, click track, metronome, count in, countin, guide, ' +
     'guide track, reference, ref, cue, cues, timecode, smpte';
 
+  { Kurze Zusätze am Ende, die nicht zum Spurnamen gehören ("Kick In",
+    "Snare Top", "OH L", "Bass DI", "Vox Dbl") - werden wie Nummern
+    weggelassen }
+  TAIL_WORDS = ' l r left right in out top bottom bot dbl double di amp mono ' +
+               'st take tk print wet dry final ';
+
   { Formate in Vorrangreihenfolge (gleiche Datei in mehreren Formaten) }
   EXT_ORDER = '.wav;.wave;.w64;.flac;.aif;.aiff;.wv;.m4a;.ogg;.opus;.mp3';
 
@@ -192,6 +198,28 @@ begin
   Result := W <> '';
   for i := 1 to Length(W) do
     if not (W[i] in ['0'..'9']) then Exit(False);
+end;
+
+{ Normalisierten Namen ohne Nummern am Ende und am Anfang:
+  "kick 2" -> "kick", "01 kick" -> "kick" }
+function DawStripTail(const N: string): string;
+var p: Integer;
+begin
+  Result := N;
+  repeat
+    p := LastDelimiter(' ', Result);
+    if (p > 0) and IsNumber(Copy(Result, p + 1, MaxInt)) then
+      Result := Copy(Result, 1, p - 1)
+    else
+      Break;
+  until False;
+  repeat
+    p := Pos(' ', Result);
+    if (p > 0) and IsNumber(Copy(Result, 1, p - 1)) then
+      Result := Copy(Result, p + 1, MaxInt)
+    else
+      Break;
+  until False;
 end;
 
 procedure SplitArtistTitle(const FolderName: string; out Artist, Title: string);
@@ -361,7 +389,13 @@ var
     try
       if Weak then Split(Copy(Entry, 2, MaxInt), P) else Split(Entry, P);
       if P.Count = 0 then Exit;
-      if Role = 0 then Weak := True;                   // Master-Wörter sind immer schwach
+      if Role = 0 then
+      begin
+        Weak := True;                                  // Master-Wörter sind immer schwach
+        { und gelten nur für den ganzen Namen: "Mix", "Full Mix", aber
+          nicht "Love Song" oder "Original Mix" (Promo-Fassungen) }
+        if P.Count <> Toks.Count then Exit;
+      end;
       for s := 0 to Toks.Count - P.Count do
       begin
         Ok := True;
@@ -414,8 +448,10 @@ begin
         if Toks[i] <> PToks[i] then begin PToks.Clear; Break; end;
       for i := 1 to PToks.Count do Toks.Delete(0);
     end;
-    { Spurnummern am Ende weg ("Kick 2", "Drums#01"), ein Wort bleibt }
-    while (Toks.Count > 1) and IsNumber(Toks[Toks.Count - 1]) do
+    { Spurnummern und kurze Zusätze am Ende weg ("Kick 2", "Drums#01",
+      "Snare Top", "OH L"), ein Wort bleibt }
+    while (Toks.Count > 1) and (IsNumber(Toks[Toks.Count - 1]) or
+          (Pos(' ' + Toks[Toks.Count - 1] + ' ', TAIL_WORDS) > 0)) do
       Toks.Delete(Toks.Count - 1);
     if Toks.Count = 0 then Exit(DAW_UNKNOWN);
 
@@ -429,7 +465,8 @@ begin
     if BestRole <> DAW_UNKNOWN then
     begin
       Result := BestRole;
-      AtEnd := BestEnd = Toks.Count - 1;
+      { "Drum Mix", "Drums Returns": Spurwort vorne, Zusatz am Ende }
+      AtEnd := (BestEnd = Toks.Count - 1) or (WEnd = Toks.Count - 1);
     end
     else
     begin
@@ -505,8 +542,12 @@ var
   Seen: array[1..ROLE_COUNT - 1] of Boolean;
   S: TPackSong;
   Masters: TStringList;
+  Seen2: TStringList;                 // Dateiname (klein) -> Index in Files, sortiert
+  Same: TStringList;                  // bereinigte Namen, um Sample-Ordner zu erkennen
   Artist, Title: string;
   AtEnd: Boolean;                     // Spurwort am Ende des Dateinamens
+  NMaster: Integer;                   // Master-Kandidaten im Ordner
+  Dup: Boolean;                       // zwei Dateien mit gleichem Namen bis auf die Nummer
 begin
   Result := 0;
   if (Folder = '') or not DirectoryExistsUTF8(Folder) then Exit;
@@ -517,6 +558,10 @@ begin
   Files := TStringList.Create;
   Norms := TStringList.Create;
   Masters := TStringList.Create;
+  Seen2 := TStringList.Create;
+  Seen2.Sorted := True;
+  Same := TStringList.Create;
+  Same.Sorted := True;
   try
     ListAudio(Root, True, Names, Paths);
     { nach Ordner gruppieren (Objects = Index in Names) }
@@ -533,18 +578,22 @@ begin
         Formaten: nur das beste Format behalten }
       Files.Clear;
       Norms.Clear;
+      Seen2.Clear;
       while (d < Dirs.Count) and (Dirs[d] = Dir) do
       begin
         i := PtrInt(Dirs.Objects[d]);
         Key := UTF8LowerCase(ExtractFileNameOnly(Names[i]));
-        j := Norms.IndexOf(Key);
+        j := Seen2.IndexOf(Key);                       // sortiert: schnell auch bei vielen Dateien
         if j < 0 then
         begin
+          Seen2.AddObject(Key, TObject(PtrInt(Files.Add(Paths[i]))));
           Norms.Add(Key);
-          Files.Add(Paths[i]);
         end
-        else if ExtRank(Paths[i]) < ExtRank(Files[j]) then
-          Files[j] := Paths[i];
+        else
+        begin
+          j := PtrInt(Seen2.Objects[j]);
+          if ExtRank(Paths[i]) < ExtRank(Files[j]) then Files[j] := Paths[i];
+        end;
         Inc(d);
       end;
 
@@ -553,23 +602,39 @@ begin
         DirName := ExtractFileName(ExcludeTrailingPathDelimiter(Folder))
       else
         DirName := ExtractFileName(ExcludeTrailingPathDelimiter(Dir));
+      if DirName = '' then Continue;                   // Laufwerkswurzel (D:\) ist kein Song
       NormDir := DawNormalize(DirName);
       for i := 0 to Norms.Count - 1 do
         Norms[i] := DawNormalize(ExtractFileNameOnly(Files[i]));
       Prefix := CommonPrefix(Norms);
-      { Nur ein Anfang, der selbst kein Spurwort ist, gilt als Projektname
-        ("drums" neben "drums 2" ist kein Projektname) }
-      if (Prefix <> '') and (Cfg.Classify(Prefix, '', '') <> DAW_UNKNOWN) then
-        Prefix := '';
+      { Ist der gemeinsame Anfang selbst ein Spurname ("drums" neben
+        "drums 2", "bass" neben "bass guitar"), ist er kein Projektname.
+        "Synth Wave" oder "Bass Music" bleiben Projektnamen. }
+      if Prefix <> '' then
+      begin
+        r := Cfg.ClassifyEx(Prefix, '', '', AtEnd);
+        if (r <> DAW_UNKNOWN) and (r <> 0) and AtEnd then Prefix := '';
+      end;
 
       { jede Datei zuordnen }
       SetLength(Roles, Files.Count);
       Known := 0; Unknown := 0; Distinct := 0;
       for r := 1 to ROLE_COUNT - 1 do Seen[r] := False;
+      NMaster := 0;
+      Dup := False;
+      Same.Clear;
       for i := 0 to Files.Count - 1 do
       begin
         Roles[i] := Cfg.ClassifyEx(ExtractFileNameOnly(Files[i]), Prefix, NormDir, AtEnd);
-        if (Roles[i] >= 1) and not AtEnd then
+        { gleicher Name bis auf eine Nummer ("Kick 1", "Kick 2") }
+        Key := DawStripTail(Norms[i]);
+        if Same.IndexOf(Key) >= 0 then Dup := True else Same.Add(Key);
+        if Roles[i] = 0 then
+        begin
+          Inc(NMaster);
+          if NMaster > 1 then Inc(Unknown);            // zweiter Master: unklar
+        end
+        else if (Roles[i] >= 1) and not AtEnd then
           Inc(Unknown)                                   // "Bass Lover": zählt nicht als Spurname
         else if Roles[i] >= 1 then
         begin
@@ -582,6 +647,10 @@ begin
       { Song nur mit mindestens zwei verschiedenen Stems und nicht mehr
         unbekannten als bekannten Dateien }
       if (Distinct < 2) or (Unknown > Known) then Continue;
+      { Ordner ohne "Künstler - Titel" und ohne Master: strenger, sonst
+        wäre ein Sample-Ordner (Kick 1, Kick 2, Bass 1, Pad 1) ein Song }
+      SplitArtistTitle(DirName, Artist, Title);
+      if (Artist = '') and (NMaster = 0) and ((Distinct < 3) or Dup) then Continue;
 
       S := TPackSong.Create;
       S.Name := DirName;
@@ -589,7 +658,6 @@ begin
         S.SubDir := ''
       else
         S.SubDir := ExtractFilePath(ExcludeTrailingPathDelimiter(Dir));
-      SplitArtistTitle(DirName, Artist, Title);
       S.Artist := Artist;
       S.Title := Title;
       Masters.Clear;
@@ -661,6 +729,8 @@ begin
     Files.Free;
     Norms.Free;
     Masters.Free;
+    Seen2.Free;
+    Same.Free;
   end;
 end;
 

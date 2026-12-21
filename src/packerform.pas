@@ -862,7 +862,7 @@ begin
   { Neu in 0.5: nur wenn die bisherige Erkennung nichts findet, nach
     DAW-Exporten suchen (ein Ordner pro Song, nackte Spurnamen). Alles,
     was bisher erkannt wurde, läuft unverändert weiter unten. }
-  if (Det.Kind = dkNone) and RunDawDetect(Folder) then Exit;
+  if (Det.Kind = dkNone) and not FChkExpert.Checked and RunDawDetect(Folder) then Exit;
   if Det.Kind = dkNone then
   begin
     Log('Erkennung: keine bekannte Benennung in ' + Folder);
@@ -976,44 +976,34 @@ end;
   anzeigen, Ergebnis True. Sonst bleibt alles wie vorher (False). }
 function TPackerForm.RunDawDetect(const Folder: string): Boolean;
 var
-  Songs: TList;
-  r: Integer;
+  Songs: TList;                                            // gefundene Songs (gehen an FSongs)
 begin
   Songs := TList.Create;
+  FDawRoot := Folder;
+  Screen.Cursor := crHourGlass;
   try
-    FDawRoot := Folder;
-    Screen.Cursor := crHourGlass;
-    try
-      FindDaw(Songs, False);
-    finally
-      Screen.Cursor := crDefault;
-    end;
-    Result := Songs.Count > 0;
-    if not Result then
-    begin
-      FDawRoot := '';
-      Exit;
-    end;
+    FindDaw(Songs, True);
   finally
-    FreeSongs(Songs);
-    Songs.Free;
+    Screen.Cursor := crDefault;
   end;
+  Result := Songs.Count > 0;
+  if not Result then
+  begin
+    FDawRoot := '';
+    Songs.Free;
+    Exit;
+  end;
+  { gefundene Songs direkt übernehmen (nicht noch einmal suchen) }
+  FreeSongs(FSongs);
+  FSongs.Free;
+  FSongs := Songs;
   FDaw := True;
   Log(Format('Erkennung: DAW-Export in %s', [Folder]));
   { Im DAW-Modus werden fehlende Stems immer still gefüllt (Instrumental
     ohne Vocals). Der Haken zeigt das, gespeichert wird die eigene Wahl. }
   FFillVorDaw := FChkFill.Checked;
-  { Stem-Namen und Farben wie StemMaker (Drums, Bass, Other, Vox) }
-  FLoading := True;
-  try
-    for r := 1 to ROLE_COUNT - 1 do
-    begin
-      FRows[r].StemName.Text := PRESETS[1].Names[r];
-      FRows[r].ColorBox.Color := HexToColor(PRESETS[1].Colors[r]);
-    end;
-  finally
-    FLoading := False;
-  end;
+  { Stem-Namen und Farben: im DAW-Modus wie StemMaker (Drums, Bass, Other,
+    Vox), siehe StemInfos. Die eigenen Zeilen bleiben unberührt. }
   FLoading := True;
   try
     FChkFill.Checked := True;
@@ -1024,7 +1014,8 @@ begin
   FDetect.Font.Color := clGrayText;
   FDetect.Hint := Folder;
   UpdateEnabled;
-  ScanSongs;
+  Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
+  ShowSongs;
   FDetect.Caption := Format(_('Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.'), [FSongs.Count]);
 end;
 
@@ -1215,6 +1206,16 @@ function TPackerForm.StemInfos: TStemInfoArray;
 var r: Integer;
 begin
   Result := DefaultStemInfo;
+  { DAW-Modus: Namen und Farben wie StemMaker, die Zeilen gelten nicht }
+  if FDaw then
+  begin
+    for r := 1 to ROLE_COUNT - 1 do
+    begin
+      Result[r - 1].Name := PRESETS[1].Names[r];
+      Result[r - 1].Color := PRESETS[1].Colors[r];
+    end;
+    Exit;
+  end;
   for r := 1 to ROLE_COUNT - 1 do
   begin
     if Trim(FRows[r].StemName.Text) <> '' then
@@ -1323,7 +1324,7 @@ var
         if Song.Files[q] = '' then
         begin
           if Result <> '' then Result := Result + ', ';
-          Result := Result + Trim(FRows[q].StemName.Text);   // Drums, Bass, Other, Vox
+          Result := Result + PRESETS[1].Names[q];      // Drums, Bass, Other, Vox
         end;
       Exit;
     end;
@@ -1860,7 +1861,7 @@ procedure TPackerForm.ExpertClick(Sender: TObject);
 begin
   if FLoading then Exit;
   { selbst einstellen: es gelten wieder die fünf Zeilen }
-  if FChkExpert.Checked and FDaw then
+  if FDaw then
   begin
     LeaveDaw;
     FreeSongs(FSongs);

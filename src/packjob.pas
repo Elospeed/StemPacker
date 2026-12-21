@@ -31,7 +31,7 @@
     0.5  (21.12.2026)  DAW-Export: mehrere Dateien pro Stem werden ohne
                        Pegeländerung gemischt (amix normalize=0), beim
                        Master-Mischen zählen sie mit. Künstler und Titel aus
-                       dem Ordnernamen, falls die Quelle keine hat. Ohne
+                       dem Ordnernamen (Song.Title gesetzt). Ohne
                        weitere Dateien und ohne Künstler/Titel sind die
                        Parameter genau dieselben wie in 0.4.
   ============================================================================ }
@@ -228,16 +228,17 @@ begin
     Args.AddStrings(['-map_metadata', '0', '-map_chapters', '-1']);
     { Ohne Titel-Tag den Songnamen als Titel nehmen (sonst zeigt Traktor
       nur den Dateinamen) }
-    if Trim(Tags.Title) = '' then
+    if Song.Title <> '' then
     begin
-      if Song.Title <> '' then
-        Args.AddStrings(['-metadata', 'title=' + Song.Title])   // aus dem Ordnernamen
-      else
-        Args.AddStrings(['-metadata', 'title=' + Song.Name]);
-    end;
-    { Künstler aus dem Ordnernamen (DAW-Export), nur wenn die Quelle keinen hat }
-    if (Song.Artist <> '') and (Trim(Tags.Artist) = '') then
-      Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
+      { DAW-Export: Titel und Künstler immer aus dem Ordnernamen. Die
+        Tag-Quelle ist dort oft eine Spur, deren Titel "Drums" heissen kann.
+        -metadata gewinnt gegen -map_metadata. }
+      Args.AddStrings(['-metadata', 'title=' + Song.Title]);
+      if Song.Artist <> '' then
+        Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
+    end
+    else if Trim(Tags.Title) = '' then
+      Args.AddStrings(['-metadata', 'title=' + Song.Name]);
     { Nur der Master ist aktiv, normale Player spielen dann nur ihn }
     Args.AddStrings(['-disposition:a:0', 'default',
       '-disposition:a:1', '0', '-disposition:a:2', '0',
