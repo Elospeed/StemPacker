@@ -8,14 +8,14 @@ Macht aus **fertigen Einzelspuren Traktor-Stem-Dateien** (`*.stem.mp4`), **ohne 
 
 Der StemPacker gehört zur Familie von [Elospeed StemMaker](https://github.com/Elospeed/StemMaker). StemMaker *trennt* Musik mit KI in Stems, der StemPacker *verpackt* Stems, die es schon gibt.
 
-> **Stand:** Version 0.5, Version 0.1 mit 178 Songs in Traktor Pro 4 getestet. Bitte mit Kopien der eigenen Dateien arbeiten.
+> **Stand:** Version 0.5 (Version 0.1 wurde mit 178 Songs in Traktor Pro 4 getestet). Bitte mit Kopien der eigenen Dateien arbeiten.
 
 ## Funktionen
 
 - **Einfach-Modus:** einen Ordner aufs Fenster ziehen. Der StemPacker erkennt die Benennung selbst (`Song_drums`, `Song - Bass`, `Song (Vocals)`, `Song (A)` … `(D)`, `Song_1` … `_4` und mehr) und findet Master und Stems, auch in getrennten Unterordnern. Ohne Master-Datei wird der Master aus den Stems gemischt.
-- **DAW-Export ohne Umbenennen (neu in 0.5):** Bitwig, Ableton, FL Studio, Logic und andere exportieren Stems mit nackten Spurnamen (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). Liegt jeder Song in einem eigenen Ordner wie `Künstler - Titel`, erkennt der StemPacker das: Drums, Bass und Vocals werden Stems, alles andere wird zu „Other“ gemischt, Künstler und Titel kommen aus dem Ordnernamen. Ist etwas unklar (unbekannter Spurname, doppelte oder geteilte Spur), wird der Ordner lieber übersprungen als falsch gemischt; der Grund steht im Log. Eigene Spurnamen über den Knopf **Spurnamen …**.
-- **Oder selbst einstellen – Ordner und Namensmuster je Spur:** der Stern `*` steht für den Songnamen. Beispiel 5.1-DVD: Master `* (DOWNMIX #1)` in Ordner 1, Stems `* (A)` … `* (D)` in Ordner 2. Beispiel DAW-Export: Master `*`, Stems `*_drums`, `*_bass`, `*_other`, `*_vocals` im selben Ordner.
-- **Vorlagen:** 5.1-DVD, DAW-Export, Nummern, Eigene. Unterordner auf Wunsch.
+- **DAW-Export ohne Umbenennen (neu in 0.5):** Bitwig, Ableton, FL Studio, Logic und andere exportieren Stems mit nackten Spurnamen (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). Liegt jeder Song in einem eigenen Ordner wie `Künstler - Titel`, erkennt der StemPacker das: Drums, Bass und Vocals werden Stems, alles andere wird zu „Other“ gemischt, Künstler und Titel kommen aus dem Ordnernamen. In diesem Modus heissen die Stems Drums, Bass, Other und Vox (Farben wie StemMaker), fehlende Stems werden immer mit Stille gefüllt. Ein Ordner braucht mindestens drei von Drums, Bass, Other und Vocals (alle vier, wenn er weder Master noch einen Namen `Künstler - Titel` hat). Ist etwas unklar (unbekannter Spurname, doppelte oder geteilte Spur, zwei Spurarten in einem Namen), wird der Ordner lieber übersprungen als falsch gemischt; der Grund steht im Log. Eigene Spurnamen über den Knopf **Spurnamen …**, der erscheint, sobald ein DAW-Export erkannt ist.
+- **Oder selbst einstellen – Ordner und Namensmuster je Spur:** der Stern `*` steht für den Songnamen. Beispiel 5.1-DVD: Master `* (DOWNMIX #1)` in Ordner 1, Stems `* (A)` … `* (D)` in Ordner 2. Beispiel DAW-Export mit Songnamen im Dateinamen: Master `*`, Stems `*_drums`, `*_bass`, `*_other`, `*_vocals` im selben Ordner.
+- **Vorlagen:** 5.1-DVD, DAW-Export (Songname im Dateinamen), Nummern, Eigene. Unterordner auf Wunsch.
 - **Eigene Stem-Namen und Farben**, die Traktor direkt anzeigt.
 - **Tags und Cover vom Master** (Titel, Interpret, Album, BPM, Tonart, Label, ISRC …). Ohne Titel gilt der Songname. Cover aus dem Ordner, wenn der Master keins hat.
 - **Formate:** AAC 320 kbit/s (wie Traktor), ALAC verlustfrei 16 Bit / 44,1 kHz, ALAC 24 Bit mit Original-Abtastrate (Test).

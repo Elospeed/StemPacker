@@ -951,3 +951,314 @@ X - R/Remix Stems/Drums.wav
 X - R/Remix Stems/Bass.wav
 X - R/Remix Stems/Keys.wav
 X - R/Remix Stems/Vocals.wav
+#r4_bassgroup
+A - T/Bass.wav
+A - T/Sub.wav
+A - T/Reese.wav
+A - T/Drums.wav
+A - T/Vocals.wav
+#r4_keysgroup
+A - T/Keys.wav
+A - T/Piano.wav
+A - T/Rhodes.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_bvgroup
+A - T/Backing Vocals.wav
+A - T/BV 1.wav
+A - T/BV 2.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Piano.wav
+#r4_synthgroup
+A - T/Synths.wav
+A - T/Lead.wav
+A - T/Pad.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_stringsgroup
+A - T/Strings.wav
+A - T/Violin.wav
+A - T/Cello.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#r4_fxgroup
+A - T/FX.wav
+A - T/Riser.wav
+A - T/Impact.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_track_master
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Guitar.wav
+A - T/Track 5.wav
+#r4_bus_master
+A - T/Master.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Bus 1.wav
+#r4_out_master
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Output 3.wav
+#r4_lead_vocal
+A - T/Lead.wav
+A - T/Harmony.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Guitar.wav
+#r4_hiphop_beat
+A - T/Beat.wav
+A - T/808.wav
+A - T/Lead Vocal.wav
+A - T/Adlibs.wav
+#r4_combo
+A - T/Kick & Bass.wav
+A - T/Drums.wav
+A - T/Vocals.wav
+A - T/Piano.wav
+#r4_combo2
+A - T/Piano Vocal.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Guitar.wav
+#r4_combo3
+A - T/Drums+Bass.wav
+A - T/Vocals.wav
+A - T/Synth.wav
+A - T/Pads.wav
+#r4_drums_with_perc_ableton
+A - T/Drums.wav
+A - T/Percussion.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_ebass
+A - T/E-Bass.wav
+A - T/Drums.wav
+A - T/Vocals.wav
+A - T/E-Piano.wav
+#r4_common_skips
+A - T/Rhythm Guitar.wav
+A - T/Clean Guitar.wav
+A - T/Electric Piano.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_bitwig62_full
+Artist - Song/Drums.wav
+Artist - Song/Bass.wav
+Artist - Song/Vocals.wav
+Artist - Song/Keys.wav
+Artist - Song/Synth.wav
+Artist - Song/Pads.wav
+Artist - Song/FX.wav
+Artist - Song/Master.wav
+#r4_bitwig62_projprefix
+My Song/My Song - Drums.wav
+My Song/My Song - Bass.wav
+My Song/My Song - Vocals.wav
+My Song/My Song - Keys.wav
+My Song/My Song - Master.wav
+#r4_albumnum
+01 - Artist - Title/Drums.wav
+01 - Artist - Title/Bass.wav
+01 - Artist - Title/Vocals.wav
+01 - Artist - Title/Other.wav
+#r4_instr_master
+A - T/Instrumental.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Other.wav
+A - T/Vocals.wav
+#r4_title_remix
+A - T (Remix Stems)/Drums.wav
+A - T (Remix Stems)/Bass.wav
+A - T (Remix Stems)/Vocals.wav
+A - T (Remix Stems)/Synth.wav
+#r4_same_name_diff_dash
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Other.wav
+A – T/Drums.wav
+A – T/Bass.wav
+A – T/Vocals.wav
+A – T/Other.wav
+#r4_stemsdot
+A - T.stems/Drums.wav
+A - T.stems/Bass.wav
+A - T.stems/Vocals.wav
+A - T.stems/Other.wav
+#r4_nbsp_tail
+A - T (Stems)/Drums.wav
+A - T (Stems)/Bass.wav
+A - T (Stems)/Vocals.wav
+A - T (Stems)/Other.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Other.wav
+#r4_song_takes
+A - T/Song 1.wav
+A - T/Song 2.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_mixed_prefix_vocals
+A - T/Vocal Lead.wav
+A - T/Vocal Harmony.wav
+A - T/Vocal Adlib.wav
+#r4_all_vocal_prefix
+A - T/Vox Lead.wav
+A - T/Vox Bass.wav
+A - T/Vox Drums.wav
+A - T/Vox Other.wav
+#r4_kick_master
+A - T/Kick.wav
+A - T/Snare.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Stereo.wav
+#r4_loops_pack_names
+Deep House Grooves/Drums.wav
+Deep House Grooves/Bass.wav
+Deep House Grooves/Synth.wav
+Deep House Grooves/Vocals.wav
+#r4_construction
+Producer - Construction 01 128BPM Am/Drums.wav
+Producer - Construction 01 128BPM Am/Bass.wav
+Producer - Construction 01 128BPM Am/Synth.wav
+Producer - Construction 01 128BPM Am/Vocal.wav
+#r4_reverb_send
+A - T/Vocals.wav
+A - T/Vocal Reverb.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#r4_dry_only
+A - T/Vocals Dry.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Guitar.wav
+#r4_wet_only
+A - T/Vocals Wet.wav
+A - T/Vocals.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#r4_vox_print
+A - T/Vocals.wav
+A - T/Vocals Print.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#r4_vocal_vs_vocals_num
+A - T/Vocal 1.wav
+A - T/Vocals 2.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Piano.wav
+#r4_proj_trackword
+Session 12/Voices - Drums.wav
+Session 12/Voices - Bass.wav
+Session 12/Voices - Vocals.wav
+Session 12/Voices - Piano.wav
+Session 12/Voices.wav
+#r4_proj_trackword2
+Session 12/Piano - Drums.wav
+Session 12/Piano - Bass.wav
+Session 12/Piano - Vocals.wav
+Session 12/Piano - Guitar.wav
+Session 12/Piano.wav
+#r4_Export
+Drums.wav
+Bass.wav
+Vocals.wav
+Other.wav
+#r4_kick808
+A - T/Kick 808.wav
+A - T/Snare.wav
+A - T/Vocals.wav
+A - T/Synth.wav
+#r4_bassdrums
+A - T/Bass & Drums.wav
+A - T/Vocals.wav
+A - T/Guitar.wav
+A - T/Keys.wav
+#r4_logic
+A - T/Stereo Out.wav
+A - T/Kick.wav
+A - T/Snare.wav
+A - T/Bass.wav
+A - T/Lead Vocal.wav
+A - T/Rhythm Guitar.wav
+#r4_ableton12
+A - T/Main.wav
+A - T/1-Kick.wav
+A - T/2-Snare.wav
+A - T/3-Bass.wav
+A - T/4-Vocals.wav
+A - T/A-Reverb.wav
+A - T/B-Delay.wav
+#r4_master_plus_mix
+A - T/Master.wav
+A - T/Mix.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_instr_and_vocals_only_master
+A - T/Instrumental.wav
+A - T/Vocals.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Master.wav
+#r4_vocal_group_vocal_lead
+A - T/Vocals.wav
+A - T/Lead Vocal.wav
+A - T/Drums.wav
+A - T/Bass.wav
+#r4_fullmix_in_stem_names
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Music.wav
+A - T/Full.wav
+#r4_preview
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Other.wav
+A - T/Preview.wav
+#r4_nfd
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Flügel.wav
+#r4_ideo
+アーティスト　－　曲/Drums.wav
+アーティスト　－　曲/Bass.wav
+アーティスト　－　曲/Vocals.wav
+#r4_tags_versions
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+A - T/Vocals Clean.wav
+#r4_a
+A - T/Clean Guitar.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Vocals.wav
+#r4_b
+A - T/Vocal Chop.wav
+A - T/Drums.wav
+A - T/Bass.wav
+A - T/Piano.wav
+#r4_c
+A - T/Dirty Bass.wav
+A - T/Drums.wav
+A - T/Vocals.wav
+A - T/Piano.wav

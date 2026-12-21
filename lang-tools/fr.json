@@ -42,7 +42,7 @@
  "Format:": "Format :",
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "Libre sous licence MIT. Contient ffmpeg (LGPL).",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "Pour les noms non reconnus : saisissez vous-même le dossier, le modèle de nom, le nom du stem et la couleur de chaque piste.",
- "Für Spuren ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Pour les pistes sans master : les quatre stems sont mixés ensemble sans changer le niveau.",
+ "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Pour les morceaux sans master : les quatre stems sont mixés ensemble sans changer le niveau.",
  "Hat die Master-Datei kein Cover, wird cover.jpg, folder.jpg, front.jpg oder <Song>.jpg aus ihrem Ordner genommen.": "Si le fichier master n’a pas de pochette, cover.jpg, folder.jpg, front.jpg ou <morceau>.jpg de son dossier est utilisé.",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "Il manque l’étoile * (nom du morceau) dans le modèle de « %s ».",
  "Info": "À propos",
@@ -117,5 +117,6 @@
  "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Reconnu : export DAW (un dossier par morceau), morceaux : %d.",
  "Ja": "Oui",
  "Nein": "Non",
- "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Erreur : trop de pistes pour un seul passage (ligne de commande trop longue)"
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Erreur : trop de pistes pour un seul passage (ligne de commande trop longue)",
+ "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Toujours activé pour les exports DAW : les stems manquants sont complétés par du silence."
 }

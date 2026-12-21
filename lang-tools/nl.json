@@ -42,7 +42,7 @@
  "Format:": "Formaat:",
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "Vrij onder de MIT-licentie. Bevat ffmpeg (LGPL).",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "Voor naamgeving die niet wordt herkend: vul per spoor zelf map, naampatroon, stemnaam en kleur in.",
- "Für Spuren ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Voor sporen zonder kant-en-klare master: de vier stems worden zonder niveauwijziging samengemixt.",
+ "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Voor nummers zonder kant-en-klare master: de vier stems worden zonder niveauwijziging samengemixt.",
  "Hat die Master-Datei kein Cover, wird cover.jpg, folder.jpg, front.jpg oder <Song>.jpg aus ihrem Ordner genommen.": "Heeft het masterbestand geen hoes, dan wordt cover.jpg, folder.jpg, front.jpg of <nummer>.jpg uit de map gebruikt.",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "In het patroon van ‘%s’ ontbreekt de ster * voor de naam van het nummer.",
  "Info": "Info",
@@ -117,5 +117,6 @@
  "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Herkend: DAW-export (één map per nummer), nummers: %d.",
  "Ja": "Ja",
  "Nein": "Nee",
- "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Fout: te veel sporen voor één doorgang (opdrachtregel te lang)"
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Fout: te veel sporen voor één doorgang (opdrachtregel te lang)",
+ "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Altijd aan bij DAW-exports: ontbrekende stems worden met stilte gevuld."
 }

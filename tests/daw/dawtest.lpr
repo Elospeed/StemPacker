@@ -139,7 +139,7 @@ begin
     C('Brass', 3); C('Woodwinds', 3); C('FX', 3); C('Returns', 3); C('Master', 0);
     { Bitwig "Export by Track" mit Nummer }
     C('01 Kick', 1); C('02 Snare', 1); C('03 Hi-Hat', 1); C('04 Sub Bass', 2);
-    C('05 Lead Vocal', 4); C('06 Lead', 3); C('07 Pad', 3);
+    C('05 Lead Vocal', 4); C('06 Lead', -2); C('07 Pad', 3);
     { Ableton, Logic, Reaper, FL }
     C('1-Drums', 1); C('2-Bass', 2); C('Drums#01', 1); C('Vocals_02', 4);
     C('Insert 3', -2); C('Kick 2', 1); C('808', 2); C('Bass Guitar', 2);
@@ -300,7 +300,7 @@ begin
     Cfg.Free;
     Cfg := TDawConfig.Create;
     Cfg.LoadFromFile(Root + 'vorlage.ini');           // leere Vorlage ändert nichts
-    C('Piano', 3); C('Lead', 3); C('Something', -2);
+    C('Piano', 3); C('Lead', -2); C('Something', -2);
     Check(Cfg.UnknownMode = dumSkip, 'Vorlage: Unbekannt=Ueberspringen');
     with TStringList.Create do
     try

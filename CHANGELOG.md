@@ -8,14 +8,14 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 
 ---
 
-## 0.5 – Stems aus Bitwig und anderen DAWs (Dezember 2026)
+## 0.5 – Stems aus Bitwig und anderen DAWs (21. Dezember 2026)
 
 ### Neu
 - **DAW-Export ohne Umbenennen:** Bitwig, Ableton, FL Studio, Logic und andere DAWs exportieren Stems mit nackten Spurnamen wie `Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav`. Liegt jeder Song in einem eigenen Ordner (z. B. `Künstler - Titel`), erkennt der StemPacker das jetzt selbst: Ordner mit allen Songs hineinziehen, fertig.
 - **Künstler und Titel aus dem Ordnernamen:** Aus `Künstler - Titel` werden die Tags Künstler und Titel; die Datei heisst `Künstler - Titel.stem.mp4`.
-- **Mehr als vier Spuren:** Drums, Bass und Vocals werden eigene Stems, alles andere (Guitar, Piano, Keys, Synth, FX …) wird ohne Pegeländerung zu „Other“ gemischt. Mehrere Drum-Spuren (Kick, Snare, Hats …) ergeben zusammen „Drums“. Ohne Master-Datei wird der Master aus allen Spuren gemischt, fehlt ein Stem (z. B. bei einem Instrumental), bleibt seine Spur still. Spurnummern wie `01 Kick` und ein vorangestellter Projektname stören nicht; Klick- und Metronom-Spuren werden weggelassen.
+- **Mehr als vier Spuren:** Drums, Bass und Vocals werden eigene Stems, alles andere (Guitar, Piano, Keys, Synth, FX …) wird ohne Pegeländerung zu „Other“ gemischt. Mehrere Drum-Spuren (Kick, Snare, Hats …) ergeben zusammen „Drums“. Ohne Master-Datei wird der Master aus allen Spuren gemischt, fehlt ein Stem (z. B. bei einem Instrumental), bleibt seine Spur still. Spurnummern wie `01 Kick` und ein vorangestellter Projektname stören nicht; Klick- und Metronom-Spuren werden weggelassen. Die Stems heissen in diesem Modus Drums, Bass, Other und Vox (Farben wie StemMaker).
 - **Spurnamen einstellbar:** Mit dem Knopf **Spurnamen …** lassen sich eigene Wörter je Stem ergänzen (Datei `StemPacker-DAW.ini`), z. B. für die Spurnamen der eigenen DAW.
-- **Lieber nicht packen als falsch mischen:** Ein Ordner wird nur gepackt, wenn jede Datei eindeutig ist. Unbekannte Spurnamen, doppelte Spuren (`Bass` + `Bass 2`, `Vocals` + `Vox`, Kopien), links/rechts geteilte Spuren, Gruppen- neben Einzelspuren (`Drums` + `Kick`), andere Fassungen (Remix, Radio Edit) oder Sample-, Kit- und Album-Ordner werden übersprungen; der Grund steht im Log. Instrumental und Acapella werden nur neben allen vier Einzelstems akzeptiert (und dann nicht eingemischt). Deutsche Spurnamen (Schlagzeug, Gitarre, Klavier, Gesang, Chor …) werden erkannt, „(Stems)“ am Ende des Ordnernamens gehört weder zum Titel noch zum Dateinamen, ein Unterordner `Stems` oder `Export` bekommt den Namen des Ordners darüber. Ergeben zwei Ordner denselben Songnamen, wird keiner gepackt (sonst würde eine Datei die andere überschreiben). Return-Spuren aus Ableton (`A-Reverb`) kommen zu „Other“.
+- **Lieber nicht packen als falsch mischen:** Ein Ordner wird nur gepackt, wenn jede Datei eindeutig ist. Unbekannte Spurnamen, doppelte Spuren (`Bass` + `Bass 2`, `Vocals` + `Vox`, Kopien), links/rechts geteilte Spuren, Gruppen- neben Einzelspuren (`Drums` + `Kick`, `Keys` + `Rhodes`), zwei Spurarten in einem Namen (`Drums+Bass`), mehrdeutige Namen (`Lead`, `Beat`, `Music`), mehrere mögliche Master-Dateien, andere Fassungen (Remix, Radio Edit) oder Sample-, Kit- und Album-Ordner werden übersprungen; der Grund steht im Log. Instrumental und Acapella werden nur neben allen vier Einzelstems akzeptiert (und dann nicht eingemischt). Deutsche Spurnamen (Schlagzeug, Gitarre, Klavier, Gesang, Chor …) werden erkannt, „(Stems)“ am Ende des Ordnernamens gehört weder zum Titel noch zum Dateinamen, ein Unterordner `Stems` oder `Export` bekommt den Namen des Ordners darüber. Ergeben zwei Ordner denselben Songnamen, wird keiner gepackt (sonst würde eine Datei die andere überschreiben). Return-Spuren aus Ableton (`A-Reverb`) kommen zu „Other“.
 
 ### Behoben
 - Die Frage „Ordner jetzt öffnen?“ am Ende zeigt die Knöpfe jetzt in der eingestellten Sprache (vorher immer englisch „Yes/No“).
@@ -26,7 +26,7 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 
 ### Entwicklung
 - Neue Unit `src/packdaw.pas` (Erkennung und Zuordnung), `TPackSong` mit weiteren Dateien pro Stem, Künstler und Titel; `BuildPackArgs` mischt mehrere Dateien mit `amix normalize=0`.
-- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, über 130 reale Ordner-Fälle in `faelle.txt`, Tontest mit Nulltest).
+- Tests: `tests/regress` (bisherige Erkennung und ffmpeg-Parameter unverändert gegenüber 0.4), `tests/daw` (Zuordnung der Spurnamen, Song-Ordner, über 200 reale Ordner-Fälle in `faelle.txt`, Tontest mit Nulltest).
 
 ---
 

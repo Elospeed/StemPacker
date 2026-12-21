@@ -1,9 +1,9 @@
 { ============================================================================
   Unit    : packerform  (Datei packerform.pas)
-  Programm: Elospeed StemPacker 0.4
+  Programm: Elospeed StemPacker 0.5
   Autor   : Elospeed
   Lizenz  : frei (wie Elospeed StemMaker)
-  Stand   : 14.11.2026
+  Stand   : 21.12.2026
   ----------------------------------------------------------------------------
   ÄNDERUNGEN
     0.1   (01.11.2026)  Erste Testversion
@@ -564,7 +564,7 @@ begin
   FCbPreset.Items.Add(_('Eigene Muster'));
   FCbPreset.OnChange := @PresetChange;
   FChkMix := NewCheck(PTop, _('Master aus den Stems mischen'), 3000, alRight);
-  FChkMix.Hint := _('Für Spuren ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.');
+  FChkMix.Hint := _('Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.');
   FChkMix.ShowHint := True;
   FChkMix.OnClick := @MixClick;
   FChkSub := NewCheck(PTop, _('Unterordner durchsuchen'), 4000, alRight);
@@ -850,6 +850,10 @@ begin
   FRbFolder.Enabled := not FBusy;
   FCbFormat.Enabled := not FBusy;
   FChkFill.Enabled := not FBusy and not FDaw;           // DAW-Modus: immer still füllen
+  if FDaw then
+    FChkFill.Hint := _('Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.')
+  else
+    FChkFill.Hint := _('Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen.');
   FChkCover.Enabled := not FBusy;
   FChkOver.Enabled := not FBusy;
   FBtnScan.Enabled := not FBusy;

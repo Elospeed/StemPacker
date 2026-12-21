@@ -8,14 +8,14 @@ Turns **finished single tracks into Traktor stem files** (`*.stem.mp4`), **witho
 
 StemPacker is part of the [Elospeed StemMaker](https://github.com/Elospeed/StemMaker) family. StemMaker *separates* your music into stems with AI; StemPacker *packs* stems you already have.
 
-> **Status:** version 0.5, version 0.1 tested with 178 songs in Traktor Pro 4. Please work with copies of your files.
+> **Status:** version 0.5 (version 0.1 was tested with 178 songs in Traktor Pro 4). Please work with copies of your files.
 
 ## Features
 
 - **Simple mode:** drop one folder onto the window. StemPacker detects the naming by itself (`Song_drums`, `Song - Bass`, `Song (Vocals)`, `Song (A)` … `(D)`, `Song_1` … `_4` and more) and finds master and stems, even in separate subfolders. Without a master file, the master is mixed from the stems.
-- **DAW exports without renaming (new in 0.5):** Bitwig, Ableton, FL Studio, Logic and others export stems with bare track names (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). If each song sits in its own folder such as `Artist - Title`, StemPacker detects it: drums, bass and vocals become stems, everything else is mixed into “Other”, artist and title come from the folder name. If anything is unclear (unknown track name, duplicate or split track), the folder is skipped rather than mixed wrongly; the log says why. Track names can be extended with the **Track names …** button.
-- **Or set it yourself — folder + name pattern per track:** the star `*` stands for the song name. Example 5.1 DVD: master `* (DOWNMIX #1)` in folder 1, stems `* (A)` … `* (D)` in folder 2. Example DAW export: master `*`, stems `*_drums`, `*_bass`, `*_other`, `*_vocals` in one folder.
-- **Presets:** 5.1 DVD, DAW export, numbers, custom. Subfolders optional.
+- **DAW exports without renaming (new in 0.5):** Bitwig, Ableton, FL Studio, Logic and others export stems with bare track names (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). If each song sits in its own folder such as `Artist - Title`, StemPacker detects it: drums, bass and vocals become stems, everything else is mixed into “Other”, artist and title come from the folder name. In this mode the stems are named Drums, Bass, Other and Vox (colours as in StemMaker), and missing stems are always filled with silence. A folder needs at least three of drums, bass, other and vocals (all four if it has neither a master nor an `Artist - Title` name). If anything is unclear (unknown track name, duplicate or split track, two track types in one name), the folder is skipped rather than mixed wrongly; the log says why. Track names can be extended with the **Track names…** button, which appears once a DAW export is detected.
+- **Or set it yourself — folder + name pattern per track:** the star `*` stands for the song name. Example 5.1 DVD: master `* (DOWNMIX #1)` in folder 1, stems `* (A)` … `* (D)` in folder 2. Example DAW export with the song name in the file name: master `*`, stems `*_drums`, `*_bass`, `*_other`, `*_vocals` in one folder.
+- **Presets:** 5.1 DVD, DAW export (song name in the file name), numbers, custom. Subfolders optional.
 - **Your own stem names and colours**, shown directly in Traktor.
 - **Tags and cover from the master** (title, artist, album, BPM, key, label, ISRC …). No title? The song name is used. Cover from the folder if the master has none.
 - **Formats:** AAC 320 kbit/s (like Traktor), ALAC lossless 16 bit / 44.1 kHz, ALAC 24 bit at the original sample rate (test).
@@ -43,7 +43,7 @@ Windows SmartScreen may warn because the exe is not signed: "More info" → "Run
 
 **A song shows "missing".** The list names the file it looked for, e.g. `Stem 2 "Hello (B)"`, and a similarly named file if it finds one. Rename the file or adjust the pattern.
 
-**"Warning: Stem 2 is 1.3 s shorter than the master".** The song was packed anyway. Listen in Traktor whether all stems are in sync.
+**"Warning: Stem 2 is 1.3 s shorter than the master".** The song was packed anyway. Listen in Traktor to check that all stems are in sync.
 
 ## Building
 

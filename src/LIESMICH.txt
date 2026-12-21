@@ -27,10 +27,15 @@ SO GEHT'S
    nackten Spurnamen ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) werden
    ebenfalls erkannt, wenn jeder Song in einem eigenen Ordner liegt, z. B.
    "Künstler - Titel". Künstler und Titel kommen aus dem Ordnernamen.
-   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. Ist etwas
-   unklar (unbekannter Spurname, doppelte oder geteilte Spur), wird der
-   Ordner übersprungen statt falsch gemischt; der Grund steht im Log.
-   Eigene Spurnamen: Knopf "Spurnamen ..." (Datei StemPacker-DAW.ini).
+   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. In diesem
+   Modus heissen die Stems Drums, Bass, Other und Vox (Farben wie
+   StemMaker), fehlende Stems werden immer mit Stille gefüllt. Ein Ordner
+   braucht mindestens drei von Drums, Bass, Other und Vocals (alle vier
+   ohne Master und ohne Namen "Künstler - Titel"). Ist etwas unklar
+   (unbekannter Spurname, doppelte oder geteilte Spur, zwei Spurarten in
+   einem Namen), wird der Ordner übersprungen statt falsch gemischt; der
+   Grund steht im Log. Eigene Spurnamen: Knopf "Spurnamen ..." (erscheint,
+   sobald ein DAW-Export erkannt ist; Datei StemPacker-DAW.ini).
 4. Wird nichts erkannt: Haken bei "Ordner und Muster selbst einstellen"
    und Ordner und Namensmuster je Spur eintragen (siehe unten), dann
    "Songs suchen".
@@ -52,7 +57,7 @@ Gross-/Kleinschreibung spielt keine Rolle.
     Stem 2:  leer       "* (B)"            ...
   Ergebnis:  Hello.stem.mp4  mit den Stems Front, LFE, Center, Rear.
 
-  Beispiel DAW-Export (ein Ordner):
+  Beispiel DAW-Export mit Songnamen im Dateinamen (ein Ordner):
     Master "*", Stems "*_drums", "*_bass", "*_other", "*_vocals"
     Eine Datei, die zu einem Stem-Muster passt, zählt nie als Master.
 
@@ -72,12 +77,13 @@ EINSTELLUNGEN
 - Format: AAC 320 kbit/s (wie Traktor-Stems), ALAC verlustfrei 16 Bit /
   44,1 kHz, oder ALAC 24 Bit mit Original-Abtastrate (TEST: in Traktor
   noch nicht geprüft, bitte zuerst mit einem Song ausprobieren).
-- Master aus den Stems mischen: für Spuren ohne fertigen Master. Die Stems
+- Master aus den Stems mischen: für Songs ohne fertigen Master. Die Stems
   werden ohne Pegeländerung zusammengemischt.
 - Fehlende Stems mit Stille füllen: sonst wird ein Song mit fehlendem Stem
   übersprungen.
 - Cover aus dem Ordner: hat die Master-Datei kein Cover, wird
-  <Song>.jpg, cover.jpg, folder.jpg oder front.jpg genommen.
+  <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder
+  cover.jpg (auch .jpeg/.png) genommen.
 - Vorhandene überschreiben: sonst werden fertige Songs übersprungen.
 Tags (Titel, Interpret, Album, BPM, Tonart ...) und Cover kommen aus der
 Master-Datei. Hat sie keinen Titel, wird der Songname eingetragen.
@@ -97,7 +103,7 @@ WENN ETWAS NICHT KLAPPT
   Traktor, auch mit Stem-Dateien von Native Instruments. Stem-Dateien in
   ein STEM-Deck laden.
 Alles, was das Programm tut, steht in logs\StemPacker.log. "Log anzeigen"
-öffnet die Datei; bitte diese schicken.
+öffnet die Datei; bitte diese Datei mit der Meldung mitschicken.
 
 
 INHALT DES ORDNERS
