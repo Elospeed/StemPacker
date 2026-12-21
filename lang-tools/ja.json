@@ -109,5 +109,10 @@
  "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht.": "StemPacker で時間が節約できたなら、コーヒー一杯が開発を続ける力になります。",
  "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!": "もちろん、しなくてもまったく問題ありません。DJ を楽しんでください!",
  "Nicht mehr fragen": "今後は表示しない",
- "Weiter": "続ける"
+ "Weiter": "続ける",
+ "Der Ordner %s existiert nicht mehr.": "フォルダー %s はもう存在しません。",
+ "Die Datei %s konnte nicht angelegt werden.": "ファイル %s を作成できませんでした。",
+ "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "検出: DAW エクスポート、曲ごとに 1 フォルダー (%d)。アーティストとタイトルはフォルダー名から取ります。",
+ "Spurnamen …": "トラック名 …",
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "どのトラック名が Drums、Bass、Other、Vocals に入るか。お使いの DAW の名前を追加して、フォルダーをもう一度ドラッグしてください。"
 }

@@ -109,5 +109,10 @@
  "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht.": "Als StemPacker je tijd bespaart, helpt een koffie om het draaiende te houden.",
  "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!": "En zo niet, dan is dat helemaal prima. Veel plezier met draaien!",
  "Nicht mehr fragen": "Niet meer vragen",
- "Weiter": "Verder"
+ "Weiter": "Verder",
+ "Der Ordner %s existiert nicht mehr.": "De map %s bestaat niet meer.",
+ "Die Datei %s konnte nicht angelegt werden.": "Het bestand %s kon niet worden aangemaakt.",
+ "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Herkend: DAW-export, één map per nummer (%d). Artiest en titel komen uit de mapnaam.",
+ "Spurnamen …": "Spoornamen …",
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Welke spoornamen bij Drums, Bass, Other en Vocals horen. Voeg eigen woorden voor je DAW toe en sleep de map daarna opnieuw."
 }

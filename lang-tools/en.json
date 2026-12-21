@@ -109,5 +109,10 @@
  "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht.": "If StemPacker saves you time, a coffee helps keep it going.",
  "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!": "And if not, that's completely fine. Have fun DJing!",
  "Nicht mehr fragen": "Don't ask again",
- "Weiter": "Continue"
+ "Weiter": "Continue",
+ "Der Ordner %s existiert nicht mehr.": "The folder %s no longer exists.",
+ "Die Datei %s konnte nicht angelegt werden.": "The file %s could not be created.",
+ "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Detected: DAW export, one folder per song (%d). Artist and title come from the folder name.",
+ "Spurnamen …": "Track names …",
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Which track names belong to Drums, Bass, Other and Vocals. Add your own words for your DAW, then drop the folder in again."
 }

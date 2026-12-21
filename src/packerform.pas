@@ -20,6 +20,14 @@
                         (Einstellung "Design", metadarkstyle, siehe
                         upackdesign.pas), Knopf "?" und F1, Fehlerfarbe
                         passend zum Design
+    0.5   (21.12.2026)  DAW-Export: findet die bisherige Erkennung nichts,
+                        sucht der StemPacker Ordner „Künstler - Titel“ mit
+                        nackten Spurnamen (Drums.wav, Vocals.wav, Guitar.wav
+                        …, z. B. Bitwig). Zuordnung in packdaw.pas, Wörter
+                        einstellbar (Knopf „Spurnamen …“, StemPacker-DAW.ini).
+                        Mehrere Spuren pro Stem werden gemischt, Künstler und
+                        Titel kommen aus dem Ordnernamen. Bisherige
+                        Benennungen laufen unverändert (tests/regress).
   ----------------------------------------------------------------------------
   ZWECK: Hauptfenster des Elospeed StemPacker
 
@@ -31,6 +39,11 @@
   Bedienung (Einfach-Modus, Standard):
     Ordner hineinziehen oder „Ordner wählen …“. Die Benennung der Dateien
     wird erkannt, die Songs erscheinen in der Liste, dann „Alle packen“.
+
+  DAW-Modus (ab 0.5, nur wenn sonst nichts erkannt wird):
+    Ein Ordner pro Song, darin Spuren mit nackten Namen. FDaw ist dann an,
+    die fünf Zeilen gelten nicht; Songs kommen aus FindDawSongs. Neuer
+    Ordner oder „selbst einstellen“ schaltet ihn wieder aus (LeaveDaw).
 
   Bedienung mit „Ordner und Muster selbst einstellen“:
     1. Vorlage wählen (oder eigene Muster eintragen) und die Ordner der
@@ -61,12 +74,12 @@ uses
   Classes, SysUtils, Math, Forms, Controls, Graphics, Dialogs, StdCtrls,
   ExtCtrls, ComCtrls, LCLType, LCLIntf, FileUtil, LazFileUtils, LazUTF8,
   IniFiles, UTF8Process, Process,
-  uLang, uStemMP4, uStatusDraw, uSkalierung, packmatch, packjob, packdetect, uHilfe, uDankFenster,
+  uLang, uStemMP4, uStatusDraw, uSkalierung, packmatch, packjob, packdetect, packdaw, uHilfe, uDankFenster,
   uPackDesign;
 
 const
   APP_TITLE = 'Elospeed StemPacker';
-  APP_VER   = '0.4';
+  APP_VER   = '0.5';
   KOFI_URL  = 'https://ko-fi.com/elospeed';
   PAGE_URL  = 'https://elospeed.github.io/StemPacker/';
 
@@ -91,6 +104,9 @@ type
     FBtnPick   : TButton;                                  // „Ordner wählen …“
     FDetect    : TLabel;                                   // was erkannt wurde
     FChkExpert : TCheckBox;                                // Ordner und Muster selbst einstellen
+    FBtnDaw    : TButton;                                  // „Spurnamen …“ (nur im DAW-Modus sichtbar)
+    FDaw       : Boolean;                                  // DAW-Modus: ein Ordner pro Song (packdaw.pas)
+    FDawRoot   : string;                                   // gezogener Ordner im DAW-Modus
     FPTop      : TPanel;                                   // Vorlage + Schalter (nur im erweiterten Modus)
     FHead      : TPanel;                                   // Spaltenüberschriften der fünf Zeilen
     FOptPanels : array[0..2] of TPanel;                    // Ziel, Format, Extras (für die Reihenfolge)
@@ -134,6 +150,10 @@ type
     procedure UpdateEnabled;
     procedure ShowExpert;
     procedure RunDetect(const Folder: string);
+    function  RunDawDetect(const Folder: string): Boolean;
+    procedure FindDaw(Songs: TList; Log: Boolean);
+    procedure LeaveDaw;
+    function  DawIniFile: string;
     function  IniFileName: string;
     function  ImStemMakerOrdner: Boolean;
     procedure LoadSettings;
@@ -161,6 +181,7 @@ type
     procedure MixClick(Sender: TObject);
     procedure ExpertClick(Sender: TObject);
     procedure BtnPickClick(Sender: TObject);
+    procedure BtnDawClick(Sender: TObject);
     procedure OutModeClick(Sender: TObject);
     procedure BrowseClick(Sender: TObject);
     procedure BtnOutClick(Sender: TObject);
@@ -490,6 +511,18 @@ begin
   FChkExpert.Hint := _('Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.');
   FChkExpert.ShowHint := True;
   FChkExpert.OnClick := @ExpertClick;
+  { „Spurnamen …“: Wortliste für den DAW-Export öffnen, nur im DAW-Modus }
+  FBtnDaw := TButton.Create(Self);
+  FBtnDaw.Parent := SRow2;
+  FBtnDaw.Align := alRight;
+  FBtnDaw.Left := 3000;                                    // links von „selbst einstellen“
+  FBtnDaw.AutoSize := True;
+  FBtnDaw.BorderSpacing.Around := Scale96ToForm(2);
+  FBtnDaw.Caption := _('Spurnamen …');
+  FBtnDaw.Hint := _('Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.');
+  FBtnDaw.ShowHint := True;
+  FBtnDaw.Visible := False;
+  FBtnDaw.OnClick := @BtnDawClick;
   FDetect := NewLabel(SRow2, _('Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“.'), alClient, 100);
   FDetect.BorderSpacing.Left := Scale96ToForm(8);
   FDetect.Font.Color := clGrayText;
@@ -766,6 +799,7 @@ begin
   FCbPreset.Enabled := not FBusy;
   FBtnPick.Enabled := not FBusy;
   FChkExpert.Enabled := not FBusy;
+  FBtnDaw.Enabled := not FBusy;
   FChkMix.Enabled := not FBusy;
   FChkSub.Enabled := not FBusy;
   FRbNext.Enabled := not FBusy;
@@ -817,12 +851,17 @@ var
   Same: Boolean;
   MasterTxt: string;
 begin
+  LeaveDaw;
   Screen.Cursor := crHourGlass;
   try
     Det := DetectLayout(Folder);
   finally
     Screen.Cursor := crDefault;
   end;
+  { Neu in 0.5: nur wenn die bisherige Erkennung nichts findet, nach
+    DAW-Exporten suchen (ein Ordner pro Song, nackte Spurnamen). Alles,
+    was bisher erkannt wurde, läuft unverändert weiter unten. }
+  if (Det.Kind = dkNone) and RunDawDetect(Folder) then Exit;
   if Det.Kind = dkNone then
   begin
     Log('Erkennung: keine bekannte Benennung in ' + Folder);
@@ -894,6 +933,111 @@ begin
      Det.Rules.Patterns[3], Det.Rules.Patterns[4],
      BoolToStr(Det.Rules.MixMaster, True), BoolToStr(Det.Rules.SubFolders, True)]));
   if CheckInput(True) then BtnScanClick(nil);
+end;
+
+{ ============================================================================
+  DAW-Modus (neu in 0.5): Ordner „Künstler - Titel“ mit Drums.wav, Bass.wav,
+  Vocals.wav, Guitar.wav ... (Bitwig, Ableton, FL Studio, Logic ...).
+  Die Zuordnung macht packdaw.pas, die fünf Zeilen bleiben unberührt.
+  ============================================================================ }
+
+{ TPackerForm.DawIniFile
+  Wortliste StemPacker-DAW.ini liegt neben StemPacker.ini }
+function TPackerForm.DawIniFile: string;
+begin
+  Result := ExtractFilePath(IniFileName) + DAW_INI;
+end;
+
+{ TPackerForm.FindDaw
+  Song-Ordner unter FDawRoot suchen (Wortliste eingebaut + StemPacker-DAW.ini).
+  Log = Zuordnung jeder Datei ins Protokoll schreiben. }
+procedure TPackerForm.FindDaw(Songs: TList; Log: Boolean);
+var
+  Cfg: TDawConfig;
+  L: TStringList;
+  i: Integer;
+begin
+  Cfg := TDawConfig.Create;
+  L := TStringList.Create;
+  try
+    Cfg.LoadFromFile(DawIniFile);
+    FindDawSongs(FDawRoot, Cfg, Songs, L);
+    if Log then
+      for i := 0 to L.Count - 1 do Self.Log(L[i]);
+  finally
+    L.Free;
+    Cfg.Free;
+  end;
+end;
+
+{ TPackerForm.RunDawDetect
+  Sucht Song-Ordner aus einem DAW-Export. Gefunden: DAW-Modus an, Songs
+  anzeigen, Ergebnis True. Sonst bleibt alles wie vorher (False). }
+function TPackerForm.RunDawDetect(const Folder: string): Boolean;
+var
+  Songs: TList;
+  r: Integer;
+begin
+  Songs := TList.Create;
+  try
+    FDawRoot := Folder;
+    Screen.Cursor := crHourGlass;
+    try
+      FindDaw(Songs, False);
+    finally
+      Screen.Cursor := crDefault;
+    end;
+    Result := Songs.Count > 0;
+    if not Result then
+    begin
+      FDawRoot := '';
+      Exit;
+    end;
+  finally
+    FreeSongs(Songs);
+    Songs.Free;
+  end;
+  FDaw := True;
+  Log(Format('Erkennung: DAW-Export in %s', [Folder]));
+  { Stem-Namen und Farben wie StemMaker (Drums, Bass, Other, Vox) }
+  FLoading := True;
+  try
+    for r := 1 to ROLE_COUNT - 1 do
+    begin
+      FRows[r].StemName.Text := PRESETS[1].Names[r];
+      FRows[r].ColorBox.Color := HexToColor(PRESETS[1].Colors[r]);
+    end;
+  finally
+    FLoading := False;
+  end;
+  FBtnDaw.Visible := True;
+  FDetect.Font.Color := clGrayText;
+  FDetect.Hint := Folder;
+  UpdateEnabled;
+  ScanSongs;
+  FDetect.Caption := Format(_('Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.'),
+    [FSongs.Count]);
+end;
+
+{ TPackerForm.LeaveDaw
+  DAW-Modus aus (neuer Ordner, „selbst einstellen“) }
+procedure TPackerForm.LeaveDaw;
+begin
+  FDaw := False;
+  FDawRoot := '';
+  if FBtnDaw <> nil then FBtnDaw.Visible := False;
+end;
+
+{ TPackerForm.BtnDawClick
+  Wortliste öffnen; fehlt sie, zuerst eine leere Vorlage mit Erklärung
+  anlegen }
+procedure TPackerForm.BtnDawClick(Sender: TObject);
+begin
+  if WriteDawTemplate(DawIniFile) then
+    OpenDocument(DawIniFile)
+  else
+    MessageDlg(APP_TITLE, Format(_('Die Datei %s konnte nicht angelegt werden.'), [DawIniFile]),
+      mtWarning, [mbOK], 0);
 end;
 
 { StemPacker.ini neben der exe, bei schreibgeschütztem Ordner (Setup unter
@@ -1033,6 +1177,13 @@ begin
   Result.AacKbps := 320;
   Result.FillSilence := FChkFill.Checked;
   Result.MixMaster := FChkMix.Checked;
+  { DAW-Modus: ohne Master-Datei wird gemischt, fehlende Stems (z. B. ein
+    Instrumental ohne Vocals) werden still gefüllt }
+  if FDaw then
+  begin
+    Result.MixMaster := True;
+    Result.FillSilence := True;
+  end;
 end;
 
 function TPackerForm.StemInfos: TStemInfoArray;
@@ -1067,6 +1218,7 @@ begin
   Msg := '';
   for r := 0 to ROLE_COUNT - 1 do
   begin
+    if FDaw then Break;                                    // DAW-Modus: Zeilen gelten nicht
     if (r = 0) and Rules.MixMaster then Continue;
     if not PatternValid(Rules.Patterns[r]) then
     begin
@@ -1080,6 +1232,8 @@ begin
       Break;
     end;
   end;
+  if (Msg = '') and FDaw and not DirectoryExistsUTF8(FDawRoot) then
+    Msg := Format(_('Der Ordner %s existiert nicht mehr.'), [FDawRoot]);
   if (Msg = '') and FRbFolder.Checked and (Trim(FEdOut.Text) = '') then
     Msg := _('Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wählen).');
   Result := Msg = '';
@@ -1094,7 +1248,10 @@ end;
 procedure TPackerForm.ScanSongs;
 begin
   FreeSongs(FSongs);
-  FindSongs(GetRules, FSongs);
+  if FDaw then
+    FindDaw(FSongs, True)
+  else
+    FindSongs(GetRules, FSongs);
   Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
   ShowSongs;
 end;
@@ -1134,6 +1291,17 @@ var
     Exp, Sim, Part: string;
   begin
     Result := '';
+    if FDaw then
+    begin
+      { DAW-Modus: nur die fehlenden Stems nennen, es gibt kein Muster }
+      for q := 1 to ROLE_COUNT - 1 do
+        if Song.Files[q] = '' then
+        begin
+          if Result <> '' then Result := Result + ', ';
+          Result := Result + Trim(FRows[q].StemName.Text);   // Drums, Bass, Other, Vox
+        end;
+      Exit;
+    end;
     for q := 0 to ROLE_COUNT - 1 do
       if (Song.Files[q] = '') and not ((q = 0) and Opt.MixMaster) then
       begin
@@ -1180,9 +1348,12 @@ begin
       else
       begin
         if S.StemCount < 4 then
-          It.SubItems.Add(_('bereit, still gefüllt: ') + MissingText(S))
+          Why := _('bereit, still gefüllt: ') + MissingText(S)
         else
-          It.SubItems.Add(_('bereit'));
+          Why := _('bereit');
+        { DAW-Modus: welche Dateien zusammengemischt werden }
+        if S.Info <> '' then Why := Why + ' (' + S.Info + ')';
+        It.SubItems.Add(Why);
         Inc(Ready);
       end;
       It.SubItems.Add(Target);
@@ -1229,6 +1400,14 @@ begin
         Args.AddStrings(['-i', Song.Files[r]]);
         SetLength(Idx, Length(Idx) + 1);
         Idx[High(Idx)] := r;
+        { DAW-Modus: weitere Dateien des Stems mitprüfen }
+        if Song.More[r] <> nil then
+          for k := 0 to Song.More[r].Count - 1 do
+          begin
+            Args.AddStrings(['-i', Song.More[r][k]]);
+            SetLength(Idx, Length(Idx) + 1);
+            Idx[High(Idx)] := r;
+          end;
       end;
     if Length(Idx) < 2 then Exit;
     { nichts umwandeln (-t 0), nur die Längen aus der Ausgabe lesen }
@@ -1297,6 +1476,7 @@ begin
   TmpFile := ChangeFileExt(ChangeFileExt(OutFile, ''), '') + '.packer.tmp.mp4';
   MetaFile := IncludeTrailingPathDelimiter(GetTempDir) + 'stempacker-meta.txt';
   Log('--- ' + Song.SubDir + Song.Name + ' ---');
+  if Song.Info <> '' then Log('Gemischt: ' + Song.Info);
   Args := TStringList.Create;
   try
     { 1. Tags der Quelle lesen (BPM, Tonart, Label, ISRC, Titel) und
@@ -1654,6 +1834,13 @@ end;
 procedure TPackerForm.ExpertClick(Sender: TObject);
 begin
   if FLoading then Exit;
+  { selbst einstellen: es gelten wieder die fünf Zeilen }
+  if FChkExpert.Checked and FDaw then
+  begin
+    LeaveDaw;
+    FreeSongs(FSongs);
+    FList.Items.Clear;
+  end;
   ShowExpert;
 end;
 
@@ -1838,6 +2025,7 @@ begin
     RunDetect(P);
     Exit;
   end;
+  LeaveDaw;
   if FChkMix.Checked then Role := 1 else Role := 0;
   FRows[Role].Folder.Text := ExcludeTrailingPathDelimiter(P);
   if CheckInput(True) then BtnScanClick(nil);

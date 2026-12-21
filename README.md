@@ -1,4 +1,4 @@
-# Elospeed StemPacker 0.4
+# Elospeed StemPacker 0.5
 
 **by Elospeed**
 
@@ -13,6 +13,7 @@ StemPacker is part of the [Elospeed StemMaker](https://github.com/Elospeed/StemM
 ## Features
 
 - **Simple mode:** drop one folder onto the window. StemPacker detects the naming by itself (`Song_drums`, `Song - Bass`, `Song (Vocals)`, `Song (A)` … `(D)`, `Song_1` … `_4` and more) and finds master and stems, even in separate subfolders. Without a master file, the master is mixed from the stems.
+- **DAW exports without renaming (new in 0.5):** Bitwig, Ableton, FL Studio, Logic and others export stems with bare track names (`Drums.wav`, `Bass.wav`, `Vocals.wav`, `Guitar.wav`, `Piano.wav` …). If each song sits in its own folder such as `Artist - Title`, StemPacker detects it: drums, bass and vocals become stems, everything else is mixed into “Other”, artist and title come from the folder name. Track names can be extended with the **Track names …** button.
 - **Or set it yourself — folder + name pattern per track:** the star `*` stands for the song name. Example 5.1 DVD: master `* (DOWNMIX #1)` in folder 1, stems `* (A)` … `* (D)` in folder 2. Example DAW export: master `*`, stems `*_drums`, `*_bass`, `*_other`, `*_vocals` in one folder.
 - **Presets:** 5.1 DVD, DAW export, numbers, custom. Subfolders optional.
 - **Your own stem names and colours**, shown directly in Traktor.

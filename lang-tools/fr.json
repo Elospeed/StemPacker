@@ -109,5 +109,10 @@
  "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht.": "Si StemPacker vous fait gagner du temps, un café l'aide à continuer.",
  "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!": "Et sinon, c'est tout à fait normal. Bon mix !",
  "Nicht mehr fragen": "Ne plus demander",
- "Weiter": "Continuer"
+ "Weiter": "Continuer",
+ "Der Ordner %s existiert nicht mehr.": "Le dossier %s n'existe plus.",
+ "Die Datei %s konnte nicht angelegt werden.": "Impossible de créer le fichier %s.",
+ "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Détecté : export DAW, un dossier par morceau (%d). L'artiste et le titre viennent du nom du dossier.",
+ "Spurnamen …": "Noms de pistes …",
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quels noms de pistes vont dans Drums, Bass, Other et Vocals. Ajoutez vos propres mots pour votre DAW, puis glissez à nouveau le dossier."
 }

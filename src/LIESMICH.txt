@@ -1,4 +1,4 @@
-Elospeed StemPacker 0.4  -  von Elospeed  (ko-fi.com/elospeed)
+Elospeed StemPacker 0.5  -  von Elospeed  (ko-fi.com/elospeed)
 =====================================================================
 
 Macht aus fertigen Einzelspuren Traktor-Stem-Dateien (.stem.mp4), OHNE KI
@@ -23,6 +23,12 @@ SO GEHT'S
    Gibt es keinen Master, wird er aus den Stems gemischt.
    Die Liste zeigt jeden Song, wie viele Dateien gefunden wurden und was
    fehlt.
+   NEU in 0.5: Stems aus Bitwig, Ableton, FL Studio, Logic usw. mit
+   nackten Spurnamen ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) werden
+   ebenfalls erkannt, wenn jeder Song in einem eigenen Ordner liegt, z. B.
+   "Künstler - Titel". Künstler und Titel kommen aus dem Ordnernamen.
+   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. Eigene
+   Spurnamen: Knopf "Spurnamen ..." (Datei StemPacker-DAW.ini).
 4. Wird nichts erkannt: Haken bei "Ordner und Muster selbst einstellen"
    und Ordner und Namensmuster je Spur eintragen (siehe unten), dann
    "Songs suchen".

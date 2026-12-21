@@ -1,0 +1,262 @@
+=== a
+kind=words songs=2 complete=2 masters=2 mix=FALSE sub=FALSE
+  role0 folder=<ROOT>/a pattern=*
+  role1 folder=<ROOT>/a pattern=*_drums
+  role2 folder=<ROOT>/a pattern=*_bass
+  role3 folder=<ROOT>/a pattern=*_other
+  role4 folder=<ROOT>/a pattern=*_vocals
+  song "Song A" found=5 stems=4
+    0: <ROOT>/a/Song A.wav
+    1: <ROOT>/a/Song A_drums.wav
+    2: <ROOT>/a/Song A_bass.wav
+    3: <ROOT>/a/Song A_other.wav
+    4: <ROOT>/a/Song A_vocals.wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song A.wav | -i | <ROOT>/a/Song A_drums.wav | -i | <ROOT>/a/Song A_bass.wav | -i | <ROOT>/a/Song A_other.wav | -i | <ROOT>/a/Song A_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song A | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song A.wav | -i | <ROOT>/a/Song A_drums.wav | -i | <ROOT>/a/Song A_bass.wav | -i | <ROOT>/a/Song A_other.wav | -i | <ROOT>/a/Song A_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song A | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song A.wav | -i | <ROOT>/a/Song A_drums.wav | -i | <ROOT>/a/Song A_bass.wav | -i | <ROOT>/a/Song A_other.wav | -i | <ROOT>/a/Song A_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "Song B" found=5 stems=4
+    0: <ROOT>/a/Song B.wav
+    1: <ROOT>/a/Song B_drums.wav
+    2: <ROOT>/a/Song B_bass.wav
+    3: <ROOT>/a/Song B_other.wav
+    4: <ROOT>/a/Song B_vocals.wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song B.wav | -i | <ROOT>/a/Song B_drums.wav | -i | <ROOT>/a/Song B_bass.wav | -i | <ROOT>/a/Song B_other.wav | -i | <ROOT>/a/Song B_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song B | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song B.wav | -i | <ROOT>/a/Song B_drums.wav | -i | <ROOT>/a/Song B_bass.wav | -i | <ROOT>/a/Song B_other.wav | -i | <ROOT>/a/Song B_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song B | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/a/Song B.wav | -i | <ROOT>/a/Song B_drums.wav | -i | <ROOT>/a/Song B_bass.wav | -i | <ROOT>/a/Song B_other.wav | -i | <ROOT>/a/Song B_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== b
+kind=words songs=2 complete=1 masters=2 mix=FALSE sub=FALSE
+  role0 folder=<ROOT>/b pattern=* - mix
+  role1 folder=<ROOT>/b pattern=* - drums
+  role2 folder=<ROOT>/b pattern=* - bass
+  role3 folder=<ROOT>/b pattern=* - melody
+  role4 folder=<ROOT>/b pattern=* - vox
+  song "Track 1" found=5 stems=4
+    0: <ROOT>/b/Track 1 - Mix.flac
+    1: <ROOT>/b/Track 1 - Drums.flac
+    2: <ROOT>/b/Track 1 - Bass.flac
+    3: <ROOT>/b/Track 1 - Melody.flac
+    4: <ROOT>/b/Track 1 - Vox.flac
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 1 - Mix.flac | -i | <ROOT>/b/Track 1 - Drums.flac | -i | <ROOT>/b/Track 1 - Bass.flac | -i | <ROOT>/b/Track 1 - Melody.flac | -i | <ROOT>/b/Track 1 - Vox.flac | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Track 1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 1 - Mix.flac | -i | <ROOT>/b/Track 1 - Drums.flac | -i | <ROOT>/b/Track 1 - Bass.flac | -i | <ROOT>/b/Track 1 - Melody.flac | -i | <ROOT>/b/Track 1 - Vox.flac | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Track 1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 1 - Mix.flac | -i | <ROOT>/b/Track 1 - Drums.flac | -i | <ROOT>/b/Track 1 - Bass.flac | -i | <ROOT>/b/Track 1 - Melody.flac | -i | <ROOT>/b/Track 1 - Vox.flac | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "Track 2" found=4 stems=3
+    0: <ROOT>/b/Track 2 - Mix.flac
+    1: <ROOT>/b/Track 2 - Drums.flac
+    2: <ROOT>/b/Track 2 - Bass.flac
+    3: <ROOT>/b/Track 2 - Melody.flac
+    4: 
+    ready0=FALSE Stems fehlen
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 2 - Mix.flac | -i | <ROOT>/b/Track 2 - Drums.flac | -i | <ROOT>/b/Track 2 - Bass.flac | -i | <ROOT>/b/Track 2 - Melody.flac | -i | <ROOT>/b/Track 2 - Mix.flac | -filter_complex | [4:a]volume=0[s4] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Track 2 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 2 - Mix.flac | -i | <ROOT>/b/Track 2 - Drums.flac | -i | <ROOT>/b/Track 2 - Bass.flac | -i | <ROOT>/b/Track 2 - Melody.flac | -i | <ROOT>/b/Track 2 - Mix.flac | -filter_complex | [4:a]volume=0[s4] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Track 2 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/b/Track 2 - Mix.flac | -i | <ROOT>/b/Track 2 - Drums.flac | -i | <ROOT>/b/Track 2 - Bass.flac | -i | <ROOT>/b/Track 2 - Melody.flac | -i | <ROOT>/b/Track 2 - Mix.flac | -filter_complex | [4:a]volume=0[s4] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== c
+kind=numbers songs=2 complete=2 masters=2 mix=FALSE sub=FALSE
+  role0 folder=<ROOT>/c pattern=*_0
+  role1 folder=<ROOT>/c pattern=*_1
+  role2 folder=<ROOT>/c pattern=*_2
+  role3 folder=<ROOT>/c pattern=*_3
+  role4 folder=<ROOT>/c pattern=*_4
+  song "Hello" found=5 stems=4
+    0: <ROOT>/c/Hello_0.wav
+    1: <ROOT>/c/Hello_1.wav
+    2: <ROOT>/c/Hello_2.wav
+    3: <ROOT>/c/Hello_3.wav
+    4: <ROOT>/c/Hello_4.wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/c/Hello_0.wav | -i | <ROOT>/c/Hello_1.wav | -i | <ROOT>/c/Hello_2.wav | -i | <ROOT>/c/Hello_3.wav | -i | <ROOT>/c/Hello_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Hello | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/c/Hello_0.wav | -i | <ROOT>/c/Hello_1.wav | -i | <ROOT>/c/Hello_2.wav | -i | <ROOT>/c/Hello_3.wav | -i | <ROOT>/c/Hello_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Hello | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/c/Hello_0.wav | -i | <ROOT>/c/Hello_1.wav | -i | <ROOT>/c/Hello_2.wav | -i | <ROOT>/c/Hello_3.wav | -i | <ROOT>/c/Hello_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "World" found=5 stems=4
+    0: <ROOT>/c/World_0.wav
+    1: <ROOT>/c/World_1.wav
+    2: <ROOT>/c/World_2.wav
+    3: <ROOT>/c/World_3.wav
+    4: <ROOT>/c/World_4.wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/c/World_0.wav | -i | <ROOT>/c/World_1.wav | -i | <ROOT>/c/World_2.wav | -i | <ROOT>/c/World_3.wav | -i | <ROOT>/c/World_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=World | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/c/World_0.wav | -i | <ROOT>/c/World_1.wav | -i | <ROOT>/c/World_2.wav | -i | <ROOT>/c/World_3.wav | -i | <ROOT>/c/World_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=World | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/c/World_0.wav | -i | <ROOT>/c/World_1.wav | -i | <ROOT>/c/World_2.wav | -i | <ROOT>/c/World_3.wav | -i | <ROOT>/c/World_4.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== d
+kind=dvd songs=1 complete=1 masters=1 mix=FALSE sub=FALSE
+  role0 folder=<ROOT>/d/Downmix pattern=* (DOWNMIX #1)
+  role1 folder=<ROOT>/d/Spuren pattern=* (A)
+  role2 folder=<ROOT>/d/Spuren pattern=* (B)
+  role3 folder=<ROOT>/d/Spuren pattern=* (C)
+  role4 folder=<ROOT>/d/Spuren pattern=* (D)
+  song "Intro" found=5 stems=4
+    0: <ROOT>/d/Downmix/Intro (DOWNMIX #1).wav
+    1: <ROOT>/d/Spuren/Intro (A).wav
+    2: <ROOT>/d/Spuren/Intro (B).wav
+    3: <ROOT>/d/Spuren/Intro (C).wav
+    4: <ROOT>/d/Spuren/Intro (D).wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/d/Downmix/Intro (DOWNMIX #1).wav | -i | <ROOT>/d/Spuren/Intro (A).wav | -i | <ROOT>/d/Spuren/Intro (B).wav | -i | <ROOT>/d/Spuren/Intro (C).wav | -i | <ROOT>/d/Spuren/Intro (D).wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Intro | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/d/Downmix/Intro (DOWNMIX #1).wav | -i | <ROOT>/d/Spuren/Intro (A).wav | -i | <ROOT>/d/Spuren/Intro (B).wav | -i | <ROOT>/d/Spuren/Intro (C).wav | -i | <ROOT>/d/Spuren/Intro (D).wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Intro | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/d/Downmix/Intro (DOWNMIX #1).wav | -i | <ROOT>/d/Spuren/Intro (A).wav | -i | <ROOT>/d/Spuren/Intro (B).wav | -i | <ROOT>/d/Spuren/Intro (C).wav | -i | <ROOT>/d/Spuren/Intro (D).wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== e
+kind=words songs=1 complete=1 masters=0 mix=TRUE sub=FALSE
+  role0 folder= pattern=*
+  role1 folder=<ROOT>/e pattern=*_(drums)
+  role2 folder=<ROOT>/e pattern=*_(bass)
+  role3 folder=<ROOT>/e pattern=*_(other)
+  role4 folder=<ROOT>/e pattern=*_(vocals)
+  song "1_Tune" found=4 stems=4
+    0: 
+    1: <ROOT>/e/1_Tune_(drums).wav
+    2: <ROOT>/e/1_Tune_(bass).wav
+    3: <ROOT>/e/1_Tune_(other).wav
+    4: <ROOT>/e/1_Tune_(vocals).wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=1_Tune | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=1_Tune | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -i | <ROOT>/e/1_Tune_(drums).wav | -i | <ROOT>/e/1_Tune_(bass).wav | -i | <ROOT>/e/1_Tune_(other).wav | -i | <ROOT>/e/1_Tune_(vocals).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== f
+kind=words songs=2 complete=2 masters=2 mix=FALSE sub=TRUE
+  role0 folder=<ROOT>/f pattern=*
+  role1 folder= pattern=*_drums
+  role2 folder= pattern=*_bass
+  role3 folder= pattern=*_other
+  role4 folder= pattern=*_vocals
+  song "Album1/X" found=5 stems=4
+    0: <ROOT>/f/Album1/X.mp3
+    1: <ROOT>/f/Album1/X_drums.mp3
+    2: <ROOT>/f/Album1/X_bass.mp3
+    3: <ROOT>/f/Album1/X_other.mp3
+    4: <ROOT>/f/Album1/X_vocals.mp3
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album1/X.mp3 | -i | <ROOT>/f/Album1/X_drums.mp3 | -i | <ROOT>/f/Album1/X_bass.mp3 | -i | <ROOT>/f/Album1/X_other.mp3 | -i | <ROOT>/f/Album1/X_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=X | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album1/X.mp3 | -i | <ROOT>/f/Album1/X_drums.mp3 | -i | <ROOT>/f/Album1/X_bass.mp3 | -i | <ROOT>/f/Album1/X_other.mp3 | -i | <ROOT>/f/Album1/X_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=X | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album1/X.mp3 | -i | <ROOT>/f/Album1/X_drums.mp3 | -i | <ROOT>/f/Album1/X_bass.mp3 | -i | <ROOT>/f/Album1/X_other.mp3 | -i | <ROOT>/f/Album1/X_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "Album2/Y" found=5 stems=4
+    0: <ROOT>/f/Album2/Y.mp3
+    1: <ROOT>/f/Album2/Y_drums.mp3
+    2: <ROOT>/f/Album2/Y_bass.mp3
+    3: <ROOT>/f/Album2/Y_other.mp3
+    4: <ROOT>/f/Album2/Y_vocals.mp3
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album2/Y.mp3 | -i | <ROOT>/f/Album2/Y_drums.mp3 | -i | <ROOT>/f/Album2/Y_bass.mp3 | -i | <ROOT>/f/Album2/Y_other.mp3 | -i | <ROOT>/f/Album2/Y_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Y | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album2/Y.mp3 | -i | <ROOT>/f/Album2/Y_drums.mp3 | -i | <ROOT>/f/Album2/Y_bass.mp3 | -i | <ROOT>/f/Album2/Y_other.mp3 | -i | <ROOT>/f/Album2/Y_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Y | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/f/Album2/Y.mp3 | -i | <ROOT>/f/Album2/Y_drums.mp3 | -i | <ROOT>/f/Album2/Y_bass.mp3 | -i | <ROOT>/f/Album2/Y_other.mp3 | -i | <ROOT>/f/Album2/Y_vocals.mp3 | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== g
+kind=none songs=0 complete=0 masters=0 mix=FALSE sub=FALSE
+  role0 folder= pattern=
+  role1 folder= pattern=
+  role2 folder= pattern=
+  role3 folder= pattern=
+  role4 folder= pattern=
+=== h
+kind=none songs=0 complete=0 masters=0 mix=FALSE sub=FALSE
+  role0 folder= pattern=
+  role1 folder= pattern=
+  role2 folder= pattern=
+  role3 folder= pattern=
+  role4 folder= pattern=
+=== i
+kind=words songs=1 complete=1 masters=1 mix=FALSE sub=TRUE
+  role0 folder=<ROOT>/i pattern=*
+  role1 folder= pattern=*_drums
+  role2 folder= pattern=*_bass
+  role3 folder= pattern=*_other
+  role4 folder= pattern=*_vocals
+  song "A - B/Bass" found=1 stems=0
+    0: <ROOT>/i/A - B/Bass.wav
+    1: 
+    2: 
+    3: 
+    4: 
+    ready0=FALSE Keine Stems gefunden
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Bass | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=FALSE Keine Stems gefunden
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Bass | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=FALSE Keine Stems gefunden
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -i | <ROOT>/i/A - B/Bass.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "A - B/Drums" found=1 stems=0
+    0: <ROOT>/i/A - B/Drums.wav
+    1: 
+    2: 
+    3: 
+    4: 
+    ready0=FALSE Keine Stems gefunden
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Drums | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=FALSE Keine Stems gefunden
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Drums | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=FALSE Keine Stems gefunden
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -i | <ROOT>/i/A - B/Drums.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "A - B/Other" found=1 stems=0
+    0: <ROOT>/i/A - B/Other.wav
+    1: 
+    2: 
+    3: 
+    4: 
+    ready0=FALSE Keine Stems gefunden
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Other | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=FALSE Keine Stems gefunden
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Other | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=FALSE Keine Stems gefunden
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -i | <ROOT>/i/A - B/Other.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "A - B/Vocals" found=1 stems=0
+    0: <ROOT>/i/A - B/Vocals.wav
+    1: 
+    2: 
+    3: 
+    4: 
+    ready0=FALSE Keine Stems gefunden
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Vocals | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=FALSE Keine Stems gefunden
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Vocals | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=FALSE Keine Stems gefunden
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -i | <ROOT>/i/A - B/Vocals.wav | -filter_complex | [1:a]volume=0[s1];[2:a]volume=0[s2];[3:a]volume=0[s3];[4:a]volume=0[s4] | -map | 0:a:0 | -map | [s1] | -map | [s2] | -map | [s3] | -map | [s4] | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+  song "Old" found=5 stems=4
+    0: <ROOT>/i/Old.wav
+    1: <ROOT>/i/Old_drums.wav
+    2: <ROOT>/i/Old_bass.wav
+    3: <ROOT>/i/Old_other.wav
+    4: <ROOT>/i/Old_vocals.wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/i/Old.wav | -i | <ROOT>/i/Old_drums.wav | -i | <ROOT>/i/Old_bass.wav | -i | <ROOT>/i/Old_other.wav | -i | <ROOT>/i/Old_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Old | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/i/Old.wav | -i | <ROOT>/i/Old_drums.wav | -i | <ROOT>/i/Old_bass.wav | -i | <ROOT>/i/Old_other.wav | -i | <ROOT>/i/Old_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Old | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/i/Old.wav | -i | <ROOT>/i/Old_drums.wav | -i | <ROOT>/i/Old_bass.wav | -i | <ROOT>/i/Old_other.wav | -i | <ROOT>/i/Old_vocals.wav | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 4:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+=== j
+kind=numbers songs=1 complete=1 masters=0 mix=TRUE sub=FALSE
+  role0 folder= pattern=*
+  role1 folder=<ROOT>/j pattern=* (1)
+  role2 folder=<ROOT>/j pattern=* (2)
+  role3 folder=<ROOT>/j pattern=* (3)
+  role4 folder=<ROOT>/j pattern=* (4)
+  song "Song" found=4 stems=4
+    0: 
+    1: <ROOT>/j/Song (1).wav
+    2: <ROOT>/j/Song (2).wav
+    3: <ROOT>/j/Song (3).wav
+    4: <ROOT>/j/Song (4).wav
+    ready0=TRUE 
+    args0: -hide_banner | -nostdin | -y | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready1=TRUE 
+    args1: -hide_banner | -nostdin | -y | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | aac | -b:a | 320k | -ar | 44100 | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -metadata | title=Song | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 
+    ready2=TRUE 
+    args2: -hide_banner | -nostdin | -y | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -i | <ROOT>/j/Song (1).wav | -i | <ROOT>/j/Song (2).wav | -i | <ROOT>/j/Song (3).wav | -i | <ROOT>/j/Song (4).wav | -filter_complex | [4:a][5:a][6:a][7:a]amix=inputs=4:normalize=0:duration=longest[m] | -map | [m] | -map | 0:a:0 | -map | 1:a:0 | -map | 2:a:0 | -map | 3:a:0 | -map | 0:v:0? | -c:v | copy | -disposition:v:0 | attached_pic | -c:a | alac | -sample_fmt:a | s32p | -ac | 2 | -metadata | tmpo=128 | -map_metadata | 0 | -map_chapters | -1 | -disposition:a:0 | default | -disposition:a:1 | 0 | -disposition:a:2 | 0 | -disposition:a:3 | 0 | -disposition:a:4 | 0 | -f | mp4 | <ROOT>/out.mp4 | 

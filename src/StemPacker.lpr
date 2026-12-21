@@ -3,9 +3,10 @@
   KI im Stapel zu Traktor-Stem-Dateien (.stem.mp4) zusammensetzen.
 
   Autor : Elospeed  ·  ko-fi.com/elospeed
-  Stand : 14.11.2026
+  Stand : 21.12.2026
   ----------------------------------------------------------------------------
   ÄNDERUNGEN
+    0.5   21.12.2026: DAW-Export erkennen (packdaw.pas), siehe packerform.pas
     0.3.1 (mit StemMaker 2.4), 14.11.2026: Design wie StemMaker
                      (PackDesignAnwenden), F1-Hilfe
     frühere Versionen: siehe ÄNDERUNGEN in packerform.pas
@@ -17,6 +18,7 @@
     packmatch.pas       Songs finden (Ordner + Namensmuster)
     packjob.pas         ffmpeg-Aufruf pro Song
     packdetect.pas      Benennung der Dateien erkennen (Einfach-Modus)
+    packdaw.pas         DAW-Export erkennen: ein Ordner pro Song (ab 0.5)
     upackdesign.pas     hell oder dunkel wie StemMaker
     uhilfe.pas          "?" und F1: Anleitung im Browser (Kopie)
     uwine.pas           läuft es unter Wine? (Kopie)

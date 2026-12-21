@@ -109,5 +109,10 @@
  "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht.": "Se o StemPacker economiza seu tempo, um café ajuda a mantê-lo vivo.",
  "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!": "E se não, tudo bem. Bom set!",
  "Nicht mehr fragen": "Não perguntar mais",
- "Weiter": "Continuar"
+ "Weiter": "Continuar",
+ "Der Ordner %s existiert nicht mehr.": "A pasta %s não existe mais.",
+ "Die Datei %s konnte nicht angelegt werden.": "Não foi possível criar o arquivo %s.",
+ "Erkannt: DAW-Export, ein Ordner pro Song (%d). Künstler und Titel kommen aus dem Ordnernamen.": "Detectado: exportação de DAW, uma pasta por música (%d). Artista e título vêm do nome da pasta.",
+ "Spurnamen …": "Nomes das faixas …",
+ "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quais nomes de faixa vão para Drums, Bass, Other e Vocals. Adicione suas próprias palavras para sua DAW e arraste a pasta de novo."
 }

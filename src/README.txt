@@ -1,4 +1,4 @@
-Elospeed StemPacker 0.4  -  by Elospeed  (ko-fi.com/elospeed)
+Elospeed StemPacker 0.5  -  by Elospeed  (ko-fi.com/elospeed)
 ====================================================================
 
 Turns finished single tracks into Traktor stem files (.stem.mp4), WITHOUT
@@ -22,6 +22,12 @@ HOW TO
    If there is no master, it is mixed from the stems.
    The list shows every song, how many files were found and what is
    missing.
+   NEW in 0.5: stems from Bitwig, Ableton, FL Studio, Logic etc. with bare
+   track names ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) are detected
+   too, as long as each song sits in its own folder, e.g. "Artist - Title".
+   Artist and title are taken from the folder name. Guitar, piano, keys,
+   synth etc. are mixed into "Other". Own track names: button
+   "Track names ..." (file StemPacker-DAW.ini).
 4. If nothing is detected: tick "Set folders and patterns myself" and
    enter folder and name pattern for each track (see below), then
    "Find songs".
