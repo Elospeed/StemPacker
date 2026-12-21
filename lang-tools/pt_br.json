@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d músicas encontradas, %d prontas para empacotar.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "%d arquivos stem criados, %d erros, %d ignorados.",
- "%d fertig, %d Fehler, %d übersprungen.": "%d prontos, %d erros, %d ignorados.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Músicas encontradas: %d, prontas para empacotar: %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "Arquivos stem criados: %d, erros: %d, ignorados: %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Concluídos: %d, erros: %d, ignorados: %d.",
  "%s ist %s s kürzer als %s": "%s é %s s mais curto que %s",
  "%s ist %s s länger als %s": "%s é %s s mais longo que %s",
  "%s „%s“": "%s \"%s\"",
@@ -91,8 +91,8 @@
  "der Master": "o master",
  "die längste Spur": "a faixa mais longa",
  "fehlt: ": "faltando: ",
- "fertig": "pronto",
- "fertig, Achtung: ": "pronto, atenção: ",
+ "fertig": "concluído",
+ "fertig, Achtung: ": "concluído, atenção: ",
  "fertige Spuren zu Stem-Dateien packen": "empacotar faixas prontas em arquivos stem",
  "ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt.": "ffmpeg.exe não encontrado - será solicitado no primeiro uso.",
  "ffmpeg.exe wurde nicht gefunden.": "ffmpeg.exe não foi encontrado.",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "Não foi possível criar o arquivo %s.",
  "Spurnamen …": "Nomes das faixas …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quais nomes de faixa vão para Drums, Bass, Other e Vocals. Adicione suas próprias palavras para sua DAW e arraste a pasta de novo.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detectado: exportação de DAW, %d pastas de música “Artista - Título”.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Reconhecido: exportação DAW (uma pasta por música), músicas: %d.",
  "Ja": "Sim",
- "Nein": "Não"
+ "Nein": "Não",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Erro: faixas demais para uma única passagem (linha de comando longa demais)"
 }

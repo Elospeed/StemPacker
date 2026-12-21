@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d nummers gevonden, %d klaar om te verpakken.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "%d stem-bestanden gemaakt, %d fouten, %d overgeslagen.",
- "%d fertig, %d Fehler, %d übersprungen.": "%d klaar, %d fouten, %d overgeslagen.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Nummers gevonden: %d, klaar om te verpakken: %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "Stembestanden gemaakt: %d, fouten: %d, overgeslagen: %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Voltooid: %d, fouten: %d, overgeslagen: %d.",
  "%s ist %s s kürzer als %s": "%s is %s s korter dan %s",
  "%s ist %s s länger als %s": "%s is %s s langer dan %s",
  "%s „%s“": "%s ‘%s’",
@@ -74,7 +74,7 @@
  "Song": "Nummer",
  "Song %d von %d: %s": "Nummer %d van %d: %s",
  "Songs suchen": "Nummers zoeken",
- "Sonst werden Songs übersprungen, deren Stem-Datei es schon gibt.": "Anders worden nummers overgeslagen waarvan het stem-bestand al bestaat.",
+ "Sonst werden Songs übersprungen, deren Stem-Datei es schon gibt.": "Anders worden nummers overgeslagen waarvan het stembestand al bestaat.",
  "Spur": "Spoor",
  "Status": "Status",
  "Stem %d": "Stem %d",
@@ -91,9 +91,9 @@
  "der Master": "de master",
  "die längste Spur": "het langste spoor",
  "fehlt: ": "ontbreekt: ",
- "fertig": "klaar",
- "fertig, Achtung: ": "klaar, let op: ",
- "fertige Spuren zu Stem-Dateien packen": "kant-en-klare sporen tot stem-bestanden verpakken",
+ "fertig": "voltooid",
+ "fertig, Achtung: ": "voltooid, let op: ",
+ "fertige Spuren zu Stem-Dateien packen": "kant-en-klare sporen tot stembestanden verpakken",
  "ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt.": "ffmpeg.exe niet gevonden - wordt bij het eerste gebruik gevraagd.",
  "ffmpeg.exe wurde nicht gefunden.": "ffmpeg.exe is niet gevonden.",
  "gibt es schon, wird übersprungen": "bestaat al, wordt overgeslagen",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "Het bestand %s kon niet worden aangemaakt.",
  "Spurnamen …": "Spoornamen …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Welke spoornamen bij Drums, Bass, Other en Vocals horen. Voeg eigen woorden voor je DAW toe en sleep de map daarna opnieuw.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Herkend: DAW-export, %d nummermappen „Artiest - Titel”.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Herkend: DAW-export (één map per nummer), nummers: %d.",
  "Ja": "Ja",
- "Nein": "Nee"
+ "Nein": "Nee",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Fout: te veel sporen voor één doorgang (opdrachtregel te lang)"
 }

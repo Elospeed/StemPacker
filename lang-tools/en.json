@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d songs found, %d ready to pack.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "%d stem files created, %d errors, %d skipped.",
- "%d fertig, %d Fehler, %d übersprungen.": "%d done, %d errors, %d skipped.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Songs found: %d, ready to pack: %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "Stem files created: %d, errors: %d, skipped: %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Done: %d, errors: %d, skipped: %d.",
  "%s ist %s s kürzer als %s": "%s is %s s shorter than %s",
  "%s ist %s s länger als %s": "%s is %s s longer than %s",
  "%s „%s“": "%s “%s”",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "The file %s could not be created.",
  "Spurnamen …": "Track names …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Which track names belong to Drums, Bass, Other and Vocals. Add your own words for your DAW, then drop the folder in again.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detected: DAW export, %d song folders “Artist - Title”.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Detected: DAW export (one folder per song), songs: %d.",
  "Ja": "Yes",
- "Nein": "No"
+ "Nein": "No",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Error: too many tracks for one pass (command line too long)"
 }

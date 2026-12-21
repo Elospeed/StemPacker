@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d 曲見つかりました。%d 曲をパックできます。",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "ステムファイル %d 個作成、エラー %d、スキップ %d。",
- "%d fertig, %d Fehler, %d übersprungen.": "完了 %d、エラー %d、スキップ %d。",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "%d 曲見つかりました。%d 曲をパックできます。",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "ステムファイル %d 個作成、エラー %d、スキップ %d。",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "完了 %d、エラー %d、スキップ %d。",
  "%s ist %s s kürzer als %s": "%0:s は %2:s より %1:s 秒短い",
  "%s ist %s s länger als %s": "%0:s は %2:s より %1:s 秒長い",
  "%s „%s“": "%s「%s」",
@@ -27,7 +27,7 @@
  "Dateiname ohne Endung, * steht für den Songnamen.": "拡張子なしのファイル名。* は曲名を表します。",
  "Der Ordner von „%s“ fehlt oder existiert nicht.": "「%s」のフォルダーが未指定か、存在しません。",
  "Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“.": "名前の付け方は自動で認識されます（例:「Song_drums」「Song (Vocals)」「Song (A)」「Song_1」）。",
- "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?": "ファイルはそのまま Traktor に読み込めます。今フォルダーを開きますか?",
+ "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?": "ファイルはそのまま Traktor に読み込めます。今フォルダーを開きますか？",
  "Eigene Muster": "カスタムパターン",
  "Erkannt: „%s“ … „%s“, %s.": "認識:「%s」…「%s」、%s。",
  "Extras:": "その他:",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "ファイル %s を作成できませんでした。",
  "Spurnamen …": "トラック名 …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "どのトラック名が Drums、Bass、Other、Vocals に入るか。お使いの DAW の名前を追加して、フォルダーをもう一度ドラッグしてください。",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "検出: DAW エクスポート、曲フォルダー %d 個 (「アーティスト - タイトル」)。",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "認識: DAW 書き出し（曲ごとに 1 フォルダー）、曲数: %d。",
  "Ja": "はい",
- "Nein": "いいえ"
+ "Nein": "いいえ",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "エラー: トラックが多すぎて一度に処理できません（コマンドラインが長すぎます）"
 }

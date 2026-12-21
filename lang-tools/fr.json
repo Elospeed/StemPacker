@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d morceaux trouvés, %d prêts à être assemblés.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "%d fichiers stem créés, %d erreurs, %d ignorés.",
- "%d fertig, %d Fehler, %d übersprungen.": "%d terminés, %d erreurs, %d ignorés.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Morceaux trouvés : %d, prêts à être assemblés : %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "Fichiers stem créés : %d, erreurs : %d, ignorés : %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Terminés : %d, erreurs : %d, ignorés : %d.",
  "%s ist %s s kürzer als %s": "%s est plus court de %s s que %s",
  "%s ist %s s länger als %s": "%s est plus long de %s s que %s",
  "%s „%s“": "%s « %s »",
@@ -33,7 +33,7 @@
  "Extras:": "Extras :",
  "Farbe": "Couleur",
  "Farbe des Stems in Traktor (klicken zum Ändern)": "Couleur du stem dans Traktor (cliquer pour modifier)",
- "Fehlende Stems still füllen": "Remplacer les stems manquants par du silence",
+ "Fehlende Stems still füllen": "Compléter les stems manquants par du silence",
  "Fehler: Datei konnte nicht gespeichert werden": "Erreur : impossible d’enregistrer le fichier",
  "Fehler: Ergebnis hat nicht 5 Spuren": "Erreur : le résultat n’a pas 5 pistes",
  "Fehler: Stem-Block": "Erreur : bloc stem",
@@ -67,7 +67,7 @@
  "Ordner mit den Stems": "Dossier des stems",
  "Ordner und Muster einstellen, dann „Songs suchen“.": "Réglez les dossiers et les modèles, puis « Chercher les morceaux ».",
  "Ordner und Muster selbst einstellen": "Régler moi-même dossiers et modèles",
- "Ordner wählen": "Choisir le dossier",
+ "Ordner wählen": "Choisir un dossier",
  "Ordner wählen …": "Choisir un dossier …",
  "Packe %s": "Assemblage de %s",
  "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien.": "Assemble des pistes séparées déjà prêtes (master et 4 stems) en fichiers stem Traktor, sans séparation par IA.",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "Impossible de créer le fichier %s.",
  "Spurnamen …": "Noms de pistes …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quels noms de pistes vont dans Drums, Bass, Other et Vocals. Ajoutez vos propres mots pour votre DAW, puis glissez à nouveau le dossier.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Détecté : export DAW, %d dossiers de morceaux « Artiste - Titre ».",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Reconnu : export DAW (un dossier par morceau), morceaux : %d.",
  "Ja": "Oui",
- "Nein": "Non"
+ "Nein": "Non",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Erreur : trop de pistes pour un seul passage (ligne de commande trop longue)"
 }

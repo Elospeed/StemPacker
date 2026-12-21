@@ -103,6 +103,7 @@ const
   B15: array[0..3] of string = ('Deep Bass', 'Deep Bass Drums', 'Deep Bass Bass', 'Deep Bass Vocals');
   B16: array[0..3] of string = ('Kick L', 'Kick R', 'Bass', 'Vox');
   B17: array[0..5] of string = ('Drums', 'Bass', 'Other', 'Vocals', 'Instrumental', 'Acapella');
+  B25: array[0..5] of string = ('Kick', 'Snare', 'Hi Hat', 'Clap', 'Open Hat', '808');
   B19: array[0..3] of string = ('Schlagzeug', 'Bass', 'Gitarre', 'Gesang');
   { for-in über ein Array-Literal nähme die Länge des ersten Texts als
     Kurzstring-Länge, darum feste Konstanten }
@@ -159,7 +160,8 @@ begin
     C('Bass Synth', 2); C('Vocal FX', 4); C('Drum FX', 1); C('Synths', 3); C('SFX', 3);
     C('Schlagzeug', 1); C('Gitarre', 3); C('Klavier', 3); C('Streicher', 3);
     C('Chor', 4); C('Bläser', 3); C('Flügel', 3); C('Drum Machine', 1); C('Polysynth', 3);
-    C('Kontrabass', 2); C('Inst 1', -2);
+    C('Kontrabass', 2); C('Inst 1', -2); C('Bassdrum', 1); C('Kick Sub', 1);
+    C('Drums Copy', -4); C('Bass - Kopie', -4);
     Check(DawNormalize('Lead'#$C2#$A0'Vocal') = 'lead vocal', 'Normalize NBSP');
     Check(DawNormalize('Kick'#$E2#$80#$90'1') = 'kick 1', 'Normalize U+2010');
     Check(DawNormalize('„Vox“') = 'vox', 'Normalize Anführungszeichen');
@@ -245,6 +247,42 @@ begin
     for i := 0 to 2 do Touch('b20/A - B (Stems)/' + B3[i] + '.wav');
     Expect('b20', 'A - B (Stems)|A|B|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:');
 
+    { 21: Gesamtmix mit Titel im Namen wird Master, nicht Other }
+    for i := 0 to 3 do Touch('b21/Artist - Title/' + B17[i] + '.wav');
+    Touch('b21/Artist - Title/Artist - Title (Final Mix).wav');
+    Expect('b21', 'Artist - Title|Artist|Title|0:Artist - Title (Final Mix).wav|1:Drums.wav|2:Bass.wav|3:Other.wav|4:Vocals.wav');
+    { 22: Premaster neben Stems -> Master }
+    for i := 0 to 3 do Touch('b22/A - Song/' + B17[i] + '.wav');
+    Touch('b22/A - Song/Premaster.wav');
+    Expect('b22', 'A - Song|A|Song|0:Premaster.wav|1:Drums.wav|2:Bass.wav|3:Other.wav|4:Vocals.wav');
+    { 23: Kopien ("- Kopie", "(1)") -> Ordner nicht packen }
+    for i := 0 to 3 do Touch('b23/A - Song/' + B17[i] + '.wav');
+    Touch('b23/A - Song/Drums - Kopie.wav');
+    for i := 0 to 3 do Touch('b23/B - Song/' + B17[i] + '.wav');
+    Touch('b23/B - Song/Bass (1).wav');
+    Expect('b23', '');
+    { 24: "Drums" neben Kick/Snare, Bus neben Einzelspuren, Dry/Wet -> nicht packen }
+    for i := 0 to 3 do Touch('b24/A - Song/' + B17[i] + '.wav');
+    Touch('b24/A - Song/Kick.wav'); Touch('b24/A - Song/Snare.wav');
+    for i := 0 to 3 do Touch('b24/B - Song/' + B17[i] + '.wav');
+    Touch('b24/B - Song/Vocal Bus.wav');
+    Touch('b24/C - Song/Drums.wav'); Touch('b24/C - Song/Bass.wav');
+    Touch('b24/C - Song/Lead Vocal Dry.wav'); Touch('b24/C - Song/Lead Vocal Wet.wav');
+    Expect('b24', '');
+    { 25: Kit-, Album- und Zahlen-Ordner -> kein Song }
+    for i := 0 to 5 do Touch('b25/Metro - Drum Kit/' + B25[i] + '.wav');
+    Touch('b25/Artist - Album/01 Intro.mp3'); Touch('b25/Artist - Album/02 Bass.mp3');
+    Touch('b25/Artist - Album/03 Drums.mp3'); Touch('b25/Artist - Album/04 Outro.mp3');
+    Touch('b25/01 - Intro/Drums.wav'); Touch('b25/01 - Intro/Bass.wav');
+    Expect('b25', '');
+    { 26: Unterordner "Stems" -> Name vom Ordner darüber }
+    for i := 0 to 3 do Touch('b26/Künstler - Titel/Stems/' + B17[i] + '.wav');
+    Expect('b26', 'Künstler - Titel/Künstler - Titel|Künstler|Titel|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:Vocals.wav');
+    { 27: Bitwig 6.2 Kategorien mit Drums und Percussion -> beide Drums }
+    Touch('b27/A - Song/Drums.wav'); Touch('b27/A - Song/Percussion.wav');
+    Touch('b27/A - Song/Bass.wav'); Touch('b27/A - Song/Keys.wav'); Touch('b27/A - Song/Master.wav');
+    Expect('b27', 'A - Song|A|Song|0:Master.wav|1:Drums.wav+Percussion.wav|2:Bass.wav|3:Keys.wav|4:');
+
     { --- Datei aus StemPacker-DAW.ini --- }
     with TStringList.Create do
     try
@@ -272,7 +310,8 @@ begin
     Cfg.LoadFromFile(Root + 'ign.ini');
     Check(not Cfg.UnknownToOther, 'Unbekannt=Ignorieren');
     Touch('b14/A - B/Drums.wav'); Touch('b14/A - B/Bass.wav'); Touch('b14/A - B/Insert 3.wav');
-    Expect('b14', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:|4:');
+    Touch('b14/A - B/Vocals.wav');
+    Expect('b14', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:|4:Vocals.wav');
 
     DeleteDirectory(Root, False);
   finally

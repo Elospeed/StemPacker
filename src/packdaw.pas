@@ -89,6 +89,13 @@ const
   DAW_VERSION = -4;        // andere Fassung des Songs (Remix, Edit, Radio, Dub ...)
   DAW_INI     = 'StemPacker-DAW.ini';
 
+  { Wortlisten für TDawConfig.Has (nur eingebaut, nicht einstellbar) }
+  DW_BOUNCE   = 0;         // ganzer Song: Premaster, Bounce, Snippet, Demo ...
+  DW_DRUMPART = 1;         // einzelnes Schlagzeugteil: Kick, Snare, Hats ...
+  DW_BUS      = 2;         // Gruppen-/Bus-Spur: Bus, Group ...
+  DW_FOLDER   = 3;         // Ordner, der kein Song ist: Kit, Pack, Samples, Album ...
+  DW_GENERIC  = 4;         // Unterordner ohne eigenen Namen: Stems, Export, Audio ...
+
 type
   { Wortlisten: Rolle 0 = Master, 1..4 = Drums, Bass, Other, Vocals;
     dazu die Liste der Wörter, die ignoriert werden }
@@ -98,6 +105,8 @@ type
     FIgnore : TStringList;                             // ignorierte Wörter
     FSum    : TStringList;                             // Summen-Wörter (Instrumental ...)
     FVersion: TStringList;                             // Fassungs-Wörter (Remix, Edit ...)
+    FCopy   : TStringList;                             // Kopie-Wörter (Copy, Kopie ...)
+    FExtra  : array[DW_BOUNCE..DW_GENERIC] of TStringList;  // Listen für Has
     procedure AddWords(List: TStringList; const CSV: string; UserWords: Boolean);
     procedure RemoveEverywhere(const W: string; Keep: TStringList);
   public
@@ -119,6 +128,11 @@ type
       höchstens mit Nummern/Zusätzen am Ende? "drums", "bass guitar 2" ja,
       "deep bass" nein. }
     function IsTrackName(const N: string): Boolean;
+    { Kommt ein Wort der eingebauten Liste Kind (DW_...) im normalisierten
+      Text N vor? }
+    function Has(const N: string; Kind: Integer): Boolean;
+    { Ist der normalisierte Text N genau ein Eintrag der Liste Kind? }
+    function IsExactly(const N: string; Kind: Integer): Boolean;
   end;
 
 { Text normalisieren: klein, alles ausser Buchstaben/Ziffern -> ein
@@ -152,7 +166,8 @@ const
     'cymbal, cymbals, overhead, overheads, oh, tom, toms, shaker, shakers, ' +
     'tamb, tambourine, conga, congas, bongo, bongos, beat, beats, breakbeat, ' +
     'drum loop, drum bus, drum buss, drum machine, drummachine, ' +
-    'schlagzeug, trommel, trommeln, becken, perkussion';
+    'schlagzeug, trommel, trommeln, becken, perkussion, bassdrum, ' +
+    'kickdrum, snaredrum, kick sub';
   DEF_BASS =
     'bass, basses, bassline, bass line, sub, subs, sub bass, subbass, 808, ' +
     '808s, bass guitar, electric bass, upright bass, double bass, synth bass, ' +
@@ -192,6 +207,27 @@ const
     'remix, remixes, edit, edits, version, extended, radio, dub, clean, ' +
     'dirty, explicit, club mix, original mix, extended mix, radio edit, ' +
     'vip, bootleg, rework, remaster, remastered, mashup';
+  { Kopien einer Datei (Explorer "Drums - Kopie", "Bass Copy"): Ordner
+    nicht packen, sonst wäre die Spur doppelt so laut }
+  DEF_COPY = 'copy, kopie, duplicate, duplikat';
+  { Datei mit dem ganzen Song (kein Stem): wird Master-Kandidat }
+  DEF_BOUNCE =
+    'premaster, pre master, bounce, bounced, preview, snippet, demo, ' +
+    'final mix, rough mix, full song, song mix, stereo bounce';
+  DEF_DRUMPART =
+    'kick, kicks, bd, bass drum, bassdrum, kickdrum, snare, snares, sd, ' +
+    'snaredrum, clap, claps, rim, rimshot, hihat, hihats, hi hat, hi hats, ' +
+    'hh, hat, hats, ride, crash, cymbal, cymbals, overhead, overheads, oh, ' +
+    'tom, toms';
+  DEF_BUS = 'bus, buss, group, grp, sum, submix';
+  DEF_FOLDER =
+    'kit, drum kit, drumkit, pack, sample pack, samples, sample, album, ' +
+    'ep, vol, volume, collection, loops, one shots, oneshots, oneshot, ' +
+    'construction kit, presets, preset';
+  DEF_GENERIC =
+    'stems, stem, export, exports, exported, bounce, bounces, audio, wav, ' +
+    'mixdown, mixdowns, render, renders, rendered, tracks, multitracks, ' +
+    'multitrack';
 
   { Kurze Zusätze am Ende, die nicht zum Spurnamen gehören ("Kick In",
     "Snare Top", "OH L", "Bass DI", "Vox Dbl") - werden wie Nummern
@@ -371,6 +407,8 @@ begin
   FIgnore := TStringList.Create;
   FSum := TStringList.Create;
   FVersion := TStringList.Create;
+  FCopy := TStringList.Create;
+  for r := DW_BOUNCE to DW_GENERIC do FExtra[r] := TStringList.Create;
   UnknownToOther := True;
   AddWords(FWords[0], DEF_MASTER, False);
   AddWords(FWords[1], DEF_DRUMS, False);
@@ -380,6 +418,12 @@ begin
   AddWords(FIgnore, DEF_IGNORE, False);
   AddWords(FSum, DEF_SUM, False);
   AddWords(FVersion, DEF_VERSION, False);
+  AddWords(FCopy, DEF_COPY, False);
+  AddWords(FExtra[DW_BOUNCE], DEF_BOUNCE, False);
+  AddWords(FExtra[DW_DRUMPART], DEF_DRUMPART, False);
+  AddWords(FExtra[DW_BUS], DEF_BUS, False);
+  AddWords(FExtra[DW_FOLDER], DEF_FOLDER, False);
+  AddWords(FExtra[DW_GENERIC], DEF_GENERIC, False);
 end;
 
 destructor TDawConfig.Destroy;
@@ -389,6 +433,8 @@ begin
   FIgnore.Free;
   FSum.Free;
   FVersion.Free;
+  FCopy.Free;
+  for r := DW_BOUNCE to DW_GENERIC do FExtra[r].Free;
   inherited Destroy;
 end;
 
@@ -569,6 +615,7 @@ begin
       Weglassen der Zusätze ("Count In", "Guide Vocal", "Instrumental") }
     if HasPhrase(Toks, FIgnore) then Exit(DAW_IGNORE);
     if HasPhrase(Toks, FSum) then Exit(DAW_SUM);
+    if HasPhrase(Toks, FCopy) then Exit(DAW_VERSION); // Kopie einer Spur
     { Spurnummern und kurze Zusätze am Ende weg ("Kick 2", "Drums#01",
       "Snare Top", "OH L"), ein Wort bleibt }
     StripTailWords(Toks);
@@ -624,6 +671,23 @@ begin
   finally
     Toks.Free;
   end;
+end;
+
+function TDawConfig.Has(const N: string; Kind: Integer): Boolean;
+var Toks: TStringList;
+begin
+  Toks := TStringList.Create;
+  try
+    SplitWords(N, Toks);
+    Result := HasPhrase(Toks, FExtra[Kind]);
+  finally
+    Toks.Free;
+  end;
+end;
+
+function TDawConfig.IsExactly(const N: string; Kind: Integer): Boolean;
+begin
+  Result := (N <> '') and (FExtra[Kind].IndexOf(N) >= 0);
 end;
 
 { ============================================================================
@@ -697,28 +761,56 @@ var
   Dup: Boolean;                       // zwei Dateien mit gleichem Namen bis auf die Nummer
   Version: Boolean;                   // eine Datei ist eine andere Fassung (Remix ...)
   Pair: string;                       // Name einer links/rechts geteilten Spur
+  SortedNorms: TStringList;           // Norms sortiert, für schnelles Suchen
+  NormTitle, Why: string;             // Titel normalisiert / Grund fürs Überspringen
+  DupGroups: Integer;                 // Anzahl Namen, die mehrfach mit Nummer vorkommen
+  HasBus: array[1..ROLE_COUNT - 1] of Boolean;   // Rolle hat eine Gruppen-/Bus-Spur
+  RoleFiles: array[1..ROLE_COUNT - 1] of Integer; // Dateien pro Rolle
+  DrumWhole, DrumPart: Boolean;       // "Drums" und einzelne Teile ("Kick") zugleich
 
-  { Gibt es zu einer Datei "x l"/"x left" die Gegenseite "x r"/"x right"?
-    Ergebnis: der Name ohne Seite, sonst '' }
+  { Gibt es zu einer Datei "x l"/"x left"/"x dry" die Gegenseite
+    "x r"/"x right"/"x wet"? Ergebnis: der Name ohne Seite, sonst '' }
   function LeftRightPair: string;
   const
-    SIDES: array[0..1, 0..1] of string = ((' l', ' r'), (' left', ' right'));
+    SIDES: array[0..2, 0..1] of string = ((' l', ' r'), (' left', ' right'), (' dry', ' wet'));
   var
     a, b: Integer;
     N, Base: string;
   begin
     Result := '';
+    SortedNorms.Clear;
+    SortedNorms.AddStrings(Norms);                     // sortiert: IndexOf ist schnell
     for a := 0 to Norms.Count - 1 do
     begin
       N := Norms[a];
-      for b := 0 to 1 do
+      for b := 0 to High(SIDES) do
         if (Length(N) > Length(SIDES[b, 0])) and
            (Copy(N, Length(N) - Length(SIDES[b, 0]) + 1, MaxInt) = SIDES[b, 0]) then
         begin
           Base := Copy(N, 1, Length(N) - Length(SIDES[b, 0]));
-          if Norms.IndexOf(Base + SIDES[b, 1]) >= 0 then Exit(Base);
+          if SortedNorms.IndexOf(Base + SIDES[b, 1]) >= 0 then Exit(Base);
         end;
     end;
+  end;
+
+  { Endet der Dateiname auf eine Kopie-Nummer wie "Drums (1)"? }
+  function CopyNumber(const BaseName: string): Boolean;
+  var
+    k: Integer;
+    T: string;
+  begin
+    Result := False;
+    T := Trim(BaseName);
+    if (Length(T) < 4) or (T[Length(T)] <> ')') then Exit;
+    k := Length(T) - 1;
+    while (k > 0) and (T[k] in ['0'..'9']) do Dec(k);
+    Result := (k < Length(T) - 1) and (k > 1) and (T[k] = '(') and (T[k - 1] = ' ');
+  end;
+
+  { Enthält der normalisierte Name N die Wortfolge W (ganze Wörter)? }
+  function ContainsWords(const N, W: string): Boolean;
+  begin
+    Result := (W <> '') and (Pos(' ' + W + ' ', ' ' + N + ' ') > 0);
   end;
 
 begin
@@ -739,6 +831,11 @@ begin
   Same.CaseSensitive := True;
   Same.UseLocale := False;
   Same.Sorted := True;
+  SortedNorms := TStringList.Create;
+  SortedNorms.CaseSensitive := True;
+  SortedNorms.UseLocale := False;
+  SortedNorms.Sorted := True;
+  SortedNorms.Duplicates := dupAccept;
   try
     ListAudio(Root, True, Names, Paths);
     { nach Ordner gruppieren (Objects = Index in Names) }
@@ -783,6 +880,23 @@ begin
         DirName := ExtractFileName(ExcludeTrailingPathDelimiter(Dir));
       if DirName = '' then Continue;                   // Laufwerkswurzel (D:\) ist kein Song
       NormDir := DawNormalize(DirName);
+      { Unterordner ohne eigenen Namen ("Künstler - Titel\Stems"): Name,
+        Künstler und Titel kommen vom Ordner darüber }
+      if Cfg.IsExactly(DawStripTail(NormDir), DW_GENERIC) then
+      begin
+        if Dir = '' then
+          Txt := ExtractFileName(ExtractFileDir(ExcludeTrailingPathDelimiter(Folder)))
+        else
+          Txt := ExtractFileName(ExtractFileDir(ExcludeTrailingPathDelimiter(Root + Dir)));
+        if Txt <> '' then DirName := Txt;
+      end;
+      { Sample-, Kit- und Album-Ordner sind keine Songs }
+      if Cfg.Has(DawNormalize(DirName), DW_FOLDER) then
+      begin
+        if Log <> nil then
+          Log.Add(Format('  %s: Ordnername klingt nach Samples/Album, wird übersprungen', [DirName]));
+        Continue;
+      end;
       for i := 0 to Norms.Count - 1 do
         Norms[i] := DawNormalize(ExtractFileNameOnly(Files[i]));
       { links/rechts geteilte Mono-Spuren ("Kick L", "Kick R") würden zu
@@ -791,10 +905,25 @@ begin
       if Pair <> '' then
       begin
         if Log <> nil then
-          Log.Add(Format('  %s: Spur „%s“ ist links/rechts geteilt, Ordner wird übersprungen',
+          Log.Add(Format('  %s: Spur „%s“ ist geteilt (links/rechts oder dry/wet), Ordner wird übersprungen',
             [DirName, Pair]));
         Continue;
       end;
+      { Kopie einer Datei ("Drums (1)" vom Herunterladen) wäre doppelt laut }
+      Why := '';
+      for i := 0 to Files.Count - 1 do
+        if CopyNumber(ExtractFileNameOnly(Files[i])) then
+          Why := ExtractFileName(Files[i]);
+      if Why <> '' then
+      begin
+        if Log <> nil then
+          Log.Add(Format('  %s: %s sieht nach einer Kopie aus, Ordner wird übersprungen', [DirName, Why]));
+        Continue;
+      end;
+      SplitArtistTitle(DirName, Artist, Title);
+      if IsNumber(DawNormalize(Artist)) then Artist := ''; // "01 - Intro": keine Künstlerangabe
+      NormTitle := DawNormalize(Title);
+      if Length(NormTitle) < 3 then NormTitle := '';   // "A - B": zu kurz zum Vergleichen
       Prefix := CommonPrefix(Norms);
       { Ist der gemeinsame Anfang selbst ein Spurname ("drums" neben
         "drums 2", "bass" neben "bass guitar"), ist er kein Projektname.
@@ -807,14 +936,48 @@ begin
       for r := 1 to ROLE_COUNT - 1 do Seen[r] := False;
       NMaster := 0;
       Dup := False;
+      DupGroups := 0;
       Version := False;
       Same.Clear;
+      for r := 1 to ROLE_COUNT - 1 do begin HasBus[r] := False; RoleFiles[r] := 0; end;
+      DrumWhole := False; DrumPart := False;
       for i := 0 to Files.Count - 1 do
       begin
         Roles[i] := Cfg.ClassifyEx(ExtractFileNameOnly(Files[i]), Prefix, NormDir, AtEnd);
+        { Unbekannte Datei mit dem Songtitel ("Titel v2", "Titel (Final)")
+          oder "Premaster", "Bounce": ganzer Song, nie zu Other mischen,
+          sondern Master-Kandidat }
+        if (Roles[i] = DAW_UNKNOWN) and
+           (ContainsWords(Norms[i], NormTitle) or Cfg.Has(Norms[i], DW_BOUNCE)) then
+          Roles[i] := 0;
         { gleicher Name bis auf eine Nummer ("Kick 1", "Kick 2") }
         Key := DawStripTail(Norms[i]);
-        if Same.IndexOf(Key) >= 0 then Dup := True else Same.Add(Key);
+        j := Same.IndexOf(Key);
+        if j >= 0 then
+        begin
+          Dup := True;
+          if Same.Objects[j] = nil then
+          begin
+            Inc(DupGroups);
+            Same.Objects[j] := TObject(PtrInt(1));     // Gruppe nur einmal zählen
+          end;
+        end
+        else
+          Same.Add(Key);
+        { Gruppen-/Bus-Spuren und Schlagzeug als Ganzes neben Einzelteilen }
+        if (Roles[i] >= 1) and (Roles[i] < ROLE_COUNT) then
+        begin
+          Inc(RoleFiles[Roles[i]]);
+          if Cfg.Has(Norms[i], DW_BUS) then HasBus[Roles[i]] := True;
+          if Roles[i] = 1 then
+          begin
+            if Cfg.Has(Norms[i], DW_DRUMPART) then
+              DrumPart := True
+            else if (Key = 'drums') or (Key = 'drum') or (Key = 'drumkit') or
+                    (Key = 'drum kit') or (Key = 'kit') then
+              DrumWhole := True;
+          end;
+        end;
         if Roles[i] = DAW_VERSION then
           Version := True
         else if Roles[i] = 0 then
@@ -836,11 +999,26 @@ begin
         unbekannten als bekannten Dateien und ohne andere Fassungen
         (Promo-Ordner mit Remix, Radio Edit ...) }
       if (Distinct < 2) or (Unknown > Known) or Version then Continue;
+      { Gruppenspur ("Drum Bus") oder "Drums" neben den Einzelteilen
+        ("Kick", "Snare"): das Schlagzeug wäre doppelt drin }
+      Why := '';
+      for r := 1 to ROLE_COUNT - 1 do
+        if HasBus[r] and (RoleFiles[r] > 1) then Why := ROLE_NAMES[r];
+      if DrumWhole and DrumPart then Why := ROLE_NAMES[1];
+      if Why <> '' then
+      begin
+        if Log <> nil then
+          Log.Add(Format('  %s: %s als Gruppe und als Einzelspuren, Ordner wird übersprungen',
+            [DirName, Why]));
+        Continue;
+      end;
       { Ordner ohne "Künstler - Titel" und ohne Master: streng, alle vier
-        Stems nötig, sonst wäre ein Sample-Ordner (Kick 1, Bass 1, Pad 1)
-        ein Song }
-      SplitArtistTitle(DirName, Artist, Title);
-      if (Artist = '') and (NMaster = 0) and ((Distinct < 4) or Dup) then Continue;
+        Stems nötig. Mit "Künstler - Titel" ohne Master: mindestens drei.
+        Mehrere nummerierte Gruppen (Kick 1, Kick 2, Snare 1, Snare 2)
+        sehen nach Samples aus. Sonst wäre ein Sample-Ordner ein Song. }
+      if (NMaster = 0) and (((Artist = '') and ((Distinct < 4) or Dup)) or
+                            ((Artist <> '') and (Distinct < 3))) then Continue;
+      if DupGroups >= 2 then Continue;
 
       S := TPackSong.Create;
       S.Name := DirName;
@@ -921,6 +1099,7 @@ begin
     Masters.Free;
     Seen2.Free;
     Same.Free;
+    SortedNorms.Free;
   end;
 end;
 

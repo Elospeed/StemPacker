@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "%d brani trovati, %d pronti da impacchettare.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "%d file stem creati, %d errori, %d saltati.",
- "%d fertig, %d Fehler, %d übersprungen.": "%d completati, %d errori, %d saltati.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Brani trovati: %d, pronti da impacchettare: %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "File stem creati: %d, errori: %d, saltati: %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Completati: %d, errori: %d, saltati: %d.",
  "%s ist %s s kürzer als %s": "%s è più corto di %s s rispetto a %s",
  "%s ist %s s länger als %s": "%s è più lungo di %s s rispetto a %s",
  "%s „%s“": "%s «%s»",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "Impossibile creare il file %s.",
  "Spurnamen …": "Nomi delle tracce …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quali nomi di traccia vanno in Drums, Bass, Other e Vocals. Aggiungi le parole della tua DAW, poi trascina di nuovo la cartella.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Rilevato: export DAW, %d cartelle brano “Artista - Titolo”.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Riconosciuto: esportazione DAW (una cartella per brano), brani: %d.",
  "Ja": "Sì",
- "Nein": "No"
+ "Nein": "No",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Errore: troppe tracce per un solo passaggio (riga di comando troppo lunga)"
 }

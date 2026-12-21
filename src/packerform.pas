@@ -450,6 +450,23 @@ var
   PTop, Head, Opt, Opt2, Opt3, Bottom, Foot, SRow1, SRow2: TPanel;
   L: TLabel;
   r: Integer;
+  LZiel, LFormat, LExtras: TLabel;                     // Beschriftungen links, gleich breit
+  Mess: TBitmap;                                       // nur zum Messen von Textbreiten
+
+  { Breite eines Texts in der Schrift des Fensters (fett auf Wunsch) }
+  function TextW(const S: string; Bold: Boolean): Integer;
+  begin
+    if Bold then Mess.Canvas.Font.Style := [fsBold] else Mess.Canvas.Font.Style := [];
+    Result := Mess.Canvas.TextWidth(S);
+  end;
+
+  { Knopf mindestens so breit wie sein Text plus Rand (lange Übersetzungen) }
+  procedure FitButton(B: TButton; Bold: Boolean);
+  var W: Integer;
+  begin
+    W := TextW(B.Caption, Bold) + Scale96ToForm(24);
+    if B.Width < W then B.Width := W;
+  end;
 
   function NewPanel(AParent: TWinControl; AAlign: TAlign; H, ATop: Integer): TPanel;
   begin
@@ -585,7 +602,8 @@ begin
   Opt.BorderSpacing.Left := Scale96ToForm(10);
   Opt.BorderSpacing.Right := Scale96ToForm(10);
   Opt.BorderSpacing.Top := Scale96ToForm(10);
-  NewLabel(Opt, _('Ziel:'), alLeft, 64).Font.Style := [fsBold];
+  LZiel := NewLabel(Opt, _('Ziel:'), alLeft, 64);
+  LZiel.Font.Style := [fsBold];
   FRbNext := TRadioButton.Create(Self);
   FRbNext.Parent := Opt;
   FRbNext.Align := alLeft;
@@ -622,7 +640,8 @@ begin
   FOptPanels[1] := Opt2;
   Opt2.BorderSpacing.Left := Scale96ToForm(10);
   Opt2.BorderSpacing.Right := Scale96ToForm(10);
-  NewLabel(Opt2, _('Format:'), alLeft, 64).Font.Style := [fsBold];
+  LFormat := NewLabel(Opt2, _('Format:'), alLeft, 64);
+  LFormat.Font.Style := [fsBold];
   FCbFormat := TComboBox.Create(Self);
   FCbFormat.Parent := Opt2;
   FCbFormat.Align := alLeft;
@@ -644,7 +663,8 @@ begin
   FOptPanels[2] := Opt3;
   Opt3.BorderSpacing.Left := Scale96ToForm(10);
   Opt3.BorderSpacing.Right := Scale96ToForm(10);
-  NewLabel(Opt3, _('Extras:'), alLeft, 64).Font.Style := [fsBold];
+  LExtras := NewLabel(Opt3, _('Extras:'), alLeft, 64);
+  LExtras.Font.Style := [fsBold];
   FChkFill := NewCheck(Opt3, _('Fehlende Stems still füllen'), 200);
   FChkFill.Hint := _('Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen.');
   FChkFill.ShowHint := True;
@@ -748,6 +768,29 @@ begin
   with FList.Columns.Add do begin Caption := _('Dateien'); Width := Scale96ToForm(60);  end;
   with FList.Columns.Add do begin Caption := _('Status');  Width := Scale96ToForm(360); end;
   with FList.Columns.Add do begin Caption := _('Ziel');    Width := Scale96ToForm(300); end;
+
+  { Lange Übersetzungen (fr, es, it, nl ...): Beschriftungen, Knöpfe, Auswahl
+    und Spalte „Dateien“ so breit wie ihr Text, nie schmaler als bisher }
+  Mess := TBitmap.Create;
+  try
+    Mess.Canvas.Font.Assign(Font);
+    r := Scale96ToForm(64);
+    r := Max(r, TextW(LZiel.Caption, True) + Scale96ToForm(8));
+    r := Max(r, TextW(LFormat.Caption, True) + Scale96ToForm(8));
+    r := Max(r, TextW(LExtras.Caption, True) + Scale96ToForm(8));
+    LZiel.Width := r; LFormat.Width := r; LExtras.Width := r;
+    FitButton(FBtnPick, True);
+    FitButton(FBtnScan, False);
+    FitButton(FBtnStart, True);
+    FitButton(FBtnCancel, False);
+    FitButton(FBtnLog, False);
+    FitButton(FBtnInfo, False);
+    for r := 0 to FCbFormat.Items.Count - 1 do
+      FCbFormat.Width := Max(FCbFormat.Width, TextW(FCbFormat.Items[r], False) + Scale96ToForm(44));
+    FList.Columns[1].Width := Max(FList.Columns[1].Width, TextW(FList.Columns[1].Caption, False) + Scale96ToForm(20));
+  finally
+    Mess.Free;
+  end;
   { gewählte Zeile: ganzer Status unten in der Fusszeile (die Spalte ist
     für lange Meldungen zu schmal) }
   FList.OnSelectItem := @ListSelectItem;
@@ -1025,7 +1068,7 @@ begin
   UpdateEnabled;
   Log(Format('Suche: %d Songs gefunden', [FSongs.Count]));
   ShowSongs;
-  FDetect.Caption := Format(_('Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.'), [FSongs.Count]);
+  FDetect.Caption := Format(_('Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.'), [FSongs.Count]);
 end;
 
 { TPackerForm.LeaveDaw
@@ -1400,7 +1443,7 @@ begin
   if FSongs.Count = 0 then
     FStatus.Caption := _('Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname).')
   else
-    FStatus.Caption := Format(_('%d Songs gefunden, %d bereit zum Packen.'), [FSongs.Count, Ready]);
+    FStatus.Caption := Format(_('Songs gefunden: %d, bereit zum Packen: %d.'), [FSongs.Count, Ready]);
 end;
 
 procedure TPackerForm.SetRowStatus(i: Integer; const S: string);
@@ -1491,7 +1534,7 @@ var
   Tags: TSrcTags;
   Meta: TStringList;
   Extra: TMp4TagArray;
-  Code: Integer;
+  Code, i: Integer;
   Warn: string;
 
   procedure AddExtra(const AName, AValue: string; Free: Boolean);
@@ -1550,6 +1593,21 @@ begin
     { 3. MP4 mit 5 Spuren }
     SetRowStatus(Row, _('wird gepackt ...'));
     BuildPackArgs(Song, GetOptions, Cover, TmpFile, Tags, Args);
+    { DAW-Modus mit sehr vielen Spuren: Windows erlaubt höchstens 32767
+      Zeichen pro Befehlszeile. Lieber verständlich melden als ffmpeg
+      mit einem unklaren Fehler scheitern lassen. }
+    if FDaw then
+    begin
+      Code := Length(FFFmpeg) + 3;
+      for i := 0 to Args.Count - 1 do
+        Inc(Code, Length(Args[i]) + 3);                    // Leerzeichen und Anführungszeichen
+      if Code > 32000 then
+      begin
+        Log(Format('Befehlszeile zu lang (%d Zeichen): %s', [Code, Song.Name]));
+        SetRowStatus(Row, _('Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)'));
+        Exit;
+      end;
+    end;
     Code := RunTool(Args, Format(_('Packe %s'), [Song.Name]), OutText);
     if FCancel then
     begin
@@ -1654,7 +1712,7 @@ begin
   end;
   Log(Format('Ende: %d fertig (%d mit Längen-Warnung), %d Fehler, %d übersprungen, %.0f s',
     [Done, FWarned, Failed, Skipped, (GetTickCount64 - T0) / 1000]));
-  FStatus.Caption := Format(_('%d fertig, %d Fehler, %d übersprungen.'), [Done, Failed, Skipped]);
+  FStatus.Caption := Format(_('Fertig: %d, Fehler: %d, übersprungen: %d.'), [Done, Failed, Skipped]);
   if FCloseAfter then
   begin
     Application.QueueAsyncCall(@DeferredClose, 0);
@@ -1666,7 +1724,7 @@ begin
     Why := LineEnding + LineEnding + Format(_('Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst.'), [FWarned]);
   { QuestionDlg statt MessageDlg: Knöpfe in der eingestellten Sprache
     (MessageDlg zeigte auf Deutsch „Yes/No“) }
-  if QuestionDlg(APP_TITLE, Format(_('%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.'),
+  if QuestionDlg(APP_TITLE, Format(_('Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.'),
        [Done, Failed, Skipped]) + Why + LineEnding + LineEnding +
        _('Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?'),
        mtInformation, [mrYes, _('Ja'), mrNo, _('Nein')], 0) = mrYes then

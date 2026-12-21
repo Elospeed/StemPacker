@@ -1,7 +1,7 @@
 {
- "%d Songs gefunden, %d bereit zum Packen.": "Znaleziono utwory: %d, gotowe do spakowania: %d.",
- "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.": "Utworzone pliki stem: %d, błędy: %d, pominięte: %d.",
- "%d fertig, %d Fehler, %d übersprungen.": "Gotowe: %d, błędy: %d, pominięte: %d.",
+ "Songs gefunden: %d, bereit zum Packen: %d.": "Znaleziono utwory: %d, gotowe do spakowania: %d.",
+ "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d.": "Utworzone pliki stem: %d, błędy: %d, pominięte: %d.",
+ "Fertig: %d, Fehler: %d, übersprungen: %d.": "Spakowane: %d, błędy: %d, pominięte: %d.",
  "%s ist %s s kürzer als %s": "%s jest o %s s krótszy niż %s",
  "%s ist %s s länger als %s": "%s jest o %s s dłuższy niż %s",
  "%s „%s“": "%s „%s”",
@@ -91,8 +91,8 @@
  "der Master": "master",
  "die längste Spur": "najdłuższa ścieżka",
  "fehlt: ": "brakuje: ",
- "fertig": "gotowe",
- "fertig, Achtung: ": "gotowe, uwaga: ",
+ "fertig": "spakowane",
+ "fertig, Achtung: ": "spakowane, uwaga: ",
  "fertige Spuren zu Stem-Dateien packen": "pakowanie gotowych ścieżek do plików stem",
  "ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt.": "Nie znaleziono ffmpeg.exe - program zapyta o niego przy pierwszym użyciu.",
  "ffmpeg.exe wurde nicht gefunden.": "Nie znaleziono ffmpeg.exe.",
@@ -114,7 +114,8 @@
  "Die Datei %s konnte nicht angelegt werden.": "Nie można utworzyć pliku %s.",
  "Spurnamen …": "Nazwy ścieżek …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Które nazwy ścieżek należą do Drums, Bass, Other i Vocals. Dodaj własne słowa dla swojego DAW, a potem przeciągnij folder ponownie.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Wykryto: eksport z DAW, %d folderów utworów „Wykonawca - Tytuł”.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Rozpoznano: eksport z DAW (jeden folder na utwór), utwory: %d.",
  "Ja": "Tak",
- "Nein": "Nie"
+ "Nein": "Nie",
+ "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Błąd: za dużo ścieżek na jeden przebieg (wiersz poleceń za długi)"
 }
