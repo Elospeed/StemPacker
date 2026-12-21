@@ -137,6 +137,12 @@ begin
     Args.Clear; Tags := Default(TSrcTags);
     BuildPackArgs(S, Opt, '', '/x/o.mp4', Tags, Args);
     Check((Args.IndexOf('artist=Artist') >= 0) and (Args.IndexOf('title=Song') >= 0), 'Tags: ohne Master-Tags vom Ordner');
+    { nur album_artist im Master: Traktor zeigt keinen Künstler -> vom Ordner }
+    Tags := ParseFFMetadata(';FFMETADATA1'#10'title=Song (Original Mix)'#10'album_artist=Various'#10);
+    Check(Tags.Artist = '', 'Tags: album_artist zählt nicht als Künstler');
+    Args.Clear;
+    BuildPackArgs(S, Opt, '', '/x/o.mp4', Tags, Args);
+    Check(Args.IndexOf('artist=Artist') >= 0, 'Tags: nur album_artist -> Künstler vom Ordner');
   finally
     Args.Free;
     S.Free;

@@ -116,7 +116,9 @@
                        nach siebter Prüfung: Zahl nur bei manchen Dateien
                        nach dem Projektnamen -> überspringen, Projektname
                        "One"/"Studio" ist ein Songname, Vorrang zählt nur
-                       Stems und kennt Titel-Namen
+                       Stems und kennt Titel-Namen; nach achter Prüfung:
+                       zweites Projekt nur bei "Name N - Spur" mit gleicher
+                       Zahl, "24bit"/"48k" bleiben allgemein
   ============================================================================ }
 unit packdaw;
 
@@ -1259,7 +1261,7 @@ var
     try
       SplitWords(N, T);
       for k := 0 to T.Count - 1 do
-        if not (IsNumber(T[k]) or Cfg.IsExactly(T[k], DW_GENERIC) or
+        if not (IsNumber(T[k]) or Cfg.IsExactly(T[k], DW_GENERIC) or IsMasterExtra(T[k]) or
                 (T[k] = 'bpm') or (Copy(T[k], Length(T[k]) - 2, 3) = 'bpm') or
                 ((Length(T[k]) >= 2) and (T[k][1] = 'v') and IsNumber(Copy(T[k], 2, MaxInt)))) then Exit;
       Result := True;
@@ -1630,22 +1632,38 @@ begin
         end;
         Prefix := '';
       end;
-      { Nach dem Projektnamen tragen nur manche Dateien eine Zahl
-        ("MyTrack - Drums" neben "MyTrack 2 - Synth"): die Zahl gehört
-        wohl zum Namen eines zweiten Projekts, keine Spurnummer. Nicht
-        mischen. "808" ist ein Spurname und zählt nicht als Nummer. }
+      { Zweites Projekt im Ordner: "MyTrack - Drums" neben "MyTrack 2 -
+        Synth". Die Zahl steht direkt nach dem Projektnamen und vor einem
+        " - " ("MyTrack 2 - Synth"), alle solchen Dateien haben dieselbe
+        Zahl, und der Rest ist kein Master. Spurnummern ("MyTrack 01 Kick",
+        "MyTrack - 2 Vocals"), "MyTrack - 2 Track" (Master) und
+        "MyTrack - 909 Hats" zählen nicht. Nicht mischen -> überspringen. }
       if Prefix <> '' then
       begin
         j := 0;
+        Txt := '';
         for i := 0 to Norms.Count - 1 do
           if Copy(Norms[i], 1, Length(Prefix) + 1) = Prefix + ' ' then
           begin
             SplitWords(Copy(Norms[i], Length(Prefix) + 2, MaxInt), PNums);
-            if (PNums.Count > 1) and IsNumber(PNums[0]) and not Cfg.IsTrackName(PNums[0]) then
-              Inc(j, 100)
+            if (PNums.Count > 1) and IsNumber(PNums[0]) and
+               (Pos(' ' + PNums[0] + ' - ', ExtractFileNameOnly(Files[i])) > 0) and
+               (Pos('- ' + PNums[0] + ' ', ExtractFileNameOnly(Files[i])) = 0) and
+               (Cfg.ClassifyEx(Copy(Norms[i], Length(Prefix) + 2, MaxInt), '', '', Why) <> 0) and
+               ((Txt = '') or (Txt = PNums[0])) then
+            begin
+              Txt := PNums[0];
+              Inc(j, 100);
+            end
+            else if (PNums.Count > 1) and IsNumber(PNums[0]) and (Txt <> '') and (Txt <> PNums[0]) then
+            begin
+              j := 0;                                  // verschiedene Zahlen: Spurnummern
+              Break;
+            end
             else
               Inc(j);
           end;
+        Why := '';
         if (j div 100 > 0) and (j mod 100 > 0) then
         begin
           Skip('nur manche Dateien haben nach „' + Prefix + '“ eine Zahl (zwei Projekte?)');

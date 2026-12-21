@@ -1150,6 +1150,15 @@ end;
   nachführen (Anzahl Songs, übersprungene Ordner) }
 procedure TPackerForm.ShowDawState;
 begin
+  if (FSongs.Count = 0) and (FDawSkipped > 0) then
+  begin
+    { wie in RunDetect: kein Hinweis auf Muster und Stern im DAW-Modus }
+    FDetect.Font.Color := FarbeFehler;
+    FDetect.Caption := Format(_('Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
+    FStatus.Caption := FDetect.Caption;
+    Exit;
+  end;
+  FDetect.Font.Color := clGrayText;
   FDetect.Caption := Format(_('Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.'), [FSongs.Count]);
   if FDawSkipped > 0 then
     FStatus.Caption := FStatus.Caption + '  ' +

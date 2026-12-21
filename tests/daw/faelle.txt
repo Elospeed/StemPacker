@@ -2930,3 +2930,41 @@ A - S/Bass.wav
 A - S/Keys.wav
 A - S/Vocals.wav
 A - S/S (Clean).wav
+#r8_two_track
+Bitwig Exports/MyTrack - 2 Track.wav
+Bitwig Exports/MyTrack - Drums.wav
+Bitwig Exports/MyTrack - Bass.wav
+Bitwig Exports/MyTrack - Keys.wav
+Bitwig Exports/MyTrack - Vocals.wav
+#r8_909
+Exp/MyTrack - 909 Hats.wav
+Exp/MyTrack - Kick.wav
+Exp/MyTrack - Bass.wav
+Exp/MyTrack - Keys.wav
+Exp/MyTrack - Vocals.wav
+#r8_tracknums
+Exp/MyTrack 01 Kick.wav
+Exp/MyTrack 02 Bass.wav
+Exp/MyTrack Keys.wav
+Exp/MyTrack 04 Vocals.wav
+#r8_2vocals
+MyTrack/MyTrack - Drums.wav
+MyTrack/MyTrack - Bass.wav
+MyTrack/MyTrack - Keys.wav
+MyTrack/MyTrack - 2 Vocals.wav
+#r8_one_second_project
+Exports/MyTrack - Drums.wav
+Exports/MyTrack - Bass.wav
+Exports/MyTrack - Vocals.wav
+Exports/MyTrack - Keys.wav
+Exports/MyTrack 2 - Synth.wav
+#r8_24bit
+Exp/Stems 24bit - Drums.wav
+Exp/Stems 24bit - Bass.wav
+Exp/Stems 24bit - Keys.wav
+Exp/Stems 24bit - Vocals.wav
+#r8_48k
+Music/Export/48k - Drums.wav
+Music/Export/48k - Bass.wav
+Music/Export/48k - Keys.wav
+Music/Export/48k - Vocals.wav

@@ -1513,3 +1513,24 @@
 == r7_title_cleanversion  old=0
    log  A - S: S (Clean).wav ist kein bekannter Spurname, Ordner wird übersprungen
    (kein Song)
+== r8_two_track  old=0
+   log  MyTrack | Master: MyTrack - 2 Track.wav | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0:MyTrack - 2 Track.wav 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav 4:MyTrack - Vocals.wav
+== r8_909  old=0
+   log  MyTrack | Master: - | Drums: MyTrack - 909 Hats.wav + MyTrack - Kick.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack - 909 Hats.wav+MyTrack - Kick.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav 4:MyTrack - Vocals.wav
+== r8_tracknums  old=0
+   log  MyTrack | Master: - | Drums: MyTrack 01 Kick.wav | Bass: MyTrack 02 Bass.wav | Other: MyTrack Keys.wav | Vocals: MyTrack 04 Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack 01 Kick.wav 2:MyTrack 02 Bass.wav 3:MyTrack Keys.wav 4:MyTrack 04 Vocals.wav
+== r8_2vocals  old=0
+   log  MyTrack | Master: - | Drums: MyTrack - Drums.wav | Bass: MyTrack - Bass.wav | Other: MyTrack - Keys.wav | Vocals: MyTrack - 2 Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack - Drums.wav 2:MyTrack - Bass.wav 3:MyTrack - Keys.wav 4:MyTrack - 2 Vocals.wav
+== r8_one_second_project  old=0
+   log  r8_one_second_project: nur manche Dateien haben nach „mytrack“ eine Zahl (zwei Projekte?), Ordner wird übersprungen
+   (kein Song)
+== r8_24bit  old=0
+   log  Exp | Master: - | Drums: Stems 24bit - Drums.wav | Bass: Stems 24bit - Bass.wav | Other: Stems 24bit - Keys.wav | Vocals: Stems 24bit - Vocals.wav
+   SONG Exp [|Exp] 0: 1:Stems 24bit - Drums.wav 2:Stems 24bit - Bass.wav 3:Stems 24bit - Keys.wav 4:Stems 24bit - Vocals.wav
+== r8_48k  old=0
+   log  Music | Master: - | Drums: 48k - Drums.wav | Bass: 48k - Bass.wav | Other: 48k - Keys.wav | Vocals: 48k - Vocals.wav
+   SONG Music/Music [|Music] 0: 1:48k - Drums.wav 2:48k - Bass.wav 3:48k - Keys.wav 4:48k - Vocals.wav

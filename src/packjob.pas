@@ -33,7 +33,7 @@
                        Master-Mischen zählen sie mit. Künstler und Titel aus
                        dem Ordnernamen (Song.Title gesetzt); hat der
                        Master einen Titel, gilt er, der Künstler kommt
-                       dann nur bei leerem Künstler-Tag vom Ordner. Ohne
+                       dann nur bei leerem Tag "artist" vom Ordner. Ohne
                        weitere Dateien und ohne Künstler/Titel sind die
                        Parameter genau dieselben wie in 0.4.
   ============================================================================ }
@@ -59,7 +59,7 @@ type
   { Was ffmpeg in MP4 nicht von selbst übernimmt (wie in StemMaker) }
   TSrcTags = record
     Title, Bpm, Key, Publisher, ISRC: string;
-    Artist: string;            // gelesen: leer -> Künstler aus dem Ordnernamen (DAW-Export)
+    Artist: string;            // Tag "artist" (ohne album_artist): leer -> Künstler aus dem Ordnernamen (DAW-Export)
   end;
 
 { Datei, aus der Tags und Cover kommen: Master, sonst der erste Stem }
@@ -294,8 +294,8 @@ begin
       if Val = '' then Continue;
       if (Key = 'title') and (Result.Title = '') then
         Result.Title := Val
-      else if ((Key = 'artist') or (Key = 'album_artist')) and (Result.Artist = '') then
-        Result.Artist := Val
+      else if (Key = 'artist') and (Result.Artist = '') then
+        Result.Artist := Val                     // nur "artist": "album_artist" allein zeigt Traktor nicht
       else if ((Key = 'tbpm') or (Key = 'bpm') or (Key = 'tmpo') or
           (Key = 'beats_per_minute')) and (Result.Bpm = '') then
         Result.Bpm := Val
