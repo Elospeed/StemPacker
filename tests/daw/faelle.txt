@@ -2237,3 +2237,299 @@ A - T/Bass.wav
 A - T/Vocals.wav
 A - T/Synth.wav
 A - T/Arp.wav
+#r6_v_drums2
+Artist - Song/Song_drums.wav
+Artist - Song/Song_drums2.wav
+Artist - Song/Song_bass.wav
+Artist - Song/Song_other.wav
+Artist - Song/Song_vocals.wav
+Artist - Song/Song.wav
+#r6_v_perc
+Artist - Song/Song_drums.wav
+Artist - Song/Song_percussion.wav
+Artist - Song/Song_bass.wav
+Artist - Song/Song_other.wav
+Artist - Song/Song_vocals.wav
+Artist - Song/Song.wav
+#r6_v_demucs6
+htdemucs_6s/Song/drums.wav
+htdemucs_6s/Song/bass.wav
+htdemucs_6s/Song/other.wav
+htdemucs_6s/Song/vocals.wav
+htdemucs_6s/Song/guitar.wav
+htdemucs_6s/Song/piano.wav
+#r6_v_old_mix_extra
+Artist - Song/Song_drums.wav
+Artist - Song/Song_bass.wav
+Artist - Song/Song_other.wav
+Artist - Song/Song_vocals.wav
+Artist - Song/Song_mix.wav
+Artist - Song/Song_keys.wav
+#r6_v_old_master_and_full
+Artist - Song/Song (Drums).wav
+Artist - Song/Song (Bass).wav
+Artist - Song/Song (Other).wav
+Artist - Song/Song (Vocals).wav
+Artist - Song/Song (Master).wav
+Artist - Song/Song (Synth).wav
+#r6_v_old_synth_other
+Artist - Song/Song - Drums.wav
+Artist - Song/Song - Bass.wav
+Artist - Song/Song - Synth.wav
+Artist - Song/Song - Vocals.wav
+Artist - Song/Song - Guitar.wav
+#r6_v_old_music
+Artist - Song/Song - Drums.wav
+Artist - Song/Song - Bass.wav
+Artist - Song/Song - Music.wav
+Artist - Song/Song - Vocals.wav
+Artist - Song/Song - Keys.wav
+#r6_v_two_songs_folder
+Album/A_drums.wav
+Album/A_bass.wav
+Album/A_other.wav
+Album/A_vocals.wav
+Album/A_keys.wav
+#r6_v_lib_old_plus_bitwig
+Lib/One_drums.wav
+Lib/One_bass.wav
+Lib/One_other.wav
+Lib/One_vocals.wav
+Lib/One_keys.wav
+#r6_v_vocal_vox
+Artist - Song/Song_vocals.wav
+Artist - Song/Song_lead vocal.wav
+Artist - Song/Song_drums.wav
+Artist - Song/Song_bass.wav
+Artist - Song/Song_other.wav
+#r6_v_instr_full
+Artist - Song/Song_drums.wav
+Artist - Song/Song_bass.wav
+Artist - Song/Song_other.wav
+Artist - Song/Song_vocals.wav
+Artist - Song/Song_full.wav
+Artist - Song/Song_instrumental.wav
+Artist - Song/Song_backing vocals.wav
+#r6_e_endash
+Bitwig Export/Artist – Song – Drums.wav
+Bitwig Export/Artist – Song – Bass.wav
+Bitwig Export/Artist – Song – Keys.wav
+Bitwig Export/Artist – Song – Vocals.wav
+Bitwig Export/Artist – Song – Master.wav
+#r6_e_endash_folder
+Artist – Song/Drums.wav
+Artist – Song/Bass.wav
+Artist – Song/Keys.wav
+Artist – Song/Vocals.wav
+#r6_e_curly
+Stems/Don’t Stop - Drums.wav
+Stems/Don’t Stop - Bass.wav
+Stems/Don’t Stop - Keys.wav
+Stems/Don’t Stop - Vocals.wav
+Stems/Don’t Stop - Master.wav
+#r6_e_remixcontest
+Remix Contest/Song_drums.wav
+Remix Contest/Song_bass.wav
+Remix Contest/Song_other.wav
+Remix Contest/Song_vocals.wav
+Remix Contest/Song_keys.wav
+Remix Contest/Song.wav
+#r6_e_accents
+X/Café - Song/Drums.wav
+X/Café - Song/Bass.wav
+X/Café - Song/Other.wav
+X/Café - Song/Vocals.wav
+X/Cafe - Song/Drums.wav
+X/Cafe - Song/Bass.wav
+X/Cafe - Song/Other.wav
+X/Cafe - Song/Vocals.wav
+#r6_e_stems_and_root
+A - S (Stems)/Drums.wav
+A - S (Stems)/Bass.wav
+A - S (Stems)/Other.wav
+A - S (Stems)/Vocals.wav
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Other.wav
+A - S/Vocals.wav
+#r6_e_twoparents
+P1/A - S/Drums.wav
+P1/A - S/Bass.wav
+P1/A - S/Other.wav
+P1/A - S/Vocals.wav
+P2/A - S/Stems/Drums.wav
+P2/A - S/Stems/Bass.wav
+P2/A - S/Stems/Other.wav
+P2/A - S/Stems/Vocals.wav
+#r6_Bitwig_Export
+Artist – Song – Drums.wav
+Artist – Song – Bass.wav
+Artist – Song – Keys.wav
+Artist – Song – Vocals.wav
+Artist – Song – Master.wav
+#r6_Exports
+Don’t Stop - Drums.wav
+Don’t Stop - Bass.wav
+Don’t Stop - Keys.wav
+Don’t Stop - Vocals.wav
+Don’t Stop - Master.wav
+#r6_Stems
+MyTrack_Drums.wav
+MyTrack_Bass.wav
+MyTrack_Keys.wav
+MyTrack_Vocals.wav
+#r6_Audio
+Artist - Song - Drums.wav
+Artist - Song - Bass.wav
+Artist - Song - Keys.wav
+Artist - Song - Vocals.wav
+#r6_Music
+Bitwig Exports/MyTrack - Drums.wav
+Bitwig Exports/MyTrack - Bass.wav
+Bitwig Exports/MyTrack - Vocals.wav
+Bitwig Exports/MyTrack - Keys.wav
+Bitwig Exports/MyTrack - Master.wav
+#r6_Projekte
+Bitwig Export/Artist – Song – Drums.wav
+Bitwig Export/Artist – Song – Bass.wav
+Bitwig Export/Artist – Song – Keys.wav
+Bitwig Export/Artist – Song – Vocals.wav
+Bitwig Export/Artist – Song – Master.wav
+#r6_Musik2
+Bitwig/MyTrack/Exports/MyTrack - Drums.wav
+Bitwig/MyTrack/Exports/MyTrack - Bass.wav
+Bitwig/MyTrack/Exports/MyTrack - Vocals.wav
+Bitwig/MyTrack/Exports/MyTrack - Keys.wav
+#r6_d1
+My Exports/Artist – Song – Drums.wav
+My Exports/Artist – Song – Bass.wav
+My Exports/Artist – Song – Keys.wav
+My Exports/Artist – Song – Vocals.wav
+My Exports/Artist – Song – Master.wav
+#r6_d2
+My Exports/Don’t Stop - Drums.wav
+My Exports/Don’t Stop - Bass.wav
+My Exports/Don’t Stop - Keys.wav
+My Exports/Don’t Stop - Vocals.wav
+My Exports/Don’t Stop - Master.wav
+#r6_d3
+My Exports/Café_Drums.wav
+My Exports/Café_Bass.wav
+My Exports/Café_Keys.wav
+My Exports/Café_Vocals.wav
+My Exports/Café_Master.wav
+#r6_d4
+My Exports/Ça Plane - Drums.wav
+My Exports/Ça Plane - Bass.wav
+My Exports/Ça Plane - Keys.wav
+My Exports/Ça Plane - Vocals.wav
+#r6_full62
+Artist - Song/Drums.wav
+Artist - Song/Bass.wav
+Artist - Song/Vocals.wav
+Artist - Song/Keys.wav
+Artist - Song/Guitar.wav
+Artist - Song/Other.wav
+Artist - Song/Synth.wav
+Artist - Song/Pads.wav
+Artist - Song/Percussion.wav
+Artist - Song/Strings.wav
+Artist - Song/Brass.wav
+Artist - Song/Woodwinds.wav
+Artist - Song/FX.wav
+Artist - Song/Returns.wav
+Artist - Song/Master.wav
+#r6_full62_prefix
+Untitled 3/Untitled 3 - Drums.wav
+Untitled 3/Untitled 3 - Bass.wav
+Untitled 3/Untitled 3 - Vocals.wav
+Untitled 3/Untitled 3 - Keys.wav
+Untitled 3/Untitled 3 - Master.wav
+#r6_prefix_num
+Artist - Song/Song 2 - Drums.wav
+Artist - Song/Song 2 - Bass.wav
+Artist - Song/Song 2 - Vocals.wav
+Artist - Song/Song 2 - Synth.wav
+Artist - Song/Song 2 - Master.wav
+#r6_prefix_trackword
+Artist - Kick It/Kick It - Drums.wav
+Artist - Kick It/Kick It - Bass.wav
+Artist - Kick It/Kick It - Vocals.wav
+Artist - Kick It/Kick It - Synth.wav
+Artist - Kick It/Kick It - Master.wav
+#r6_prefix_bassword
+Artist - Bass Face/Bass Face - Drums.wav
+Artist - Bass Face/Bass Face - Bass.wav
+Artist - Bass Face/Bass Face - Vocals.wav
+Artist - Bass Face/Bass Face - Keys.wav
+#r6_lowercase_bw
+artist - song/drums.wav
+artist - song/bass.wav
+artist - song/vocals.wav
+artist - song/keys.wav
+#r6_only_master_vox_drums_bass_flac_and_wav
+A - S/Drums.wav
+A - S/Drums.flac
+A - S/Bass.wav
+A - S/Vocals.mp3
+A - S/Vocals.wav
+A - S/Keys.wav
+#r6_dash_in_artist
+Jay-Z - Song/Drums.wav
+Jay-Z - Song/Bass.wav
+Jay-Z - Song/Vocals.wav
+Jay-Z - Song/Keys.wav
+#r6_title_ft
+A - Song (feat. B)/Drums.wav
+A - Song (feat. B)/Bass.wav
+A - Song (feat. B)/Vocals.wav
+A - Song (feat. B)/Keys.wav
+A - Song (feat. B)/A - Song (feat. B).wav
+#r6_Exports
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Keys.wav
+MyTrack - Vocals.wav
+MyTrack - Master.wav
+#r6_Bitwig_Exports
+MyTrack - Drums.wav
+MyTrack - Bass.wav
+MyTrack - Keys.wav
+MyTrack - Vocals.wav
+MyTrack - Master.wav
+#r6_preview
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Keys.wav
+A - S/Vocals.wav
+A - S/Preview.mp3
+#r6_snippet_old
+A - S/Song_drums.wav
+A - S/Song_bass.wav
+A - S/Song_other.wav
+A - S/Song_vocals.wav
+A - S/Song_snippet.mp3
+#r6_demo
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Keys.wav
+A - S/Vocals.wav
+A - S/Demo.wav
+#r6_premaster_title
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Keys.wav
+A - S/Vocals.wav
+A - S/S (Unmastered).wav
+#r6_title_instr_only
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Keys.wav
+A - S/S.wav
+A - S/S (Instrumental).wav
+#r6_title_cleanversion
+A - S/Drums.wav
+A - S/Bass.wav
+A - S/Keys.wav
+A - S/Vocals.wav
+A - S/S (Clean).wav

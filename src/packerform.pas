@@ -675,7 +675,7 @@ begin
   FChkFill.Hint := _('Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen.');
   FChkFill.ShowHint := True;
   FChkCover := NewCheck(Opt3, _('Cover aus dem Ordner, wenn die Datei keins hat'), 300);
-  FChkCover.Hint := _('Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.');
+  FChkCover.Hint := _('Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen.');
   FChkCover.ShowHint := True;
   { --- Fusszeile: Status, rechts Ko-fi -------------------------------- }
   Foot := NewPanel(Self, alBottom, 30, 10000);
@@ -938,8 +938,13 @@ begin
       Grund im Log, eigene Wörter über "Spurnamen …" }
     if FDawSkipped > 0 then
     begin
-      FStatus.Caption := Format(_('Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
+      { einfacher Modus bleibt an: nach dem Ergänzen eigener Spurnamen
+        sucht ein neues Hineinziehen wieder nach DAW-Ordnern }
+      FDetect.Caption := Format(_('Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
+      FStatus.Caption := FDetect.Caption;
       FBtnDaw.Visible := True;
+      UpdateEnabled;
+      Exit;
     end;
     { Zeilen zeigen, der Ordner steht schon beim Master }
     FLoading := True;
@@ -1061,6 +1066,9 @@ begin
       FDawRoot := Folder;
       FindDaw(DawS, False);
       Result := DawVorrang(OldS, DawS);
+      if not Result and (DawS.Count > 0) then
+        Log(Format('Hinweis: %d DAW-Ordner gefunden, aber die bisherige Benennung gilt ' +
+          '(sonst gingen bisherige Songs oder Namen verloren). Ordner einzeln hineinziehen.', [DawS.Count]));
     except
       on E: Exception do
       begin

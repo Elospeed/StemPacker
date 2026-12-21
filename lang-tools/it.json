@@ -43,7 +43,7 @@
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "Libero con licenza MIT. Include ffmpeg (LGPL).",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "Per nomi non riconosciuti: inserisci tu cartella, modello di nome, nome dello stem e colore di ogni traccia.",
  "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Per brani senza master: i quattro stem vengono mixati insieme senza cambiare il livello.",
- "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.": "Se il file master non ha copertina, viene usato <brano>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg o cover.jpg (anche .png) dalla sua cartella.",
+ "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen.": "Se il file master non ha copertina, viene usato <brano>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg o cover.jpg (anche .jpeg/.png) dalla sua cartella.",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "Nel modello di «%s» manca l’asterisco * per il nome del brano.",
  "Info": "Info",
  "Kaffee spendieren": "Offrimi un caffè",
@@ -119,5 +119,6 @@
  "Nein": "No",
  "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Errore: troppe tracce per un solo passaggio (riga di comando troppo lunga)",
  "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Sempre attivo per le esportazioni DAW: gli stem mancanti vengono riempiti con silenzio.",
- "Ordner übersprungen: %d (Grund im Log).": "Cartelle saltate: %d (motivo nel log)."
+ "Ordner übersprungen: %d (Grund im Log).": "Cartelle saltate: %d (motivo nel log).",
+ "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "Nessun brano riconosciuto, cartelle saltate: %d (motivo nel log)."
 }

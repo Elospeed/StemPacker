@@ -34,8 +34,8 @@ HOW TO
    an "Artist - Title" name). If anything is unclear (unknown track name,
    duplicate or split track, two track types in one name), the folder is
    skipped instead of being mixed wrongly; the status line shows how many
-   folders were skipped, the log (in German) says why. Own track names:
-   button "Track names..." (appears once a DAW export was found or a DAW
+   folders were skipped, the log (in German) says why. Your own track names:
+   "Track names..." button (appears once a DAW export was found or a DAW
    folder was skipped; file StemPacker-DAW.ini).
 4. If nothing is detected: tick "Set folders and patterns myself" and
    enter folder and name pattern for each track (see below), then

@@ -266,15 +266,15 @@ const
   DEF_VERSION =
     'remix, remixes, edit, edits, version, extended, radio, dub, ' +
     'clean version, dirty version, explicit, club mix, original mix, ' +
-    'extended mix, radio edit, ' +
+    'extended mix, radio edit, preview, snippet, demo, rough mix, ' +
     'vip, bootleg, rework, remaster, remastered, mashup';
   { Kopien einer Datei (Explorer "Drums - Kopie", "Bass Copy"): Ordner
     nicht packen, sonst wäre die Spur doppelt so laut }
   DEF_COPY = 'copy, kopie, duplicate, duplikat';
   { Datei mit dem ganzen Song (kein Stem): wird Master-Kandidat }
   DEF_BOUNCE =
-    'premaster, pre master, bounce, bounced, preview, snippet, demo, ' +
-    'final mix, rough mix, full song, song mix, stereo bounce';
+    'premaster, pre master, bounce, bounced, final mix, full song, ' +
+    'song mix, stereo bounce';
  { Teil von DEF_FOLDER, der auch im Titel ("Producer - Construction 01")
     einen Sample-Ordner verrät; "Pack", "Kit", "Volume" dürfen im Titel stehen }
   DEF_SAMPLES =
@@ -1031,6 +1031,23 @@ begin
   end;
 end;
 
+{ SepAtStr
+  Länge eines Mehrbyte-Trenners (wie in DawNormalize: NBSP, "·", U+2010..
+  U+201F, "…", vollbreite Satzzeichen, U+3000) an Stelle p, sonst 0. }
+function SepAtStr(const S: string; p: Integer): Integer;
+var c1, c2, c3: Byte;
+begin
+  Result := 0;
+  if (p < 1) or (p + 1 > Length(S)) then Exit;
+  c1 := Ord(S[p]); c2 := Ord(S[p + 1]);
+  if (c1 = $C2) and ((c2 = $A0) or (c2 = $B7)) then Exit(2);
+  if p + 2 > Length(S) then Exit;
+  c3 := Ord(S[p + 2]);
+  if (c1 = $E2) and (c2 = $80) and ((c3 in [$90..$9F]) or (c3 = $A6)) then Exit(3);
+  if (c1 = $EF) and (c2 = $BC) and (c3 in [$80..$8F]) then Exit(3);
+  if (c1 = $E3) and (c2 = $80) and (c3 = $80) then Exit(3);
+end;
+
 { FindDawSongs
   Sucht unter Folder alle Song-Ordner eines DAW-Exports. Grundsatz: lieber
   einen Ordner nicht erkennen als falsche Spuren mischen. Ein Ordner wird
@@ -1095,6 +1112,7 @@ var
   OtherTxt: TStringList;              // Spurnamen der Rolle Other (Kategorie-Test)
   Above: Boolean;                     // Songname kommt von oberhalb des gezogenen Ordners
   Walked: Boolean;                    // Songname vom Ordner darüber ("\Stems" weggelassen)
+  PrefixNamed: Boolean;               // Songname kommt vom Projektnamen der Dateien
 
   { Name aus Wörtern ohne Zusätze und Nummern am Ende }
   function TailLess(const N: string): string;
@@ -1245,27 +1263,57 @@ var
     DawNormalize sie zählt): ("MyTrack - Drums", 1) -> "MyTrack" }
   function OrigPrefix(const FileBase: string; N: Integer): string;
   var
-    k, Words: Integer;
-    InWord, IsW: Boolean;
+    k, Words, SepLen: Integer;
+    InWord: Boolean;
+
+    { Länge eines Trenners an Stelle p (wie DawNormalize), sonst 0 }
+    function SepAt(p: Integer): Integer;
+    begin
+      if Ord(FileBase[p]) < 128 then
+      begin
+        if FileBase[p] in ['a'..'z', 'A'..'Z', '0'..'9'] then Result := 0 else Result := 1;
+      end
+      else
+        Result := SepAtStr(FileBase, p);
+    end;
+
   begin
     Result := '';
     Words := 0;
     InWord := False;
-    for k := 1 to Length(FileBase) do
+    k := 1;
+    while k <= Length(FileBase) do
     begin
-      IsW := (FileBase[k] in ['a'..'z', 'A'..'Z', '0'..'9']) or (Ord(FileBase[k]) >= 128);
-      if IsW and not InWord then
+      SepLen := SepAt(k);
+      if SepLen = 0 then
       begin
-        Inc(Words);
-        if Words > N then Break;
+        if not InWord then
+        begin
+          Inc(Words);
+          if Words > N then Break;
+        end;
+        InWord := True;
+        Result := Result + FileBase[k];
+        Inc(k);
+      end
+      else
+      begin
+        InWord := False;
+        Result := Result + Copy(FileBase, k, SepLen);
+        Inc(k, SepLen);
       end;
-      InWord := IsW;
-      Result := Result + FileBase[k];
     end;
-    Result := Trim(Result);
-    while (Result <> '') and not ((Result[Length(Result)] in ['a'..'z', 'A'..'Z', '0'..'9', ')', ']']) or
-          (Ord(Result[Length(Result)]) >= 128)) do
-      Result := Trim(Copy(Result, 1, Length(Result) - 1));
+    { Trenner am Ende weg ("MyTrack - " -> "MyTrack") }
+    repeat
+      Result := TrimRight(Result);
+      k := Length(Result);
+      if k = 0 then Break;
+      if (k >= 3) and (SepAtStr(Result, k - 2) = 3) then Delete(Result, k - 2, 3)
+      else if (k >= 2) and (SepAtStr(Result, k - 1) = 2) then Delete(Result, k - 1, 2)
+      else if (Ord(Result[k]) < 128) and not (Result[k] in ['a'..'z', 'A'..'Z', '0'..'9', ')', ']']) then
+        Delete(Result, k, 1)
+      else Break;
+    until False;
   end;
 
   { Klingt ein Ordner auf dem Weg vom gezogenen Ordner bis hierher nach
@@ -1502,13 +1550,6 @@ begin
              Length(ExcludeTrailingPathDelimiter(Folder)) then Above := True;
         end;
       end;
-      { Name vom Ordner über dem gezogenen ("Musik\Export" gezogen): nur
-        mit "Künstler - Titel", sonst hiesse der Song z. B. "Musik" }
-      if Above and (Artist = '') then
-      begin
-        Skip('kein Songname (nur „Stems“, „Export“ oder Datum)');
-        Continue;
-      end;
       { Sample-, Kit- und Album-Ordner: im eigenen Namen nur der Teil vor
         " - " (sonst wäre "Künstler - Pack It Up" kein Song), darüber alles }
       if Artist <> '' then Txt := DawNormalize(Artist) else Txt := DawNormalize(DirName);
@@ -1553,11 +1594,12 @@ begin
         end;
         Prefix := '';
       end;
-      { Sammelordner mit allgemeinem Namen ohne "Künstler - Titel" ("Bitwig
-        Exports\MyTrack - Drums.wav ..."): der Projektname vor den Spurnamen
-        ist der Songname. Ein eigener Ordnername ("Mein Song") bleibt. }
+      { Ordner ohne "Künstler - Titel", alle Dateien mit gemeinsamem
+        Projektnamen ("Bitwig Exports\MyTrack - Drums.wav ..."): der
+        Projektname ist der Songname (der Ordner ist oft nur ein Sammelordner) }
+      PrefixNamed := False;
       if (Artist = '') and (Prefix <> '') and (Prefix <> NormDir) and (Prefix <> NormName) and
-         Cfg.Has(NormName, DW_GENERIC) and not AllGeneric(Prefix) then
+         not AllGeneric(Prefix) then
       begin
         Txt := OrigPrefix(ExtractFileNameOnly(Files[0]), Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1);
         if Txt <> '' then
@@ -1568,7 +1610,16 @@ begin
           NormTitle := DawNormalize(Title);
           if Length(NormTitle) < 3 then NormTitle := '';
           NormAT := DawNormalize(Artist + ' ' + Title);
+          PrefixNamed := True;
         end;
+      end;
+      { Name vom Ordner über dem gezogenen ("Musik\Export" gezogen): nur
+        mit "Künstler - Titel" oder Projektnamen in den Dateien, sonst
+        hiesse der Song z. B. "Musik" }
+      if Above and (Artist = '') and not PrefixNamed then
+      begin
+        Skip('kein Songname (nur „Stems“, „Export“ oder Datum)');
+        Continue;
       end;
       SetLength(Roles, Files.Count);
       Cleans.Clear;
@@ -1860,24 +1911,46 @@ end;
   "Song - Keys" + "Song - Pads" + "Song - Synth" -> Vorrang. }
 function DawVorrang(OldSongs, DawSongs: TList): Boolean;
 var
-  OldF, DawF: TStringList;
-  i, r, k: Integer;
-  S: TPackSong;
-  Lost: Boolean;
+  OldF, DawF, StemF: TStringList;     // Dateien bisher / DAW (alle) / DAW nur Stems
+  i, r, k, d: Integer;
+  S, D2: TPackSong;
+  Lost, Found: Boolean;
+  T: TStringList;
 
   function Key(const F: string): string;
   begin
     Result := UTF8LowerCase(ExpandFileName(F));
   end;
 
+  { Liegt eine Datei "... Other" mit weiteren Dateien in Other? Dann
+    enthält "Other" wohl schon Keys/Synth (4-Stem-Trennung) -> kein Vorrang }
+  function OtherMixed(X: TPackSong): Boolean;
+  var
+    m: Integer;
+    N: string;
+  begin
+    Result := False;
+    if (X.More[3] = nil) or (X.More[3].Count = 0) then Exit;
+    for m := -1 to X.More[3].Count - 1 do
+    begin
+      if m < 0 then N := X.Files[3] else N := X.More[3][m];
+      SplitWords(DawNormalize(ExtractFileNameOnly(N)), T);
+      if (T.Count > 0) and ((T[T.Count - 1] = 'other') or (T[T.Count - 1] = 'others')) then
+        Exit(True);
+    end;
+  end;
+
 begin
   Result := False;
-  if (OldSongs = nil) or (DawSongs = nil) or (DawSongs.Count = 0) then Exit;
+  if (OldSongs = nil) or (DawSongs = nil) or (DawSongs.Count = 0) or (OldSongs.Count = 0) then Exit;
   OldF := TStringList.Create;
   DawF := TStringList.Create;
+  StemF := TStringList.Create;
+  T := TStringList.Create;
   try
     OldF.CaseSensitive := True; OldF.Sorted := True; OldF.Duplicates := dupIgnore;
     DawF.CaseSensitive := True; DawF.Sorted := True; DawF.Duplicates := dupIgnore;
+    StemF.CaseSensitive := True; StemF.Sorted := True; StemF.Duplicates := dupIgnore;
     for i := 0 to OldSongs.Count - 1 do
     begin
       S := TPackSong(OldSongs[i]);
@@ -1887,23 +1960,53 @@ begin
     for i := 0 to DawSongs.Count - 1 do
     begin
       S := TPackSong(DawSongs[i]);
+      if OtherMixed(S) then Exit;
       for r := 0 to ROLE_COUNT - 1 do
       begin
         if S.Files[r] <> '' then DawF.Add(Key(S.Files[r]));
+        if (r > 0) and (S.Files[r] <> '') then StemF.Add(Key(S.Files[r]));
         if S.More[r] <> nil then
-          for k := 0 to S.More[r].Count - 1 do DawF.Add(Key(S.More[r][k]));
+          for k := 0 to S.More[r].Count - 1 do
+          begin
+            DawF.Add(Key(S.More[r][k]));
+            if r > 0 then StemF.Add(Key(S.More[r][k]));
+          end;
       end;
     end;
+    { liegengebliebene Spur: ein Stem der DAW-Erkennung, den die bisherige
+      nicht nimmt (ein Master zählt nicht) }
     Lost := False;
-    for i := 0 to DawF.Count - 1 do
-      if OldF.IndexOf(DawF[i]) < 0 then begin Lost := True; Break; end;
+    for i := 0 to StemF.Count - 1 do
+      if OldF.IndexOf(StemF[i]) < 0 then begin Lost := True; Break; end;
     if not Lost then Exit;
     for i := 0 to OldF.Count - 1 do
       if DawF.IndexOf(OldF[i]) < 0 then Exit;     // bisheriger Song ginge verloren
+    { jeder bisherige Song muss in der DAW-Erkennung gleich heissen }
+    for i := 0 to OldSongs.Count - 1 do
+    begin
+      S := TPackSong(OldSongs[i]);
+      Found := False;
+      for d := 0 to DawSongs.Count - 1 do
+      begin
+        D2 := TPackSong(DawSongs[d]);
+        for r := 1 to ROLE_COUNT - 1 do
+          if (S.Files[r] <> '') and (D2.Files[r] <> '') and
+             ((Key(S.Files[r]) = Key(D2.Files[r])) or
+              ((D2.More[r] <> nil) and (D2.More[r].IndexOf(S.Files[r]) >= 0))) then
+            Found := True;
+        if Found then
+        begin
+          if DawNormalize(StemTailLess(S.Name)) <> DawNormalize(D2.Name) then Exit;
+          Break;
+        end;
+      end;
+    end;
     Result := True;
   finally
     OldF.Free;
     DawF.Free;
+    StemF.Free;
+    T.Free;
   end;
 end;
 

@@ -228,11 +228,12 @@ begin
     Args.AddStrings(['-map_metadata', '0', '-map_chapters', '-1']);
     { Ohne Titel-Tag den Songnamen als Titel nehmen (sonst zeigt Traktor
       nur den Dateinamen) }
-    if Song.Title <> '' then
+    if (Song.Title <> '') and not ((Song.Files[0] <> '') and (Trim(Tags.Title) <> '')) then
     begin
-      { DAW-Export: Titel und Künstler immer aus dem Ordnernamen. Die
-        Tag-Quelle ist dort oft eine Spur, deren Titel "Drums" heissen kann.
-        -metadata gewinnt gegen -map_metadata. }
+      { DAW-Export: Titel und Künstler aus dem Ordnernamen, ausser die
+        Master-Datei hat selbst einen Titel (der gilt dann, z. B. "Song
+        (Original Mix)"). Ohne Master ist die Tag-Quelle eine Spur, deren
+        Titel "Drums" heissen kann. -metadata gewinnt gegen -map_metadata. }
       Args.AddStrings(['-metadata', 'title=' + Song.Title]);
       if Song.Artist <> '' then
         Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);

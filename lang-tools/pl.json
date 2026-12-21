@@ -43,7 +43,7 @@
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "Wolny na licencji MIT. Zawiera ffmpeg (LGPL).",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "Dla nazw, które nie są rozpoznawane: wpisz samodzielnie folder, wzorzec nazwy, nazwę stemu i kolor każdej ścieżki.",
  "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Dla utworów bez gotowego mastera: cztery stemy są miksowane bez zmiany poziomu.",
- "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.": "Jeśli plik master nie ma okładki, użyty zostanie <utwór>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg lub cover.jpg (także .png) z jego folderu.",
+ "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen.": "Jeśli plik master nie ma okładki, użyty zostanie <utwór>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg lub cover.jpg (także .jpeg/.png) z jego folderu.",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "We wzorcu dla „%s” brakuje gwiazdki * oznaczającej nazwę utworu.",
  "Info": "Informacje",
  "Kaffee spendieren": "Postaw kawę",
@@ -119,5 +119,6 @@
  "Nein": "Nie",
  "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Błąd: za dużo ścieżek na jeden przebieg (wiersz poleceń za długi)",
  "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Zawsze włączone dla eksportów DAW: brakujące stemy są wypełniane ciszą.",
- "Ordner übersprungen: %d (Grund im Log).": "Pominięte foldery: %d (powód w logu)."
+ "Ordner übersprungen: %d (Grund im Log).": "Pominięte foldery: %d (powód w logu).",
+ "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "Nie rozpoznano utworów, pominięte foldery: %d (powód w logu)."
 }

@@ -5,91 +5,91 @@ msgstr ""
 "X-Source-Language: de\n"
 "Project-Id-Version: Elospeed StemPacker\n"
 
-#: packerform.pas:1576
+#: packerform.pas:1587
 msgid "%s ist %s s kürzer als %s"
 msgstr "%0:s は %2:s より %1:s 秒短い"
 
-#: packerform.pas:1579
+#: packerform.pas:1590
 msgid "%s ist %s s länger als %s"
 msgstr "%0:s は %2:s より %1:s 秒長い"
 
-#: packerform.pas:1452
+#: packerform.pas:1463
 msgid "%s „%s“"
 msgstr "%s「%s」"
 
-#: packerform.pas:411
+#: packerform.pas:415
 msgid "(Tags und Cover)"
 msgstr "（タグとカバー）"
 
-#: packerform.pas:657
+#: packerform.pas:661
 msgid "24 Bit / 96 kHz ist noch nicht in Traktor geprüft. Bitte zuerst mit einem Song testen."
 msgstr "24 ビット / 96 kHz は Traktor でまだ確認されていません。まず 1 曲で試してください。"
 
-#: packerform.pas:563
+#: packerform.pas:567
 msgid "5.1-DVD: „Song (DOWNMIX #1)“ + „Song (A)“ … „(D)“"
 msgstr "5.1 DVD:「Song (DOWNMIX #1)」+「Song (A)」…「(D)」"
 
-#: packerform.pas:654
+#: packerform.pas:658
 msgid "AAC 320 kbit/s (wie Traktor-Stems)"
 msgstr "AAC 320 kbit/s（Traktor のステムと同じ）"
 
-#: packerform.pas:656
+#: packerform.pas:660
 msgid "ALAC 24 Bit, Original-Abtastrate (Test)"
 msgstr "ALAC 24 ビット、元のサンプルレート（テスト）"
 
-#: packerform.pas:655
+#: packerform.pas:659
 msgid "ALAC verlustfrei, 16 Bit / 44,1 kHz"
 msgstr "ALAC ロスレス、16 ビット / 44.1 kHz"
 
-#: packerform.pas:727
+#: packerform.pas:731
 msgid "Abbrechen"
 msgstr "キャンセル"
 
-#: packerform.pas:718
+#: packerform.pas:722
 msgid "Alle packen"
 msgstr "すべてパック"
 
-#: packerform.pas:573
+#: packerform.pas:577
 msgid "Auch in Unterordnern suchen. Die Unterordner müssen in allen Ordnern gleich heissen."
 msgstr "サブフォルダーも検索します。サブフォルダー名はすべてのフォルダーで同じにしてください。"
 
-#: packerform.pas:638
+#: packerform.pas:642
 msgid "Ausgabeordner (Unterordner werden übernommen)"
 msgstr "出力フォルダー（サブフォルダーは維持されます）"
 
-#: packerform.pas:2058
+#: packerform.pas:2069
 msgid "Ausgabeordner wählen"
 msgstr "出力フォルダーを選択"
 
-#: packerform.pas:856
+#: packerform.pas:860
 msgid "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt."
 msgstr "DAW 書き出しでは常にオン: 足りないステムは無音で補います。"
 
-#: packerform.pas:423
+#: packerform.pas:427
 msgid "Beispiel: „* (A)“ findet „Hello (A).wav“, der Song heisst dann „Hello“."
 msgstr "例:「* (A)」は「Hello (A).wav」を見つけ、曲名は「Hello」になります。"
 
-#: packerform.pas:1380
+#: packerform.pas:1391
 msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wählen)."
 msgstr "出力フォルダーを指定してください（または「マスターファイルの隣」を選択）。"
 
-#: packerform.pas:1877
+#: packerform.pas:1888
 msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus dem Ordner tools\\ von StemMaker)."
 msgstr "次のウィンドウで ffmpeg.exe を選択してください（例: StemMaker\\tools\\ の中）。"
 
-#: packerform.pas:2108 packerform.pas:2202
+#: packerform.pas:2119 packerform.pas:2213
 msgid "Breche ab …"
 msgstr "キャンセル中…"
 
-#: packerform.pas:673
+#: packerform.pas:677
 msgid "Cover aus dem Ordner, wenn die Datei keins hat"
 msgstr "ファイルにカバーがなければフォルダーから取得"
 
-#: packerform.pas:564
+#: packerform.pas:568
 msgid "DAW-Export: „Song“ + „Song_drums“ … „_vocals“"
 msgstr "DAW 書き出し:「Song」+「Song_drums」…「_vocals」"
 
-#: packerform.pas:2135
+#: packerform.pas:2146
 msgid "Danke an Cuiusquemodi für die Idee, den Test mit 178 Songs und die vielen Rückmeldungen."
 msgstr "アイデア、178 曲でのテスト、たくさんのフィードバックをくれた Cuiusquemodi に感謝します。"
 
@@ -97,175 +97,179 @@ msgstr "アイデア、178 曲でのテスト、たくさんのフィードバ�
 msgid "Danke fürs Update auf StemPacker %s!"
 msgstr "StemPacker %s へのアップデートありがとうございます！"
 
-#: packerform.pas:422
+#: packerform.pas:426
 msgid "Dateiname ohne Endung, * steht für den Songnamen."
 msgstr "拡張子なしのファイル名。* は曲名を表します。"
 
-#: packerform.pas:1378
+#: packerform.pas:1389
 msgid "Der Ordner %s existiert nicht mehr."
 msgstr "フォルダー %s はもう存在しません。"
 
-#: packerform.pas:1373
+#: packerform.pas:1384
 msgid "Der Ordner von „%s“ fehlt oder existiert nicht."
 msgstr "「%s」のフォルダーが未指定か、存在しません。"
 
-#: packerform.pas:546 packerform.pas:2003
+#: packerform.pas:550 packerform.pas:2014
 msgid "Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“."
 msgstr "名前の付け方は自動で認識されます（例:「Song_drums」「Song (Vocals)」「Song (A)」「Song_1」）。"
 
-#: packerform.pas:1168
+#: packerform.pas:1179
 msgid "Die Datei %s konnte nicht angelegt werden."
 msgstr "ファイル %s を作成できませんでした。"
 
-#: packerform.pas:1793
+#: packerform.pas:1804
 msgid "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?"
 msgstr "ファイルはそのまま Traktor に読み込めます。今フォルダーを開きますか？"
 
-#: packerform.pas:566
+#: packerform.pas:570
 msgid "Eigene Muster"
 msgstr "カスタムパターン"
 
-#: packerform.pas:542
+#: packerform.pas:546
 msgid "Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen."
-msgstr "Drums、Bass、Other、Vocals、Master、「Ignorieren」(無視) に独自のトラック名を StemPacker-DAW.ini で追加し、フォルダーをもう一度ドラッグしてください。"
+msgstr "Drums、Bass、Other、Vocals、Master、「Ignorieren」（無視） に独自のトラック名を StemPacker-DAW.ini で追加し、フォルダーをもう一度ドラッグしてください。"
 
-#: packerform.pas:1132
+#: packerform.pas:1143
 msgid "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d."
 msgstr "認識: DAW 書き出し（曲ごとに 1 フォルダー）、曲数: %d。"
 
-#: packerform.pas:996
+#: packerform.pas:1004
 msgid "Erkannt: „%s“ … „%s“, %s."
 msgstr "認識:「%s」…「%s」、%s。"
 
-#: packerform.pas:668
+#: packerform.pas:672
 msgid "Extras:"
 msgstr "その他:"
 
-#: packerform.pas:583
+#: packerform.pas:587
 msgid "Farbe"
 msgstr "色"
 
-#: packerform.pas:391
+#: packerform.pas:395
 msgid "Farbe des Stems in Traktor (klicken zum Ändern)"
 msgstr "Traktor でのステムの色（クリックで変更）"
 
-#: packerform.pas:670
+#: packerform.pas:674
 msgid "Fehlende Stems mit Stille füllen"
 msgstr "足りないステムを無音で埋める"
 
-#: packerform.pas:1710
+#: packerform.pas:1721
 msgid "Fehler: Datei konnte nicht gespeichert werden"
 msgstr "エラー: ファイルを保存できませんでした"
 
-#: packerform.pas:1704
+#: packerform.pas:1715
 msgid "Fehler: Ergebnis hat nicht 5 Spuren"
 msgstr "エラー: 結果が 5 トラックになっていません"
 
-#: packerform.pas:1698
+#: packerform.pas:1709
 msgid "Fehler: Stem-Block"
 msgstr "エラー: ステムブロック"
 
-#: packerform.pas:1685
+#: packerform.pas:1696
 msgid "Fehler: ffmpeg Code %d (siehe Log)"
 msgstr "エラー: ffmpeg コード %d（ログを参照）"
 
-#: packerform.pas:1671
+#: packerform.pas:1682
 msgid "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)"
 msgstr "エラー: トラックが多すぎて一度に処理できません（コマンドラインが長すぎます）"
 
-#: packerform.pas:671 packerform.pas:858
+#: packerform.pas:675 packerform.pas:862
 msgid "Fehlt ein Stem, wird eine stille Spur eingesetzt, statt den Song zu überspringen."
 msgstr "ステムが足りないときは、曲をスキップせずに無音トラックを入れます。"
 
-#: packerform.pas:1779
+#: packerform.pas:1790
 msgid "Fertig: %d, Fehler: %d, übersprungen: %d."
 msgstr "完了 %d、エラー %d、スキップ %d。"
 
-#: packerform.pas:645
+#: packerform.pas:649
 msgid "Format:"
 msgstr "形式:"
 
-#: packerform.pas:2137
+#: packerform.pas:2148
 msgid "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL)."
 msgstr "MIT ライセンスで無料。ffmpeg（LGPL）を含みます。"
 
-#: packerform.pas:531
+#: packerform.pas:535
 msgid "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen."
 msgstr "認識されない名前の場合: トラックごとにフォルダー、名前のパターン、ステム名、色を自分で入力します。"
 
-#: packerform.pas:569
+#: packerform.pas:573
 msgid "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt."
 msgstr "マスターがない場合: 4 つのステムを音量を変えずにミックスします。"
 
-#: packerform.pas:674
-msgid "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen."
-msgstr "マスターファイルにカバーがない場合、同じフォルダーの <曲名>.jpg、album.jpg、albumart.jpg、front.jpg、folder.jpg、cover.jpg (.png も可) を使います。"
+#: packerform.pas:678
+msgid "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen."
+msgstr "マスターファイルにカバーがない場合、同じフォルダーの <曲名>.jpg、album.jpg、albumart.jpg、front.jpg、folder.jpg、cover.jpg （.jpeg/.png も可） を使います。"
 
-#: packerform.pas:751
+#: packerform.pas:755
 msgid "Hilfe (F1)"
 msgstr "ヘルプ (F1)"
 
-#: packerform.pas:1367
+#: packerform.pas:1378
 msgid "Im Muster von „%s“ fehlt der Stern * für den Songnamen."
 msgstr "「%s」のパターンに曲名を表す * がありません。"
 
-#: packerform.pas:742
+#: packerform.pas:746
 msgid "Info"
 msgstr "情報"
 
-#: packerform.pas:1794
+#: packerform.pas:1805
 msgid "Ja"
 msgstr "はい"
 
-#: packerform.pas:685 packerform.pas:2152 udankfenster.pas:129
+#: packerform.pas:689 packerform.pas:2163 udankfenster.pas:129
 msgid "Kaffee spendieren"
 msgstr "コーヒーをおごる"
 
-#: packerform.pas:1508
+#: packerform.pas:943
+msgid "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log)."
+msgstr "曲が見つかりません。スキップしたフォルダー: %d（理由はログに記載）。"
+
+#: packerform.pas:1519
 msgid "Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname)."
 msgstr "曲が見つかりません。フォルダーとパターンを確認してください（* = 曲名）。"
 
-#: packerform.pas:930
+#: packerform.pas:934
 msgid "Keine bekannte Benennung gefunden. Bitte Ordner und Muster selbst einstellen."
 msgstr "既知の名前の付け方が見つかりません。フォルダーとパターンを自分で設定してください。"
 
-#: packerform.pas:735
+#: packerform.pas:739
 msgid "Log anzeigen"
 msgstr "ログを表示"
 
-#: packerform.pas:1557
+#: packerform.pas:1568
 msgid "Längen prüfen"
 msgstr "長さを確認中"
 
-#: packerform.pas:1788
+#: packerform.pas:1799
 msgid "Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst."
 msgstr "%d 曲で長さの警告: 他より短い、または長いトラックがあります（一覧を参照）。Traktor で合っているか聴いて確認してください。"
 
-#: packerform.pas:355
+#: packerform.pas:359
 msgid "Master"
 msgstr "マスター"
 
-#: packerform.pas:992
+#: packerform.pas:1000
 msgid "Master aus den Stems gemischt"
 msgstr "マスターはステムからミックス"
 
-#: packerform.pas:568
+#: packerform.pas:572
 msgid "Master aus den Stems mischen"
 msgstr "ステムからマスターをミックス"
 
-#: packerform.pas:994
+#: packerform.pas:1002
 msgid "Master „%s“"
 msgstr "マスター「%s」"
 
-#: packerform.pas:402
+#: packerform.pas:406
 msgid "Name des Stems, so zeigt ihn Traktor an"
 msgstr "ステム名（Traktor での表示名）"
 
-#: packerform.pas:587
+#: packerform.pas:591
 msgid "Namensmuster (* = Songname)"
 msgstr "名前のパターン（* = 曲名）"
 
-#: packerform.pas:1794
+#: packerform.pas:1805
 msgid "Nein"
 msgstr "いいえ"
 
@@ -273,103 +277,103 @@ msgstr "いいえ"
 msgid "Nicht mehr fragen"
 msgstr "今後は表示しない"
 
-#: packerform.pas:565
+#: packerform.pas:569
 msgid "Nummern: „Song_0“ (Master) bis „Song_4“"
 msgstr "番号:「Song_0」（マスター）～「Song_4」"
 
-#: packerform.pas:589
+#: packerform.pas:593
 msgid "Ordner"
 msgstr "フォルダー"
 
-#: packerform.pas:443
+#: packerform.pas:447
 msgid "Ordner mit den Master-Dateien"
 msgstr "マスターファイルのフォルダー"
 
-#: packerform.pas:524
+#: packerform.pas:528
 msgid "Ordner mit den Spuren hier hineinziehen"
 msgstr "トラックのフォルダーをここにドラッグ"
 
-#: packerform.pas:295
+#: packerform.pas:299
 msgid "Ordner mit den Spuren hineinziehen oder „Ordner wählen …“ klicken."
 msgstr "トラックのフォルダーをドラッグするか「フォルダーを選択…」をクリックしてください。"
 
-#: packerform.pas:2016
+#: packerform.pas:2027
 msgid "Ordner mit den Spuren wählen"
 msgstr "トラックのフォルダーを選択"
 
-#: packerform.pas:832
+#: packerform.pas:836
 msgid "Ordner mit den Stems"
 msgstr "ステムのフォルダー"
 
-#: packerform.pas:293
+#: packerform.pas:297
 msgid "Ordner und Muster einstellen, dann „Songs suchen“."
 msgstr "フォルダーとパターンを設定して「曲を探す」を押してください。"
 
-#: packerform.pas:528
+#: packerform.pas:532
 msgid "Ordner und Muster selbst einstellen"
 msgstr "フォルダーとパターンを自分で設定"
 
-#: packerform.pas:435 packerform.pas:2041
+#: packerform.pas:439 packerform.pas:2052
 msgid "Ordner wählen"
 msgstr "フォルダーを選択"
 
-#: packerform.pas:521
+#: packerform.pas:525
 msgid "Ordner wählen …"
 msgstr "フォルダーを選択…"
 
-#: packerform.pas:938 packerform.pas:1135
+#: packerform.pas:1146
 msgid "Ordner übersprungen: %d (Grund im Log)."
-msgstr "スキップしたフォルダー: %d (理由はログに記載)。"
+msgstr "スキップしたフォルダー: %d（理由はログに記載）。"
 
-#: packerform.pas:1675
+#: packerform.pas:1686
 msgid "Packe %s"
 msgstr "%s をパック中"
 
-#: packerform.pas:2133
+#: packerform.pas:2144
 msgid "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien."
 msgstr "完成した個別トラック（マスターと 4 ステム）を AI 分離なしで Traktor ステムファイルにまとめます。"
 
-#: packerform.pas:769
+#: packerform.pas:773
 msgid "Song"
 msgstr "曲"
 
-#: packerform.pas:1765
+#: packerform.pas:1776
 msgid "Song %d von %d: %s"
 msgstr "曲 %d / %d: %s"
 
-#: packerform.pas:1510
+#: packerform.pas:1521
 msgid "Songs gefunden: %d, bereit zum Packen: %d."
 msgstr "%d 曲見つかりました。%d 曲をパックできます。"
 
-#: packerform.pas:710
+#: packerform.pas:714
 msgid "Songs suchen"
 msgstr "曲を探す"
 
-#: packerform.pas:660
+#: packerform.pas:664
 msgid "Sonst werden Songs übersprungen, deren Stem-Datei es schon gibt."
 msgstr "オフの場合、ステムファイルがすでにある曲はスキップします。"
 
-#: packerform.pas:582
+#: packerform.pas:586
 msgid "Spur"
 msgstr "トラック"
 
-#: packerform.pas:541
+#: packerform.pas:545
 msgid "Spurnamen …"
 msgstr "トラック名…"
 
-#: packerform.pas:771
+#: packerform.pas:775
 msgid "Status"
 msgstr "状態"
 
-#: packerform.pas:356
+#: packerform.pas:360
 msgid "Stem %d"
 msgstr "ステム %d"
 
-#: packerform.pas:1791
+#: packerform.pas:1802
 msgid "Stem-Dateien erstellt: %d, Fehler: %d, übersprungen: %d."
 msgstr "ステムファイル %d 個作成、エラー %d、スキップ %d。"
 
-#: packerform.pas:585
+#: packerform.pas:589
 msgid "Stem-Name"
 msgstr "ステム名"
 
@@ -377,11 +381,11 @@ msgstr "ステム名"
 msgid "StemPacker bleibt gratis, ohne Abo und ohne Werbung. Ich entwickle es in meiner Freizeit, mit viel Zeit und Herzblut."
 msgstr "StemPacker はこれからも無料です。サブスクも広告もありません。私が自由時間に、たくさんの時間と情熱を注いで開発しています。"
 
-#: packerform.pas:770
+#: packerform.pas:774
 msgid "Stems"
 msgstr "ステム"
 
-#: packerform.pas:1628
+#: packerform.pas:1639
 msgid "Tags lesen"
 msgstr "タグを読み込み中"
 
@@ -389,15 +393,15 @@ msgstr "タグを読み込み中"
 msgid "Und wenn nicht, ist das völlig in Ordnung. Viel Spass beim Auflegen!"
 msgstr "もちろん、しなくてもまったく問題ありません。DJ を楽しんでください！"
 
-#: packerform.pas:572
+#: packerform.pas:576
 msgid "Unterordner durchsuchen"
 msgstr "サブフォルダーも検索"
 
-#: packerform.pas:659
+#: packerform.pas:663
 msgid "Vorhandene überschreiben"
 msgstr "既存のファイルを上書き"
 
-#: packerform.pas:557
+#: packerform.pas:561
 msgid "Vorlage:"
 msgstr "テンプレート:"
 
@@ -409,83 +413,83 @@ msgstr "続ける"
 msgid "Wenn StemPacker dir Zeit spart, hilft ein Kaffee, dass es weitergeht."
 msgstr "StemPacker で時間が節約できたなら、コーヒー一杯が開発を続ける力になります。"
 
-#: packerform.pas:772
+#: packerform.pas:776
 msgid "Ziel"
 msgstr "保存先"
 
-#: packerform.pas:607
+#: packerform.pas:611
 msgid "Ziel:"
 msgstr "保存先:"
 
-#: packerform.pas:1679
+#: packerform.pas:1690
 msgid "abgebrochen"
 msgstr "キャンセルしました"
 
-#: packerform.pas:1495
+#: packerform.pas:1506
 msgid "bereit"
 msgstr "準備完了"
 
-#: packerform.pas:1493
+#: packerform.pas:1504
 msgid "bereit, mit Stille gefüllt: "
 msgstr "準備完了、無音で補完: "
 
-#: packerform.pas:1569
+#: packerform.pas:1580
 msgid "der Master"
 msgstr "マスター"
 
-#: packerform.pas:1569
+#: packerform.pas:1580
 msgid "die längste Spur"
 msgstr "最も長いトラック"
 
-#: packerform.pas:1487
+#: packerform.pas:1498
 msgid "fehlt: "
 msgstr "不足: "
 
-#: packerform.pas:1720
+#: packerform.pas:1731
 msgid "fertig"
 msgstr "完了"
 
-#: packerform.pas:1716
+#: packerform.pas:1727
 msgid "fertig, Achtung: "
 msgstr "完了、注意: "
 
-#: packerform.pas:273
+#: packerform.pas:277
 msgid "fertige Spuren zu Stem-Dateien packen"
 msgstr "完成したトラックをステムファイルにまとめる"
 
-#: packerform.pas:291
+#: packerform.pas:295
 msgid "ffmpeg.exe nicht gefunden – wird beim ersten Gebrauch abgefragt."
 msgstr "ffmpeg.exe が見つかりません – 初回使用時に指定を求めます。"
 
-#: packerform.pas:1876
+#: packerform.pas:1887
 msgid "ffmpeg.exe wurde nicht gefunden."
 msgstr "ffmpeg.exe が見つかりませんでした。"
 
-#: packerform.pas:1489
+#: packerform.pas:1500
 msgid "gibt es schon, wird übersprungen"
 msgstr "すでにあるのでスキップ"
 
-#: packerform.pas:625
+#: packerform.pas:629
 msgid "in diesen Ordner:"
 msgstr "このフォルダーへ:"
 
-#: packerform.pas:445 packerform.pas:834
+#: packerform.pas:449 packerform.pas:838
 msgid "leer = wie Master"
 msgstr "空欄 = マスターと同じ"
 
-#: packerform.pas:447
+#: packerform.pas:451
 msgid "leer = wie Stem %d"
 msgstr "空欄 = ステム %d と同じ"
 
-#: packerform.pas:615
+#: packerform.pas:619
 msgid "neben die Master-Datei"
 msgstr "マスターファイルの隣"
 
-#: packerform.pas:1658
+#: packerform.pas:1669
 msgid "wird gepackt …"
 msgstr "パック中…"
 
-#: packerform.pas:1454
+#: packerform.pas:1465
 msgid "ähnlich: „%s“"
 msgstr "似た名前:「%s」"
 

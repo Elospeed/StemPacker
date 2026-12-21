@@ -43,7 +43,7 @@
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "Libre bajo la licencia MIT. Incluye ffmpeg (LGPL).",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "Para nombres que no se reconocen: introduce tú mismo la carpeta, el patrón, el nombre del stem y el color de cada pista.",
  "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "Para canciones sin máster: los cuatro stems se mezclan sin cambiar el nivel.",
- "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.": "Si el archivo máster no tiene portada, se usa <canción>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg o cover.jpg (también .png) de su carpeta.",
+ "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen.": "Si el archivo máster no tiene portada, se usa <canción>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg o cover.jpg (también .jpeg/.png) de su carpeta.",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "Al patrón de «%s» le falta el asterisco * para el nombre de la canción.",
  "Info": "Info",
  "Kaffee spendieren": "Invítame a un café",
@@ -114,10 +114,11 @@
  "Die Datei %s konnte nicht angelegt werden.": "No se pudo crear el archivo %s.",
  "Spurnamen …": "Nombres de pistas…",
  "Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen.": "Añade tus propios nombres de pista para Drums, Bass, Other, Vocals, Master o «Ignorieren» (ignorar) en StemPacker-DAW.ini y vuelve a arrastrar la carpeta.",
- "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Reconocido: exportación DAW, canciones: %d.",
+ "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "Exportación DAW reconocida, canciones: %d.",
  "Ja": "Sí",
  "Nein": "No",
  "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "Error: demasiadas pistas para una pasada (línea de comandos demasiado larga)",
  "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "Siempre activado en exportaciones DAW: los stems que faltan se rellenan con silencio.",
- "Ordner übersprungen: %d (Grund im Log).": "Carpetas omitidas: %d (motivo en el registro)."
+ "Ordner übersprungen: %d (Grund im Log).": "Carpetas omitidas: %d (motivo en el registro).",
+ "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "Sin canciones reconocidas, carpetas omitidas: %d (ver registro)."
 }

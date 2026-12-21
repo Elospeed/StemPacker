@@ -182,7 +182,7 @@ begin
     { 2: einzelner Song-Ordner direkt gezogen, mit Master und Projektname vorne }
     for i := 0 to 5 do
       Touch('b2/Mein Song/' + B2[i] + '.flac');
-    Expect('b2/Mein Song', 'Mein Song||Mein Song|0:MyProj - Master.flac|1:MyProj - Drums.flac|2:MyProj - Bass.flac|3:MyProj - Keys.flac+MyProj - Returns.flac|4:MyProj - Vocals.flac');
+    Expect('b2/Mein Song', 'MyProj||MyProj|0:MyProj - Master.flac|1:MyProj - Drums.flac|2:MyProj - Bass.flac|3:MyProj - Keys.flac+MyProj - Returns.flac|4:MyProj - Vocals.flac');
     { 3: gleiche Datei in WAV und MP3 -> nur WAV; Klick ignoriert; Instrumental ohne Vocals }
     for i := 0 to 2 do
     begin A := B3[i];
@@ -206,13 +206,13 @@ begin
     Expect('b6', '2026/Artist - Tune|Artist|Tune|0:Artist - Tune.wav|1:01 Kick.wav+02 Snare.wav|2:03 Bass.wav|3:05 Pad.wav|4:04 Lead Vox.wav');
     { 7: Projektname als Master ohne Trenner ("MyProj.wav" neben "MyProj Drums.wav") }
     for i := 0 to 3 do Touch('b7/Ordner/' + B7[i] + '.wav');
-    Expect('b7', 'Ordner||Ordner|0:Song7.wav|1:Song7 Drums.wav|2:Song7 Bass.wav|3:|4:Song7 Vocals.wav');
+    Expect('b7', 'Song7||Song7|0:Song7.wav|1:Song7 Drums.wav|2:Song7 Bass.wav|3:|4:Song7 Vocals.wav');
     { 8: "drums" und "drums 2" -> kein Projektname, beides Drums }
     for i := 0 to 3 do Touch('b8/A - S/' + B8[i] + '.wav');
     Expect('b8', '');                  // "drums" + "drums 2": doppelt, nicht packen
     { 9: Projektname mit Spurwort ("Synth Wave") bleibt Projektname -> Master }
     for i := 0 to 3 do Touch('b9/Neu/' + B9[i] + '.wav');
-    Expect('b9', 'Neu||Neu|0:Synth Wave.wav|1:Synth Wave Drums.wav|2:Synth Wave Bass.wav|3:|4:Synth Wave Vocals.wav');
+    Expect('b9', 'Synth Wave||Synth Wave|0:Synth Wave.wav|1:Synth Wave Drums.wav|2:Synth Wave Bass.wav|3:|4:Synth Wave Vocals.wav');
     { 10: Spur "Love Song" ist kein Master, sondern Other }
     for i := 0 to 3 do Touch('b10/K - T/' + B10[i] + '.wav');
     Expect('b10', '');                 // "Love Song" ist kein Spurname
@@ -230,7 +230,7 @@ begin
 
     { 15: Projektname "Deep Bass" bleibt Projektname -> Master }
     for i := 0 to 3 do Touch('b15/Neu/' + B15[i] + '.wav');
-    Expect('b15', 'Neu||Neu|0:Deep Bass.wav|1:Deep Bass Drums.wav|2:Deep Bass Bass.wav|3:|4:Deep Bass Vocals.wav');
+    Expect('b15', 'Deep Bass||Deep Bass|0:Deep Bass.wav|1:Deep Bass Drums.wav|2:Deep Bass Bass.wav|3:|4:Deep Bass Vocals.wav');
     { 16: links/rechts geteilte Spur -> Ordner nicht automatisch }
     for i := 0 to 3 do Touch('b16/A - B/' + B16[i] + '.wav');
     Expect('b16', '');

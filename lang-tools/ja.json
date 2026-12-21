@@ -43,7 +43,7 @@
  "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL).": "MIT ライセンスで無料。ffmpeg（LGPL）を含みます。",
  "Für Benennungen, die nicht erkannt werden: Ordner, Namensmuster, Stem-Namen und Farben je Spur selbst eintragen.": "認識されない名前の場合: トラックごとにフォルダー、名前のパターン、ステム名、色を自分で入力します。",
  "Für Songs ohne fertigen Master: die vier Stems werden ohne Pegeländerung zusammengemischt.": "マスターがない場合: 4 つのステムを音量を変えずにミックスします。",
- "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .png) aus ihrem Ordner genommen.": "マスターファイルにカバーがない場合、同じフォルダーの <曲名>.jpg、album.jpg、albumart.jpg、front.jpg、folder.jpg、cover.jpg (.png も可) を使います。",
+ "Hat die Master-Datei kein Cover, wird <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder cover.jpg (auch .jpeg/.png) aus ihrem Ordner genommen.": "マスターファイルにカバーがない場合、同じフォルダーの <曲名>.jpg、album.jpg、albumart.jpg、front.jpg、folder.jpg、cover.jpg （.jpeg/.png も可） を使います。",
  "Im Muster von „%s“ fehlt der Stern * für den Songnamen.": "「%s」のパターンに曲名を表す * がありません。",
  "Info": "情報",
  "Kaffee spendieren": "コーヒーをおごる",
@@ -113,11 +113,12 @@
  "Der Ordner %s existiert nicht mehr.": "フォルダー %s はもう存在しません。",
  "Die Datei %s konnte nicht angelegt werden.": "ファイル %s を作成できませんでした。",
  "Spurnamen …": "トラック名…",
- "Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen.": "Drums、Bass、Other、Vocals、Master、「Ignorieren」(無視) に独自のトラック名を StemPacker-DAW.ini で追加し、フォルダーをもう一度ドラッグしてください。",
+ "Eigene Spurnamen für Drums, Bass, Other, Vocals, Master oder „Ignorieren“ ergänzen (StemPacker-DAW.ini), dann den Ordner neu hineinziehen.": "Drums、Bass、Other、Vocals、Master、「Ignorieren」（無視） に独自のトラック名を StemPacker-DAW.ini で追加し、フォルダーをもう一度ドラッグしてください。",
  "Erkannt: DAW-Export (ein Ordner pro Song), Songs: %d.": "認識: DAW 書き出し（曲ごとに 1 フォルダー）、曲数: %d。",
  "Ja": "はい",
  "Nein": "いいえ",
  "Fehler: zu viele Spuren für einen Durchgang (Befehlszeile zu lang)": "エラー: トラックが多すぎて一度に処理できません（コマンドラインが長すぎます）",
  "Bei DAW-Exporten immer an: fehlende Stems werden mit Stille gefüllt.": "DAW 書き出しでは常にオン: 足りないステムは無音で補います。",
- "Ordner übersprungen: %d (Grund im Log).": "スキップしたフォルダー: %d (理由はログに記載)。"
+ "Ordner übersprungen: %d (Grund im Log).": "スキップしたフォルダー: %d（理由はログに記載）。",
+ "Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).": "曲が見つかりません。スキップしたフォルダー: %d（理由はログに記載）。"
 }
