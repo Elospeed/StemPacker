@@ -1379,6 +1379,23 @@ var
     until False;
   end;
 
+  { Dateiname ohne Endung und ohne den gemeinsamen Projektnamen Prefix
+    (normalisiert) für die Statusspalte: "MyTrack - Keys" -> "Keys".
+    Bleibt nichts übrig, der ganze Name. }
+  function InfoName(const F: string): string;
+  var
+    B, P: string;
+  begin
+    B := ExtractFileNameOnly(F);
+    Result := B;
+    if Prefix = '' then Exit;
+    P := OrigPrefix(B, Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1);
+    if (P = '') or (Length(P) >= Length(B)) then Exit;
+    B := Copy(B, Length(P) + 1, MaxInt);
+    while (B <> '') and (B[1] in [' ', '-', '_', '.', '#']) do Delete(B, 1, 1);
+    if B <> '' then Result := B;
+  end;
+
   { Klingt ein Ordner auf dem Weg vom gezogenen Ordner bis hierher nach
     Samples, Kit oder Album? (Dir relativ, mit Trenner am Ende) }
   function FolderWordAbove(const ADir: string): Boolean;
@@ -1983,15 +2000,17 @@ begin
                 Log.Add(Format('  %s: zweiter Master %s wird nicht verwendet',
                   [DirName, ExtractFileName(Masters[i])]));
         end;
-        { Zuordnung als Text: "Other = Guitar + Piano + Other" }
+        { Zuordnung als Text: "Other = Guitar + Piano + Other", ohne den
+          gemeinsamen Projektnamen ("MyTrack - Keys" -> "Keys"), damit die
+          Statusspalte nicht abgekürzt wird }
         Txt := '';
         for r := 1 to ROLE_COUNT - 1 do
           if S.RoleFileCount(r) > 1 then
           begin
             if Txt <> '' then Txt := Txt + '; ';
-            Txt := Txt + ROLE_NAMES[r] + ' = ' + ExtractFileNameOnly(S.Files[r]);
+            Txt := Txt + ROLE_NAMES[r] + ' = ' + InfoName(S.Files[r]);
             for i := 0 to S.More[r].Count - 1 do
-              Txt := Txt + ' + ' + ExtractFileNameOnly(S.More[r][i]);
+              Txt := Txt + ' + ' + InfoName(S.More[r][i]);
           end;
         S.Info := Txt;
         if Log <> nil then

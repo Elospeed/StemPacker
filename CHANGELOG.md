@@ -20,6 +20,7 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 ### Behoben
 - Die Frage „Ordner jetzt öffnen?“ am Ende zeigt die Knöpfe jetzt in der eingestellten Sprache (vorher immer englisch „Yes/No“).
 - Spalte „Dateien“ heisst jetzt „Stems“ (sie zählt die gefundenen Stems). Zähler ohne falsche Mehrzahl („Songs gefunden: 1“ statt „1 Songs gefunden“); Beschriftungen, Knöpfe und Formatauswahl sind so breit wie ihr Text (lange Übersetzungen wurden abgeschnitten); Übersetzungen in allen Sprachen überarbeitet; „Fehlende Stems mit Stille füllen“ statt „still füllen“.
+- Die Fenstergrösse wird auch bei 200 % gemerkt (vorher wechselte die Höhe von Start zu Start, wenn das Fenster auf den Bildschirm verkleinert worden war).
 
 ### Unverändert
 - Alles, was bisher erkannt wurde (`Song_drums`, `Song (A)`, `Song_1` …), und „Ordner und Muster selbst einstellen“ funktionieren genau wie in 0.4. Die DAW-Erkennung springt nur ein (und nur, wenn „Ordner und Muster selbst einstellen“ aus ist), wenn sonst nichts gefunden wird oder wenn die bisherige Erkennung Spuren liegen liesse und die DAW-Erkennung alle ihre Dateien mitnimmt.

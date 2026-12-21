@@ -32,7 +32,10 @@
                         mit Projektnamen), gewinnt die DAW-Erkennung
                         (DawStattBisher, DawVorrang). Spalte "Stems", Zahl
                         übersprungener Ordner in der Statuszeile, auch nach
-                        „Songs suchen“ (ShowDawState).
+                        „Songs suchen“ (ShowDawState). „Alle packen“ ohne
+                        erkannte Songs nennt die übersprungenen Ordner statt
+                        „Ordner von Master fehlt“. Gespeicherte Fenstergrösse
+                        gilt ab 400 x 300 (bei 200 % verkleinert).
   ----------------------------------------------------------------------------
   ZWECK: Hauptfenster des Elospeed StemPacker
 
@@ -113,6 +116,7 @@ type
     FDaw       : Boolean;                                  // DAW-Modus: ein Ordner pro Song (packdaw.pas)
     FDawRoot   : string;                                   // gezogener Ordner im DAW-Modus
     FDawSkipped: Integer;                                  // übersprungene Ordner der letzten DAW-Suche
+    FNurUebersprungen: Boolean;                            // nichts erkannt, nur DAW-Ordner übersprungen
     FFillVorDaw: Boolean;                                  // „still füllen“ vor dem DAW-Modus (wird gespeichert)
     FPTop      : TPanel;                                   // Vorlage + Schalter (nur im erweiterten Modus)
     FHead      : TPanel;                                   // Spaltenüberschriften der fünf Zeilen
@@ -909,6 +913,7 @@ var
 begin
   LeaveDaw;
   FDawSkipped := 0;
+  FNurUebersprungen := False;
   Screen.Cursor := crHourGlass;
   try
     Det := DetectLayout(Folder);
@@ -944,6 +949,7 @@ begin
         sucht ein neues Hineinziehen wieder nach DAW-Ordnern }
       FDetect.Caption := Format(_('Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
       FStatus.Caption := FDetect.Caption;
+      FNurUebersprungen := True;
       FBtnDaw.Visible := True;
       UpdateEnabled;
       Exit;
@@ -1258,7 +1264,10 @@ begin
       { Fenstergrösse in 96-dpi-Einheiten }
       W := Ini.ReadInteger('Fenster', 'Breite96', 0);
       H := Ini.ReadInteger('Fenster', 'Hoehe96', 0);
-      if (W >= 720) and (H >= 470) then
+      { kleinere Werte entstehen, wenn das Fenster bei 200 % auf den
+        Bildschirm verkleinert wurde; sie gelten trotzdem (sonst wechselt
+        die Höhe von Start zu Start). BegrenzeAufBildschirm passt an. }
+      if (W >= 400) and (H >= 300) then
       begin
         ClientWidth := Scale96ToForm(W);
         ClientHeight := Scale96ToForm(H);
@@ -1388,8 +1397,13 @@ var
 begin
   Rules := GetRules;
   Msg := '';
+  { DAW-Ordner wurden übersprungen und sonst nichts erkannt: den echten
+    Grund nennen statt "Ordner von Master fehlt" (die Zeilen sind leer) }
+  if FNurUebersprungen and not FDaw and not FChkExpert.Checked then
+    Msg := Format(_('Keine Songs erkannt, Ordner übersprungen: %d (Grund im Log).'), [FDawSkipped]);
   for r := 0 to ROLE_COUNT - 1 do
   begin
+    if Msg <> '' then Break;
     if FDaw then Break;                                    // DAW-Modus: Zeilen gelten nicht
     if (r = 0) and Rules.MixMaster then Continue;
     if not PatternValid(Rules.Patterns[r]) then
