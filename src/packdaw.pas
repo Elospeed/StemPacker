@@ -117,8 +117,9 @@
                        nach dem Projektnamen -> überspringen, Projektname
                        "One"/"Studio" ist ein Songname, Vorrang zählt nur
                        Stems und kennt Titel-Namen; nach achter Prüfung:
-                       zweites Projekt nur bei "Name N - Spur" mit gleicher
-                       Zahl, "24bit"/"48k" bleiben allgemein
+                       zweites Projekt ("Name 2 - Spur", "Name 2_Spur",
+                       gleiche Zahl mehrmals, Master mit Zahl) -> überspringen,
+                       Spurnummern bleiben, "24bit"/"48k" bleiben allgemein
   ============================================================================ }
 unit packdaw;
 
@@ -1122,6 +1123,10 @@ var
   Num, NExact: Integer;
   OtherTxt: TStringList;              // Spurnamen der Rolle Other (Kategorie-Test)
   PNums: TStringList;                 // Wörter nach dem Projektnamen (Nummern-Test)
+  NumSeen: TStringList;               // Projektnummern schon gesehen (Nummern-Test)
+  NNum, NPlain, PWords, pk: Integer;  // Dateien mit / ohne Projektnummer, Wörter im Projektnamen, Stelle
+  ProjHit: Boolean;                   // sicheres Zeichen für ein zweites Projekt
+  OrigRest, Before, After, Dummy: string; // Originaltext nach dem Projektnamen
   Above: Boolean;                     // Songname kommt von oberhalb des gezogenen Ordners
   Walked: Boolean;                    // Songname vom Ordner darüber ("\Stems" weggelassen)
   PrefixNamed: Boolean;               // Songname kommt vom Projektnamen der Dateien
@@ -1484,6 +1489,7 @@ begin
   Found := TList.Create;
   OtherTxt := TStringList.Create;
   PNums := TStringList.Create;
+  NumSeen := TStringList.Create;
   PrepSorted(Seen2);
   PrepSorted(Nums);                                   // Schlüssel sind schon normalisiert
   PrepSorted(Same);
@@ -1633,40 +1639,56 @@ begin
         Prefix := '';
       end;
       { Zweites Projekt im Ordner: "MyTrack - Drums" neben "MyTrack 2 -
-        Synth". Die Zahl steht direkt nach dem Projektnamen und vor einem
-        " - " ("MyTrack 2 - Synth"), alle solchen Dateien haben dieselbe
-        Zahl, und der Rest ist kein Master. Spurnummern ("MyTrack 01 Kick",
-        "MyTrack - 2 Vocals"), "MyTrack - 2 Track" (Master) und
-        "MyTrack - 909 Hats" zählen nicht. Nicht mischen -> überspringen. }
+        Synth" (auch "MyTrack 2_Synth", "MyTrack (2) - Synth", "MyTrack 2
+        Keys" + "MyTrack 2 Vocals"). Eine Zahl direkt nach dem Projektnamen
+        (ohne Strich davor) gilt als Projektnummer und der Ordner wird
+        übersprungen, wenn auch Dateien ohne Zahl da sind und
+          - nur eine Datei eine Zahl trägt, oder
+          - eine Zahl mehrmals vorkommt, oder
+          - nach der Zahl ein Trenner folgt ("2 - ", "2_", "2)"), oder
+          - nach der Zahl nichts oder ein Master kommt ("MyTrack 2 - Mix").
+        Spurnummern bleiben: Strich vor der Zahl ("MyTrack - 2 Vocals",
+        "MyTrack - 2 Track" = Master), verschiedene Zahlen ohne Trenner
+        ("MyTrack 01 Kick", "MyTrack 02 Bass") und Spurnamen wie "909". }
       if Prefix <> '' then
       begin
-        j := 0;
-        Txt := '';
+        NumSeen.Clear;
+        NNum := 0; NPlain := 0; ProjHit := False;
+        PWords := Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1;
         for i := 0 to Norms.Count - 1 do
-          if Copy(Norms[i], 1, Length(Prefix) + 1) = Prefix + ' ' then
-          begin
-            SplitWords(Copy(Norms[i], Length(Prefix) + 2, MaxInt), PNums);
-            if (PNums.Count > 1) and IsNumber(PNums[0]) and
-               (Pos(' ' + PNums[0] + ' - ', ExtractFileNameOnly(Files[i])) > 0) and
-               (Pos('- ' + PNums[0] + ' ', ExtractFileNameOnly(Files[i])) = 0) and
-               (Cfg.ClassifyEx(Copy(Norms[i], Length(Prefix) + 2, MaxInt), '', '', Why) <> 0) and
-               ((Txt = '') or (Txt = PNums[0])) then
-            begin
-              Txt := PNums[0];
-              Inc(j, 100);
-            end
-            else if (PNums.Count > 1) and IsNumber(PNums[0]) and (Txt <> '') and (Txt <> PNums[0]) then
-            begin
-              j := 0;                                  // verschiedene Zahlen: Spurnummern
-              Break;
-            end
-            else
-              Inc(j);
-          end;
-        Why := '';
-        if (j div 100 > 0) and (j mod 100 > 0) then
         begin
-          Skip('nur manche Dateien haben nach „' + Prefix + '“ eine Zahl (zwei Projekte?)');
+          if Copy(Norms[i], 1, Length(Prefix) + 1) <> Prefix + ' ' then Continue;
+          SplitWords(Copy(Norms[i], Length(Prefix) + 2, MaxInt), PNums);
+          if (PNums.Count = 0) or not IsNumber(PNums[0]) or Cfg.IsTrackName(PNums[0]) then
+          begin
+            Inc(NPlain);
+            Continue;
+          end;
+          { Originaltext nach dem Projektnamen, Zahl darin suchen }
+          OrigRest := ExtractFileNameOnly(Files[i]);
+          OrigRest := Copy(OrigRest, Length(OrigPrefix(OrigRest, PWords)) + 1, MaxInt);
+          pk := 1;
+          while (pk <= Length(OrigRest)) and not (OrigRest[pk] in ['0'..'9']) do Inc(pk);
+          Before := Copy(OrigRest, 1, pk - 1);
+          if (Pos('-', Before) > 0) or (Pos('–', Before) > 0) or (Pos('—', Before) > 0) then
+          begin
+            Inc(NPlain);                               // "MyTrack - 2 Vocals": Spurnummer
+            Continue;
+          end;
+          Inc(NNum);
+          while (pk <= Length(OrigRest)) and (OrigRest[pk] in ['0'..'9']) do Inc(pk);
+          After := TrimLeft(Copy(OrigRest, pk, MaxInt));
+          if (After <> '') and ((After[1] in ['-', '_', ')', ']', '.', '+', '#']) or
+             (Copy(After, 1, 3) = '–') or (Copy(After, 1, 3) = '—')) then ProjHit := True;
+          if (PNums.Count = 1) or
+             (Cfg.ClassifyEx(Copy(Norms[i], Length(Prefix) + 2 + Length(PNums[0]) + 1, MaxInt), '', '', Dummy) = 0) then
+            ProjHit := True;
+          if NumSeen.IndexOf(PNums[0]) >= 0 then ProjHit := True;
+          NumSeen.Add(PNums[0]);
+        end;
+        if (NNum > 0) and (NPlain > 0) and (ProjHit or (NNum = 1)) then
+        begin
+          Skip('zwei Projekte im Ordner? „' + Prefix + '“ und „' + Prefix + ' <Zahl>“');
           Continue;
         end;
       end;
@@ -1966,6 +1988,7 @@ begin
     Found.Free;
     OtherTxt.Free;
     PNums.Free;
+    NumSeen.Free;
     Names.Free;
     Paths.Free;
     Dirs.Free;

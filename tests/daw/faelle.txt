@@ -2968,3 +2968,54 @@ Music/Export/48k - Drums.wav
 Music/Export/48k - Bass.wav
 Music/Export/48k - Keys.wav
 Music/Export/48k - Vocals.wav
+#r8b_underscore
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack 2_Synth.wav
+#r8b_us_prefix
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack_2 - Synth.wav
+#r8b_nospace_dash
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack 2-Synth.wav
+#r8b_endash
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack 2 – Synth.wav
+#r8b_paren
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack (2) - Synth.wav
+#r8b_space
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack 2 Synth.wav
+#r8b_diffnums
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2 - Keys.wav
+X/MyTrack 3 - Vocals.wav
+#r8b_master2
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Keys.wav
+X/MyTrack 2 - Mix.wav
+#r8b_samenum_nosep
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2 Keys.wav
+X/MyTrack 2 Vocals.wav
+#r8b_909sep
+X/MyTrack 909 - Hats.wav
+X/MyTrack - Kick.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Keys.wav
+X/MyTrack - Vocals.wav
