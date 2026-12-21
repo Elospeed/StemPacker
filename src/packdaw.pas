@@ -1060,6 +1060,24 @@ begin
   if (c1 = $E3) and (c2 = $80) and (c3 = $80) then Exit(3);
 end;
 
+{ HasDash
+  Enthält S einen Strich: "-", U+2010..U+2015 (E2 80 90..95), U+2212
+  (E2 88 92) oder vollbreit "－" (EF BC 8D)? Byteweise, ohne Umwandlung. }
+function HasDash(const S: string): Boolean;
+var p: Integer;
+begin
+  Result := Pos('-', S) > 0;
+  p := 1;
+  while not Result and (p + 2 <= Length(S)) do
+  begin
+    if ((S[p] = #$E2) and (S[p + 1] = #$80) and (S[p + 2] in [#$90..#$95])) or
+       ((S[p] = #$E2) and (S[p + 1] = #$88) and (S[p + 2] = #$92)) or
+       ((S[p] = #$EF) and (S[p + 1] = #$BC) and (S[p + 2] = #$8D)) then
+      Result := True;
+    Inc(p);
+  end;
+end;
+
 { FindDawSongs
   Sucht unter Folder alle Song-Ordner eines DAW-Exports. Grundsatz: lieber
   einen Ordner nicht erkennen als falsche Spuren mischen. Ein Ordner wird
@@ -1125,7 +1143,8 @@ var
   PNums: TStringList;                 // Wörter nach dem Projektnamen (Nummern-Test)
   NumSeen: TStringList;               // Projektnummern schon gesehen (Nummern-Test)
   NNum, NPlain, PWords, pk: Integer;  // Dateien mit / ohne Projektnummer, Wörter im Projektnamen, Stelle
-  ProjHit: Boolean;                   // sicheres Zeichen für ein zweites Projekt
+  ProjHit, Dup: Boolean;              // sicheres Zeichen für ein zweites Projekt / Zahl mehrmals
+  PlainDash, NumNoDash: Boolean;      // "MyTrack - Drums" / "MyTrack 2 Keys": Stil verschieden
   OrigRest, Before, After, Dummy: string; // Originaltext nach dem Projektnamen
   Above: Boolean;                     // Songname kommt von oberhalb des gezogenen Ordners
   Walked: Boolean;                    // Songname vom Ordner darüber ("\Stems" weggelassen)
@@ -1646,31 +1665,44 @@ begin
           - nur eine Datei eine Zahl trägt, oder
           - eine Zahl mehrmals vorkommt, oder
           - nach der Zahl ein Trenner folgt ("2 - ", "2_", "2)"), oder
-          - nach der Zahl nichts oder ein Master kommt ("MyTrack 2 - Mix").
+          - nach der Zahl nichts oder ein Master kommt ("MyTrack 2 - Mix"),
+            oder
+          - Dateien ohne Zahl einen Strich tragen ("MyTrack - Drums"), solche
+            mit Zahl gar keinen ("MyTrack 2 Keys", "MyTrack 3 Vocals").
+        Alle mit Zahl, eine Zahl mehrmals ("MyTrack 1 - Drums", "MyTrack 2 -
+        Synth", "MyTrack 2 - Pads"): ebenfalls zwei Projekte.
         Spurnummern bleiben: Strich vor der Zahl ("MyTrack - 2 Vocals",
         "MyTrack - 2 Track" = Master), verschiedene Zahlen ohne Trenner
         ("MyTrack 01 Kick", "MyTrack 02 Bass") und Spurnamen wie "909". }
       if Prefix <> '' then
       begin
         NumSeen.Clear;
-        NNum := 0; NPlain := 0; ProjHit := False;
+        NNum := 0; NPlain := 0; ProjHit := False; Dup := False;
+        PlainDash := False; NumNoDash := False;
         PWords := Length(Prefix) - Length(StringReplace(Prefix, ' ', '', [rfReplaceAll])) + 1;
         for i := 0 to Norms.Count - 1 do
         begin
           if Copy(Norms[i], 1, Length(Prefix) + 1) <> Prefix + ' ' then Continue;
           SplitWords(Copy(Norms[i], Length(Prefix) + 2, MaxInt), PNums);
+          { Originaltext nach dem Projektnamen }
+          OrigRest := ExtractFileNameOnly(Files[i]);
+          OrigRest := Copy(OrigRest, Length(OrigPrefix(OrigRest, PWords)) + 1, MaxInt);
           if (PNums.Count = 0) or not IsNumber(PNums[0]) or Cfg.IsTrackName(PNums[0]) then
           begin
             Inc(NPlain);
+            { Trenner vor dem Spurnamen mit Strich ("MyTrack - Drums")? }
+            pk := 1;
+            while (pk <= Length(OrigRest)) and not (OrigRest[pk] in ['0'..'9', 'a'..'z', 'A'..'Z']) and
+                  (Ord(OrigRest[pk]) < $C3) do Inc(pk);
+            if HasDash(Copy(OrigRest, 1, pk - 1)) then PlainDash := True;
             Continue;
           end;
-          { Originaltext nach dem Projektnamen, Zahl darin suchen }
-          OrigRest := ExtractFileNameOnly(Files[i]);
-          OrigRest := Copy(OrigRest, Length(OrigPrefix(OrigRest, PWords)) + 1, MaxInt);
           pk := 1;
           while (pk <= Length(OrigRest)) and not (OrigRest[pk] in ['0'..'9']) do Inc(pk);
           Before := Copy(OrigRest, 1, pk - 1);
-          if (Pos('-', Before) > 0) or (Pos('–', Before) > 0) or (Pos('—', Before) > 0) then
+          { Strich mit Leerzeichen vor der Zahl ("MyTrack - 2 Vocals"):
+            Spurnummer. "MyTrack-2 - Synth" (ohne Leerzeichen) nicht. }
+          if HasDash(Before) and (Pos(' ', Before) > 0) then
           begin
             Inc(NPlain);                               // "MyTrack - 2 Vocals": Spurnummer
             Continue;
@@ -1678,15 +1710,32 @@ begin
           Inc(NNum);
           while (pk <= Length(OrigRest)) and (OrigRest[pk] in ['0'..'9']) do Inc(pk);
           After := TrimLeft(Copy(OrigRest, pk, MaxInt));
-          if (After <> '') and ((After[1] in ['-', '_', ')', ']', '.', '+', '#']) or
-             (Copy(After, 1, 3) = '–') or (Copy(After, 1, 3) = '—')) then ProjHit := True;
+          { Trenner nach der Zahl ("2 - Synth", "2_Synth", "(2)"), aber nicht
+            derselbe wie davor ("MyTrack_01_Kick": nur Worttrenner) }
+          if (After <> '') and ((After[1] in ['-', '_', ')', ']', '.', '+', '#']) or HasDash(Copy(After, 1, 3))) and
+             not ((Trim(Before) <> '') and (Copy(After, 1, Length(Trim(Before))) = Trim(Before))) then
+            ProjHit := True;
+          { ohne jeden Strich ("MyTrack 2 Keys") neben "MyTrack - Drums":
+            anderer Stil, wohl ein anderes Projekt }
+          if not HasDash(Before) and not HasDash(Copy(After, 1, 3)) then NumNoDash := True;
           if (PNums.Count = 1) or
              (Cfg.ClassifyEx(Copy(Norms[i], Length(Prefix) + 2 + Length(PNums[0]) + 1, MaxInt), '', '', Dummy) = 0) then
             ProjHit := True;
-          if NumSeen.IndexOf(PNums[0]) >= 0 then ProjHit := True;
-          NumSeen.Add(PNums[0]);
+          Txt := IntToStr(StrToIntDef(PNums[0], -1));       // "01" = "1"
+          if NumSeen.IndexOf(Txt) >= 0 then
+          begin
+            ProjHit := True;
+            Dup := True;
+          end
+          else
+            NumSeen.Add(Txt);
         end;
-        if (NNum > 0) and (NPlain > 0) and (ProjHit or (NNum = 1)) then
+        { mit Dateien ohne Zahl, oder alle mit Zahl, aber eine Zahl mehrmals
+          und mindestens zwei verschiedene ("MyTrack 1 - Drums", "MyTrack 1 -
+          Bass", "MyTrack 2 - Synth"): Spurnummern wiederholen sich nie }
+        if PlainDash and NumNoDash then ProjHit := True;
+        if ((NNum > 0) and (NPlain > 0) and (ProjHit or (NNum = 1))) or
+           (Dup and (NumSeen.Count >= 2)) then
         begin
           Skip('zwei Projekte im Ordner? „' + Prefix + '“ und „' + Prefix + ' <Zahl>“');
           Continue;

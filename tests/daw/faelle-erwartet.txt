@@ -1564,3 +1564,90 @@
 == r8b_909sep  old=0
    log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
    (kein Song)
+== r8c_a_both_numbered_repeat  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_b_dash_nospace  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_c_underscore_tracknums  old=0
+   log  MyTrack | Master: - | Drums: MyTrack_01_Kick.wav | Bass: MyTrack_02_Bass.wav | Other: MyTrack_Keys.wav | Vocals: MyTrack_04_Vocals.wav
+   SONG MyTrack [|MyTrack] 0: 1:MyTrack_01_Kick.wav 2:MyTrack_02_Bass.wav 3:MyTrack_Keys.wav 4:MyTrack_04_Vocals.wav
+== r8c_d_endash_before  old=0
+   log  MyTrack: nur 3 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r8c_e_endash_after_diff  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_f_hyphen2010_before  old=0
+   log  MyTrack: nur 3 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r8c_g_fullwidth_dash_before  old=0
+   log  MyTrack: nur 3 verschiedene Stems, Ordner wird übersprungen
+   (kein Song)
+== r8c_h_accent_multiword  old=0
+   log  X: zwei Projekte im Ordner? „cafe del mar“ und „cafe del mar <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_i_nfd  old=0
+   log  X: zwei Projekte im Ordner? „cafe olig“ und „cafe olig <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_j_nbsp  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_k_dot  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_l_prefixnum  old=0
+   log  X: zwei Projekte im Ordner? „track 2024“ und „track 2024 <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_m_tracknums_unknown  old=0
+   log  MyTrack: MyTrack 04 Blorf.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r8c_n_tracknums_dash  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_o_diffnums_nosep_twoproj  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_p_hash  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_q_v2  old=0
+   log  MyTrack: MyTrack v2 - Synth.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r8c_r_tracknum_dash_space_master  old=0
+   log  MyTrack: Drums als Sammelspur und als Einzelspuren, Ordner wird übersprungen
+   (kein Song)
+== r8c_s_underscore_dash_trnum  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_t_paren_after_prefix  old=0
+   log  X: zwei Projekte im Ordner? „mytrack remix“ und „mytrack remix <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_u_emdash_mix  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_v_onlynum  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_w_fullwidth_paren  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_x_v2_drums  old=0
+   log  MyTrack: MyTrack v2 - Vocals.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r8c_y_II  old=0
+   log  MyTrack: MyTrack II - Vocals.wav ist kein bekannter Spurname, Ordner wird übersprungen
+   (kein Song)
+== r8c_z_1and2_samerole  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_aa_01_1  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_ab_dash2_nospace_both  old=0
+   log  X: zwei Projekte im Ordner? „mytrack“ und „mytrack <Zahl>“, Ordner wird übersprungen
+   (kein Song)
+== r8c_ac_prefix_twonum  old=0
+   log  X: zwei Projekte im Ordner? „song 2“ und „song 2 <Zahl>“, Ordner wird übersprungen
+   (kein Song)

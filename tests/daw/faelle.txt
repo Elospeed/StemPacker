@@ -3019,3 +3019,129 @@ X/MyTrack - Kick.wav
 X/MyTrack - Bass.wav
 X/MyTrack - Keys.wav
 X/MyTrack - Vocals.wav
+#r8c_a_both_numbered_repeat
+X/MyTrack 1 - Drums.wav
+X/MyTrack 1 - Bass.wav
+X/MyTrack 2 - Synth.wav
+X/MyTrack 2 - Vocals.wav
+#r8c_b_dash_nospace
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack - Vocals.wav
+X/MyTrack-2 - Synth.wav
+#r8c_c_underscore_tracknums
+X/MyTrack_01_Kick.wav
+X/MyTrack_02_Bass.wav
+X/MyTrack_Keys.wav
+X/MyTrack_04_Vocals.wav
+#r8c_d_endash_before
+X/MyTrack – Drums.wav
+X/MyTrack – Bass.wav
+X/MyTrack – 2 Vocals.wav
+#r8c_e_endash_after_diff
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2 – Keys.wav
+X/MyTrack 3 – Vocals.wav
+#r8c_f_hyphen2010_before
+X/MyTrack ‐ Drums.wav
+X/MyTrack ‐ Bass.wav
+X/MyTrack ‐ 2 Vocals.wav
+#r8c_g_fullwidth_dash_before
+X/MyTrack － Drums.wav
+X/MyTrack － Bass.wav
+X/MyTrack － 2 Vocals.wav
+#r8c_h_accent_multiword
+X/Café del Mar - Drums.wav
+X/Café del Mar - Bass.wav
+X/Café del Mar 2 - Synth.wav
+#r8c_i_nfd
+X/Café Ölig - Drums.wav
+X/Café Ölig - Bass.wav
+X/Café Ölig 2 - Synth.wav
+#r8c_j_nbsp
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2 - Synth.wav
+#r8c_k_dot
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack.2 - Synth.wav
+#r8c_l_prefixnum
+X/Track 2024 - Drums.wav
+X/Track 2024 - Bass.wav
+X/Track 2024 2 - Synth.wav
+#r8c_m_tracknums_unknown
+X/MyTrack 01 Kick.wav
+X/MyTrack 02 Bass.wav
+X/MyTrack Keys.wav
+X/MyTrack 04 Blorf.wav
+#r8c_n_tracknums_dash
+X/MyTrack 01 - Kick.wav
+X/MyTrack 02 - Bass.wav
+X/MyTrack - Keys.wav
+X/MyTrack 04 - Vocals.wav
+#r8c_o_diffnums_nosep_twoproj
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2 Keys.wav
+X/MyTrack 3 Vocals.wav
+#r8c_p_hash
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack #2 - Synth.wav
+#r8c_q_v2
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack v2 - Synth.wav
+#r8c_r_tracknum_dash_space_master
+X/MyTrack - Drums.wav
+X/MyTrack - 2 Track.wav
+X/MyTrack - 909 Hats.wav
+#r8c_s_underscore_dash_trnum
+X/MyTrack_Drums.wav
+X/MyTrack_Bass.wav
+X/MyTrack_2_Synth.wav
+#r8c_t_paren_after_prefix
+X/MyTrack (Remix) - Drums.wav
+X/MyTrack (Remix) - Bass.wav
+X/MyTrack (Remix) 2 - Synth.wav
+#r8c_u_emdash_mix
+X/MyTrack — Drums.wav
+X/MyTrack — Bass.wav
+X/MyTrack — Keys.wav
+X/MyTrack 2 — Mix.wav
+#r8c_v_onlynum
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 2.wav
+#r8c_w_fullwidth_paren
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack （2） - Synth.wav
+#r8c_x_v2_drums
+X/MyTrack - Kick.wav
+X/MyTrack - Bass.wav
+X/MyTrack v2 - Vocals.wav
+#r8c_y_II
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack II - Vocals.wav
+#r8c_z_1and2_samerole
+X/MyTrack 1 - Drums.wav
+X/MyTrack 1 - Bass.wav
+X/MyTrack 2 - Drums.wav
+X/MyTrack 2 - Bass.wav
+#r8c_aa_01_1
+X/MyTrack - Drums.wav
+X/MyTrack - Bass.wav
+X/MyTrack 01 Keys.wav
+X/MyTrack 1 Vocals.wav
+#r8c_ab_dash2_nospace_both
+X/MyTrack-Drums.wav
+X/MyTrack-Bass.wav
+X/MyTrack-2-Synth.wav
+#r8c_ac_prefix_twonum
+X/Song 2 - Drums.wav
+X/Song 2 - Bass.wav
+X/Song 2 3 - Synth.wav
