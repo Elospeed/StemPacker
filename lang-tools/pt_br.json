@@ -114,5 +114,7 @@
  "Die Datei %s konnte nicht angelegt werden.": "Não foi possível criar o arquivo %s.",
  "Spurnamen …": "Nomes das faixas …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quais nomes de faixa vão para Drums, Bass, Other e Vocals. Adicione suas próprias palavras para sua DAW e arraste a pasta de novo.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detectado: exportação de DAW, %d pastas de música “Artista - Título”."
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detectado: exportação de DAW, %d pastas de música “Artista - Título”.",
+ "Ja": "Sim",
+ "Nein": "Não"
 }

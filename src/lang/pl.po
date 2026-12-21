@@ -5,27 +5,27 @@ msgstr ""
 "X-Source-Language: de\n"
 "Project-Id-Version: Elospeed StemPacker\n"
 
-#: packerform.pas:1394
+#: packerform.pas:1403
 msgid "%d Songs gefunden, %d bereit zum Packen."
 msgstr "Znaleziono utwory: %d, gotowe do spakowania: %d."
 
-#: packerform.pas:1658
+#: packerform.pas:1669
 msgid "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen."
 msgstr "Utworzone pliki stem: %d, błędy: %d, pominięte: %d."
 
-#: packerform.pas:1648
+#: packerform.pas:1657
 msgid "%d fertig, %d Fehler, %d übersprungen."
 msgstr "Gotowe: %d, błędy: %d, pominięte: %d."
 
-#: packerform.pas:1460
+#: packerform.pas:1469
 msgid "%s ist %s s kürzer als %s"
 msgstr "%s jest o %s s krótszy niż %s"
 
-#: packerform.pas:1463
+#: packerform.pas:1472
 msgid "%s ist %s s länger als %s"
 msgstr "%s jest o %s s dłuższy niż %s"
 
-#: packerform.pas:1336
+#: packerform.pas:1345
 msgid "%s „%s“"
 msgstr "%s „%s”"
 
@@ -69,7 +69,7 @@ msgstr "Szukaj także w podfolderach. Podfoldery muszą mieć taką samą nazwę
 msgid "Ausgabeordner (Unterordner werden übernommen)"
 msgstr "Folder docelowy (podfoldery zostaną zachowane)"
 
-#: packerform.pas:1925
+#: packerform.pas:1936
 msgid "Ausgabeordner wählen"
 msgstr "Wybierz folder docelowy"
 
@@ -77,15 +77,15 @@ msgstr "Wybierz folder docelowy"
 msgid "Beispiel: „* (A)“ findet „Hello (A).wav“, der Song heisst dann „Hello“."
 msgstr "Przykład: „* (A)” znajduje „Hello (A).wav”, utwór nazywa się wtedy „Hello”."
 
-#: packerform.pas:1264
+#: packerform.pas:1273
 msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wählen)."
 msgstr "Podaj folder docelowy (albo wybierz „obok pliku master”)."
 
-#: packerform.pas:1744
+#: packerform.pas:1755
 msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
 msgstr "W następnym oknie wybierz ffmpeg.exe (np. z StemMaker\\tools\\)."
 
-#: packerform.pas:1975 packerform.pas:2069
+#: packerform.pas:1986 packerform.pas:2080
 msgid "Breche ab ..."
 msgstr "Anulowanie ..."
 
@@ -97,7 +97,7 @@ msgstr "Okładka z folderu, jeśli plik jej nie ma"
 msgid "DAW-Export: „Song“ + „Song_drums“ … „_vocals“"
 msgstr "Eksport z DAW: „Song” + „Song_drums” … „_vocals”"
 
-#: packerform.pas:2002
+#: packerform.pas:2013
 msgid "Danke an Cuiusquemodi für die Idee, den Test mit 178 Songs und die vielen Rückmeldungen."
 msgstr "Dziękuję Cuiusquemodi za pomysł, test na 178 utworach i wiele uwag."
 
@@ -113,23 +113,23 @@ msgstr "Pliki"
 msgid "Dateiname ohne Endung, * steht für den Songnamen."
 msgstr "Nazwa pliku bez rozszerzenia, * oznacza nazwę utworu."
 
-#: packerform.pas:1262
+#: packerform.pas:1271
 msgid "Der Ordner %s existiert nicht mehr."
 msgstr "Folder %s już nie istnieje."
 
-#: packerform.pas:1257
+#: packerform.pas:1266
 msgid "Der Ordner von „%s“ fehlt oder existiert nicht."
 msgstr "Brak folderu dla „%s” albo folder nie istnieje."
 
-#: packerform.pas:527 packerform.pas:1870
+#: packerform.pas:527 packerform.pas:1881
 msgid "Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“."
 msgstr "Sposób nazywania jest rozpoznawany sam, np. „Song_drums”, „Song (Vocals)”, „Song (A)” lub „Song_1”."
 
-#: packerform.pas:1052
+#: packerform.pas:1061
 msgid "Die Datei %s konnte nicht angelegt werden."
 msgstr "Nie można utworzyć pliku %s."
 
-#: packerform.pas:1660
+#: packerform.pas:1671
 msgid "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?"
 msgstr "Pliki można od razu wczytać do Traktora. Otworzyć teraz folder?"
 
@@ -137,7 +137,7 @@ msgstr "Pliki można od razu wczytać do Traktora. Otworzyć teraz folder?"
 msgid "Eigene Muster"
 msgstr "Własne wzorce"
 
-#: packerform.pas:1019
+#: packerform.pas:1028
 msgid "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“."
 msgstr "Wykryto: eksport z DAW, %d folderów utworów „Wykonawca - Tytuł”."
 
@@ -161,19 +161,19 @@ msgstr "Kolor stemu w Traktorze (kliknij, aby zmienić)"
 msgid "Fehlende Stems still füllen"
 msgstr "Uzupełnij brakujące stemy ciszą"
 
-#: packerform.pas:1579
+#: packerform.pas:1588
 msgid "Fehler: Datei konnte nicht gespeichert werden"
 msgstr "Błąd: nie udało się zapisać pliku"
 
-#: packerform.pas:1573
+#: packerform.pas:1582
 msgid "Fehler: Ergebnis hat nicht 5 Spuren"
 msgstr "Błąd: wynik nie ma 5 ścieżek"
 
-#: packerform.pas:1567
+#: packerform.pas:1576
 msgid "Fehler: Stem-Block"
 msgstr "Błąd: blok stem"
 
-#: packerform.pas:1554
+#: packerform.pas:1563
 msgid "Fehler: ffmpeg Code %d (siehe Log)"
 msgstr "Błąd: ffmpeg kod %d (zobacz log)"
 
@@ -185,7 +185,7 @@ msgstr "Gdy brakuje stemu, zamiast pomijać utwór wstawiana jest cicha ścieżk
 msgid "Format:"
 msgstr "Format:"
 
-#: packerform.pas:2004
+#: packerform.pas:2015
 msgid "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL)."
 msgstr "Wolny na licencji MIT. Zawiera ffmpeg (LGPL)."
 
@@ -205,7 +205,7 @@ msgstr "Jeśli plik master nie ma okładki, użyty zostanie cover.jpg, folder.jp
 msgid "Hilfe (F1)"
 msgstr "Pomoc (F1)"
 
-#: packerform.pas:1251
+#: packerform.pas:1260
 msgid "Im Muster von „%s“ fehlt der Stern * für den Songnamen."
 msgstr "We wzorcu dla „%s” brakuje gwiazdki * oznaczającej nazwę utworu."
 
@@ -213,11 +213,15 @@ msgstr "We wzorcu dla „%s” brakuje gwiazdki * oznaczającej nazwę utworu."
 msgid "Info"
 msgstr "Informacje"
 
-#: packerform.pas:663 packerform.pas:2019 udankfenster.pas:129
+#: packerform.pas:1672
+msgid "Ja"
+msgstr "Tak"
+
+#: packerform.pas:663 packerform.pas:2030 udankfenster.pas:129
 msgid "Kaffee spendieren"
 msgstr "Postaw kawę"
 
-#: packerform.pas:1392
+#: packerform.pas:1401
 msgid "Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname)."
 msgstr "Nie znaleziono utworów. Sprawdź foldery i wzorce (gwiazdka * = nazwa utworu)."
 
@@ -229,11 +233,11 @@ msgstr "Nie znaleziono znanego sposobu nazywania. Ustaw foldery i wzorce samodzi
 msgid "Log anzeigen"
 msgstr "Pokaż log"
 
-#: packerform.pas:1441
+#: packerform.pas:1450
 msgid "Längen prüfen"
 msgstr "Sprawdzanie długości"
 
-#: packerform.pas:1657
+#: packerform.pas:1666
 msgid "Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst."
 msgstr "Ostrzeżenie o długości dla utworów: %d. Jedna ścieżka jest krótsza lub dłuższa od reszty (zobacz listę). Odsłuchaj w Traktorze, czy wszystko się zgadza."
 
@@ -261,6 +265,10 @@ msgstr "Nazwa stemu, tak jak pokazuje ją Traktor"
 msgid "Namensmuster (* = Songname)"
 msgstr "Wzorzec nazwy (* = nazwa utworu)"
 
+#: packerform.pas:1672
+msgid "Nein"
+msgstr "Nie"
+
 #: udankfenster.pas:136
 msgid "Nicht mehr fragen"
 msgstr "Nie pytaj więcej"
@@ -285,7 +293,7 @@ msgstr "Przeciągnij tutaj folder ze ścieżkami"
 msgid "Ordner mit den Spuren hineinziehen oder „Ordner wählen …“ klicken."
 msgstr "Przeciągnij folder ze ścieżkami albo kliknij „Wybierz folder …”."
 
-#: packerform.pas:1883
+#: packerform.pas:1894
 msgid "Ordner mit den Spuren wählen"
 msgstr "Wybierz folder ze ścieżkami"
 
@@ -301,7 +309,7 @@ msgstr "Ustaw foldery i wzorce, a potem „Szukaj utworów”."
 msgid "Ordner und Muster selbst einstellen"
 msgstr "Ustaw foldery i wzorce ręcznie"
 
-#: packerform.pas:433 packerform.pas:1908
+#: packerform.pas:433 packerform.pas:1919
 msgid "Ordner wählen"
 msgstr "Wybierz folder"
 
@@ -309,11 +317,11 @@ msgstr "Wybierz folder"
 msgid "Ordner wählen …"
 msgstr "Wybierz folder …"
 
-#: packerform.pas:1544
+#: packerform.pas:1553
 msgid "Packe %s"
 msgstr "Pakowanie %s"
 
-#: packerform.pas:2000
+#: packerform.pas:2011
 msgid "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien."
 msgstr "Pakuje gotowe ścieżki (master i 4 stemy) do plików stem Traktora, bez rozdzielania przez AI."
 
@@ -321,7 +329,7 @@ msgstr "Pakuje gotowe ścieżki (master i 4 stemy) do plików stem Traktora, bez
 msgid "Song"
 msgstr "Utwór"
 
-#: packerform.pas:1634
+#: packerform.pas:1643
 msgid "Song %d von %d: %s"
 msgstr "Utwór %d z %d: %s"
 
@@ -357,7 +365,7 @@ msgstr "Nazwa stemu"
 msgid "StemPacker bleibt gratis, ohne Abo und ohne Werbung. Ich entwickle es in meiner Freizeit, mit viel Zeit und Herzblut."
 msgstr "StemPacker pozostaje darmowy, bez abonamentu i bez reklam. Rozwijam go w wolnym czasie, wkładając w to dużo czasu i serca."
 
-#: packerform.pas:1512
+#: packerform.pas:1521
 msgid "Tags lesen"
 msgstr "Odczyt tagów"
 
@@ -397,35 +405,35 @@ msgstr "Cel"
 msgid "Ziel:"
 msgstr "Cel:"
 
-#: packerform.pas:1548
+#: packerform.pas:1557
 msgid "abgebrochen"
 msgstr "anulowano"
 
-#: packerform.pas:1379
+#: packerform.pas:1388
 msgid "bereit"
 msgstr "gotowe"
 
-#: packerform.pas:1377
+#: packerform.pas:1386
 msgid "bereit, still gefüllt: "
 msgstr "gotowe, uzupełnione ciszą: "
 
-#: packerform.pas:1453
+#: packerform.pas:1462
 msgid "der Master"
 msgstr "master"
 
-#: packerform.pas:1453
+#: packerform.pas:1462
 msgid "die längste Spur"
 msgstr "najdłuższa ścieżka"
 
-#: packerform.pas:1371
+#: packerform.pas:1380
 msgid "fehlt: "
 msgstr "brakuje: "
 
-#: packerform.pas:1589
+#: packerform.pas:1598
 msgid "fertig"
 msgstr "gotowe"
 
-#: packerform.pas:1585
+#: packerform.pas:1594
 msgid "fertig, Achtung: "
 msgstr "gotowe, uwaga: "
 
@@ -437,11 +445,11 @@ msgstr "pakowanie gotowych ścieżek do plików stem"
 msgid "ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt."
 msgstr "Nie znaleziono ffmpeg.exe - program zapyta o niego przy pierwszym użyciu."
 
-#: packerform.pas:1743
+#: packerform.pas:1754
 msgid "ffmpeg.exe wurde nicht gefunden."
 msgstr "Nie znaleziono ffmpeg.exe."
 
-#: packerform.pas:1373
+#: packerform.pas:1382
 msgid "gibt es schon, wird übersprungen"
 msgstr "już istnieje, zostanie pominięty"
 
@@ -461,11 +469,11 @@ msgstr "puste = jak stem %d"
 msgid "neben die Master-Datei"
 msgstr "obok pliku master"
 
-#: packerform.pas:1542
+#: packerform.pas:1551
 msgid "wird gepackt ..."
 msgstr "pakowanie ..."
 
-#: packerform.pas:1338
+#: packerform.pas:1347
 msgid "ähnlich: „%s“"
 msgstr "podobny: „%s”"
 

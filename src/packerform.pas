@@ -982,7 +982,16 @@ begin
   FDawRoot := Folder;
   Screen.Cursor := crHourGlass;
   try
-    FindDaw(Songs, True);
+    try
+      FindDaw(Songs, True);
+    except
+      on E: Exception do
+      begin
+        { Fehler bei der DAW-Suche: wie bisher "keine Benennung gefunden" }
+        Log('DAW-Erkennung: ' + E.Message);
+        FreeSongs(Songs);
+      end;
+    end;
   finally
     Screen.Cursor := crDefault;
   end;
@@ -1655,10 +1664,12 @@ begin
   Why := '';
   if FWarned > 0 then
     Why := LineEnding + LineEnding + Format(_('Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst.'), [FWarned]);
-  if MessageDlg(APP_TITLE, Format(_('%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.'),
+  { QuestionDlg statt MessageDlg: Knöpfe in der eingestellten Sprache
+    (MessageDlg zeigte auf Deutsch „Yes/No“) }
+  if QuestionDlg(APP_TITLE, Format(_('%d Stem-Dateien erstellt, %d Fehler, %d übersprungen.'),
        [Done, Failed, Skipped]) + Why + LineEnding + LineEnding +
        _('Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?'),
-       mtInformation, [mbYes, mbNo], 0) = mrYes then
+       mtInformation, [mrYes, _('Ja'), mrNo, _('Nein')], 0) = mrYes then
     if LastOut <> '' then OpenDocument(ExtractFilePath(LastOut));
   { Dankfenster einmal pro neuer Version (uDankFenster), nur nach einem Lauf
     ohne Fehler. Nicht als AddOn in StemMaker: dort kommt schon das Fenster

@@ -15,6 +15,10 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 - **Künstler und Titel aus dem Ordnernamen:** Aus `Künstler - Titel` werden die Tags Künstler und Titel; die Datei heisst `Künstler - Titel.stem.mp4`.
 - **Mehr als vier Spuren:** Drums, Bass und Vocals werden eigene Stems, alles andere (Guitar, Piano, Keys, Synth, FX …) wird ohne Pegeländerung zu „Other“ gemischt. Mehrere Drum-Spuren (Kick, Snare, Hats …) ergeben zusammen „Drums“. Ohne Master-Datei wird der Master aus allen Spuren gemischt, fehlt ein Stem (z. B. bei einem Instrumental), bleibt seine Spur still. Spurnummern wie `01 Kick` und ein vorangestellter Projektname stören nicht; Klick- und Metronom-Spuren werden weggelassen.
 - **Spurnamen einstellbar:** Mit dem Knopf **Spurnamen …** lassen sich eigene Wörter je Stem ergänzen (Datei `StemPacker-DAW.ini`), z. B. für die Spurnamen der eigenen DAW.
+- **Vorsichtig bei Sonderfällen:** Instrumental-, Acapella- und Karaoke-Dateien neben den Einzelspuren werden nicht doppelt eingemischt; Ordner mit anderen Fassungen (Remix, Radio Edit, Extended …) oder links/rechts geteilten Spuren (`Kick L` + `Kick R`) werden nicht automatisch gepackt. Deutsche Spurnamen (Schlagzeug, Gitarre, Klavier, Gesang, Chor …) werden erkannt, „(Stems)“ am Ende des Ordnernamens gehört nicht zum Titel.
+
+### Behoben
+- Die Frage „Ordner jetzt öffnen?“ am Ende zeigt die Knöpfe jetzt in der eingestellten Sprache (vorher auf Deutsch „Yes/No“).
 
 ### Unverändert
 - Alles, was bisher erkannt wurde (`Song_drums`, `Song (A)`, `Song_1` …), und „Ordner und Muster selbst einstellen“ funktionieren genau wie in 0.4. Die DAW-Erkennung springt nur ein, wenn sonst nichts gefunden wird.

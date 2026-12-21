@@ -5,27 +5,27 @@ msgstr ""
 "X-Source-Language: de\n"
 "Project-Id-Version: Elospeed StemPacker\n"
 
-#: packerform.pas:1394
+#: packerform.pas:1403
 msgid "%d Songs gefunden, %d bereit zum Packen."
 msgstr "%d nummers gevonden, %d klaar om te verpakken."
 
-#: packerform.pas:1658
+#: packerform.pas:1669
 msgid "%d Stem-Dateien erstellt, %d Fehler, %d übersprungen."
 msgstr "%d stem-bestanden gemaakt, %d fouten, %d overgeslagen."
 
-#: packerform.pas:1648
+#: packerform.pas:1657
 msgid "%d fertig, %d Fehler, %d übersprungen."
 msgstr "%d klaar, %d fouten, %d overgeslagen."
 
-#: packerform.pas:1460
+#: packerform.pas:1469
 msgid "%s ist %s s kürzer als %s"
 msgstr "%s is %s s korter dan %s"
 
-#: packerform.pas:1463
+#: packerform.pas:1472
 msgid "%s ist %s s länger als %s"
 msgstr "%s is %s s langer dan %s"
 
-#: packerform.pas:1336
+#: packerform.pas:1345
 msgid "%s „%s“"
 msgstr "%s ‘%s’"
 
@@ -69,7 +69,7 @@ msgstr "Ook in submappen zoeken. De submappen moeten in alle mappen dezelfde naa
 msgid "Ausgabeordner (Unterordner werden übernommen)"
 msgstr "Uitvoermap (submappen blijven behouden)"
 
-#: packerform.pas:1925
+#: packerform.pas:1936
 msgid "Ausgabeordner wählen"
 msgstr "Uitvoermap kiezen"
 
@@ -77,15 +77,15 @@ msgstr "Uitvoermap kiezen"
 msgid "Beispiel: „* (A)“ findet „Hello (A).wav“, der Song heisst dann „Hello“."
 msgstr "Voorbeeld: ‘* (A)’ vindt ‘Hello (A).wav’, het nummer heet dan ‘Hello’."
 
-#: packerform.pas:1264
+#: packerform.pas:1273
 msgid "Bitte einen Ausgabeordner angeben (oder „neben die Master-Datei“ wählen)."
 msgstr "Geef een uitvoermap op (of kies ‘naast het masterbestand’)."
 
-#: packerform.pas:1744
+#: packerform.pas:1755
 msgid "Bitte im nächsten Fenster die ffmpeg.exe auswählen (z. B. aus StemMaker\\tools\\)."
 msgstr "Kies in het volgende venster ffmpeg.exe (bijv. uit StemMaker\\tools\\)."
 
-#: packerform.pas:1975 packerform.pas:2069
+#: packerform.pas:1986 packerform.pas:2080
 msgid "Breche ab ..."
 msgstr "Bezig met annuleren ..."
 
@@ -97,7 +97,7 @@ msgstr "Hoes uit de map als het bestand er geen heeft"
 msgid "DAW-Export: „Song“ + „Song_drums“ … „_vocals“"
 msgstr "DAW-export: ‘Song’ + ‘Song_drums’ … ‘_vocals’"
 
-#: packerform.pas:2002
+#: packerform.pas:2013
 msgid "Danke an Cuiusquemodi für die Idee, den Test mit 178 Songs und die vielen Rückmeldungen."
 msgstr "Dank aan Cuiusquemodi voor het idee, de test met 178 nummers en de vele reacties."
 
@@ -113,23 +113,23 @@ msgstr "Bestanden"
 msgid "Dateiname ohne Endung, * steht für den Songnamen."
 msgstr "Bestandsnaam zonder extensie, * staat voor de naam van het nummer."
 
-#: packerform.pas:1262
+#: packerform.pas:1271
 msgid "Der Ordner %s existiert nicht mehr."
 msgstr "De map %s bestaat niet meer."
 
-#: packerform.pas:1257
+#: packerform.pas:1266
 msgid "Der Ordner von „%s“ fehlt oder existiert nicht."
 msgstr "De map van ‘%s’ ontbreekt of bestaat niet."
 
-#: packerform.pas:527 packerform.pas:1870
+#: packerform.pas:527 packerform.pas:1881
 msgid "Die Benennung wird erkannt, z. B. „Song_drums“, „Song (Vocals)“, „Song (A)“ oder „Song_1“."
 msgstr "De naamgeving wordt herkend, bijv. ‘Song_drums’, ‘Song (Vocals)’, ‘Song (A)’ of ‘Song_1’."
 
-#: packerform.pas:1052
+#: packerform.pas:1061
 msgid "Die Datei %s konnte nicht angelegt werden."
 msgstr "Het bestand %s kon niet worden aangemaakt."
 
-#: packerform.pas:1660
+#: packerform.pas:1671
 msgid "Die Dateien lassen sich direkt in Traktor laden. Ordner jetzt öffnen?"
 msgstr "De bestanden kun je direct in Traktor laden. Map nu openen?"
 
@@ -137,7 +137,7 @@ msgstr "De bestanden kun je direct in Traktor laden. Map nu openen?"
 msgid "Eigene Muster"
 msgstr "Eigen patronen"
 
-#: packerform.pas:1019
+#: packerform.pas:1028
 msgid "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“."
 msgstr "Herkend: DAW-export, %d nummermappen „Artiest - Titel”."
 
@@ -161,19 +161,19 @@ msgstr "Kleur van de stem in Traktor (klik om te wijzigen)"
 msgid "Fehlende Stems still füllen"
 msgstr "Ontbrekende stems met stilte vullen"
 
-#: packerform.pas:1579
+#: packerform.pas:1588
 msgid "Fehler: Datei konnte nicht gespeichert werden"
 msgstr "Fout: bestand kon niet worden opgeslagen"
 
-#: packerform.pas:1573
+#: packerform.pas:1582
 msgid "Fehler: Ergebnis hat nicht 5 Spuren"
 msgstr "Fout: resultaat heeft geen 5 sporen"
 
-#: packerform.pas:1567
+#: packerform.pas:1576
 msgid "Fehler: Stem-Block"
 msgstr "Fout: stem-blok"
 
-#: packerform.pas:1554
+#: packerform.pas:1563
 msgid "Fehler: ffmpeg Code %d (siehe Log)"
 msgstr "Fout: ffmpeg code %d (zie log)"
 
@@ -185,7 +185,7 @@ msgstr "Ontbreekt er een stem, dan wordt een stil spoor gebruikt in plaats van h
 msgid "Format:"
 msgstr "Formaat:"
 
-#: packerform.pas:2004
+#: packerform.pas:2015
 msgid "Frei unter der MIT-Lizenz. Enthält ffmpeg (LGPL)."
 msgstr "Vrij onder de MIT-licentie. Bevat ffmpeg (LGPL)."
 
@@ -205,7 +205,7 @@ msgstr "Heeft het masterbestand geen hoes, dan wordt cover.jpg, folder.jpg, fron
 msgid "Hilfe (F1)"
 msgstr "Help (F1)"
 
-#: packerform.pas:1251
+#: packerform.pas:1260
 msgid "Im Muster von „%s“ fehlt der Stern * für den Songnamen."
 msgstr "In het patroon van ‘%s’ ontbreekt de ster * voor de naam van het nummer."
 
@@ -213,11 +213,15 @@ msgstr "In het patroon van ‘%s’ ontbreekt de ster * voor de naam van het num
 msgid "Info"
 msgstr "Info"
 
-#: packerform.pas:663 packerform.pas:2019 udankfenster.pas:129
+#: packerform.pas:1672
+msgid "Ja"
+msgstr "Ja"
+
+#: packerform.pas:663 packerform.pas:2030 udankfenster.pas:129
 msgid "Kaffee spendieren"
 msgstr "Trakteer op koffie"
 
-#: packerform.pas:1392
+#: packerform.pas:1401
 msgid "Keine Songs gefunden. Ordner und Muster prüfen (Stern * = Songname)."
 msgstr "Geen nummers gevonden. Controleer mappen en patronen (ster * = naam van het nummer)."
 
@@ -229,11 +233,11 @@ msgstr "Geen bekende naamgeving gevonden. Stel mappen en patronen zelf in."
 msgid "Log anzeigen"
 msgstr "Log tonen"
 
-#: packerform.pas:1441
+#: packerform.pas:1450
 msgid "Längen prüfen"
 msgstr "Lengtes controleren"
 
-#: packerform.pas:1657
+#: packerform.pas:1666
 msgid "Längen-Warnung bei %d Song(s): eine Spur ist kürzer oder länger als der Rest (siehe Liste). Bitte in Traktor anhören, ob alles zusammenpasst."
 msgstr "Lengtewaarschuwing bij %d nummer(s): een spoor is korter of langer dan de rest (zie lijst). Luister in Traktor of alles gelijk loopt."
 
@@ -261,6 +265,10 @@ msgstr "Naam van de stem, zoals Traktor hem toont"
 msgid "Namensmuster (* = Songname)"
 msgstr "Naampatroon (* = naam van het nummer)"
 
+#: packerform.pas:1672
+msgid "Nein"
+msgstr "Nee"
+
 #: udankfenster.pas:136
 msgid "Nicht mehr fragen"
 msgstr "Niet meer vragen"
@@ -285,7 +293,7 @@ msgstr "Sleep de map met je sporen hierheen"
 msgid "Ordner mit den Spuren hineinziehen oder „Ordner wählen …“ klicken."
 msgstr "Sleep de map met je sporen hierheen of klik op ‘Map kiezen …’."
 
-#: packerform.pas:1883
+#: packerform.pas:1894
 msgid "Ordner mit den Spuren wählen"
 msgstr "Map met je sporen kiezen"
 
@@ -301,7 +309,7 @@ msgstr "Stel mappen en patronen in en kies dan ‘Nummers zoeken’."
 msgid "Ordner und Muster selbst einstellen"
 msgstr "Mappen en patronen zelf instellen"
 
-#: packerform.pas:433 packerform.pas:1908
+#: packerform.pas:433 packerform.pas:1919
 msgid "Ordner wählen"
 msgstr "Map kiezen"
 
@@ -309,11 +317,11 @@ msgstr "Map kiezen"
 msgid "Ordner wählen …"
 msgstr "Map kiezen …"
 
-#: packerform.pas:1544
+#: packerform.pas:1553
 msgid "Packe %s"
 msgstr "Bezig met %s"
 
-#: packerform.pas:2000
+#: packerform.pas:2011
 msgid "Packt fertige Einzelspuren (Master und 4 Stems) ohne KI-Trennung zu Traktor-Stem-Dateien."
 msgstr "Verpakt kant-en-klare losse sporen (master en 4 stems) zonder AI-scheiding tot Traktor-stembestanden."
 
@@ -321,7 +329,7 @@ msgstr "Verpakt kant-en-klare losse sporen (master en 4 stems) zonder AI-scheidi
 msgid "Song"
 msgstr "Nummer"
 
-#: packerform.pas:1634
+#: packerform.pas:1643
 msgid "Song %d von %d: %s"
 msgstr "Nummer %d van %d: %s"
 
@@ -357,7 +365,7 @@ msgstr "Stemnaam"
 msgid "StemPacker bleibt gratis, ohne Abo und ohne Werbung. Ich entwickle es in meiner Freizeit, mit viel Zeit und Herzblut."
 msgstr "StemPacker blijft gratis, zonder abonnement en zonder reclame. Ik ontwikkel het in mijn vrije tijd, met veel tijd en liefde."
 
-#: packerform.pas:1512
+#: packerform.pas:1521
 msgid "Tags lesen"
 msgstr "Tags lezen"
 
@@ -397,35 +405,35 @@ msgstr "Doel"
 msgid "Ziel:"
 msgstr "Doel:"
 
-#: packerform.pas:1548
+#: packerform.pas:1557
 msgid "abgebrochen"
 msgstr "geannuleerd"
 
-#: packerform.pas:1379
+#: packerform.pas:1388
 msgid "bereit"
 msgstr "klaar"
 
-#: packerform.pas:1377
+#: packerform.pas:1386
 msgid "bereit, still gefüllt: "
 msgstr "klaar, met stilte gevuld: "
 
-#: packerform.pas:1453
+#: packerform.pas:1462
 msgid "der Master"
 msgstr "de master"
 
-#: packerform.pas:1453
+#: packerform.pas:1462
 msgid "die längste Spur"
 msgstr "het langste spoor"
 
-#: packerform.pas:1371
+#: packerform.pas:1380
 msgid "fehlt: "
 msgstr "ontbreekt: "
 
-#: packerform.pas:1589
+#: packerform.pas:1598
 msgid "fertig"
 msgstr "klaar"
 
-#: packerform.pas:1585
+#: packerform.pas:1594
 msgid "fertig, Achtung: "
 msgstr "klaar, let op: "
 
@@ -437,11 +445,11 @@ msgstr "kant-en-klare sporen tot stem-bestanden verpakken"
 msgid "ffmpeg.exe nicht gefunden - wird beim ersten Gebrauch abgefragt."
 msgstr "ffmpeg.exe niet gevonden - wordt bij het eerste gebruik gevraagd."
 
-#: packerform.pas:1743
+#: packerform.pas:1754
 msgid "ffmpeg.exe wurde nicht gefunden."
 msgstr "ffmpeg.exe is niet gevonden."
 
-#: packerform.pas:1373
+#: packerform.pas:1382
 msgid "gibt es schon, wird übersprungen"
 msgstr "bestaat al, wordt overgeslagen"
 
@@ -461,11 +469,11 @@ msgstr "leeg = zoals stem %d"
 msgid "neben die Master-Datei"
 msgstr "naast het masterbestand"
 
-#: packerform.pas:1542
+#: packerform.pas:1551
 msgid "wird gepackt ..."
 msgstr "bezig met verpakken ..."
 
-#: packerform.pas:1338
+#: packerform.pas:1347
 msgid "ähnlich: „%s“"
 msgstr "lijkt op: ‘%s’"
 

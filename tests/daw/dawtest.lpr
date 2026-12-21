@@ -100,6 +100,10 @@ const
   B11: array[0..5] of string = ('Original Mix', 'Instrumental', 'Acapella', 'Extended Mix', 'Club Mix', 'Radio Edit');
   B12: array[0..3] of string = ('Kick 1', 'Kick 2', 'Bass 1', 'Pad 1');
   B13: array[0..5] of string = ('Kick In', 'Snare Top', 'OH L', 'Bass DI', 'Vox', 'Vox Dbl');
+  B15: array[0..3] of string = ('Deep Bass', 'Deep Bass Drums', 'Deep Bass Bass', 'Deep Bass Vocals');
+  B16: array[0..3] of string = ('Kick L', 'Kick R', 'Bass', 'Vox');
+  B17: array[0..5] of string = ('Drums', 'Bass', 'Other', 'Vocals', 'Instrumental', 'Acapella');
+  B19: array[0..3] of string = ('Schlagzeug', 'Bass', 'Gitarre', 'Gesang');
   { for-in über ein Array-Literal nähme die Länge des ersten Texts als
     Kurzstring-Länge, darum feste Konstanten }
 var
@@ -122,6 +126,10 @@ begin
     Check((A = 'Künstler') and (T = 'Titel'), 'Split 4 Gedankenstrich');
     SplitArtistTitle('AC-DC - Back', A, T);
     Check((A = 'AC-DC') and (T = 'Back'), 'Split 5 Bindestrich im Namen');
+    SplitArtistTitle('Künstler — Titel (Stems)', A, T);
+    Check((A = 'Künstler') and (T = 'Titel'), 'Split 6 langer Strich + (Stems)');
+    SplitArtistTitle('A'#$C2#$A0'- B [stems]', A, T);
+    Check((A = 'A') and (T = 'B'), 'Split 7 NBSP + [stems]');
 
     { --- Zuordnung einzelner Namen --- }
     { Bitwig 6.2 Stems und Trennung }
@@ -137,13 +145,26 @@ begin
     C('Synth Bass', 2); C('Drum Mix', 1); C('Mix', 0); C('Full Mix', 0);
     C('Backing Vocals', 4); C('Choir', 4); C('BVs', 4); C('Click', -1);
     C('Metronome', -1); C('Drums Returns', 1); C('Vox (Dbl)', 4);
-    C('Acoustic Guitar', 3); C('Gesang', -2); C('Something', -2);
+    C('Acoustic Guitar', 3); C('Gesang', 4); C('Something', -2);
     C('Electric Bass', 2); C('Bass Drum', 1); C('Drum Bus', 1);
     C('VOCALS', 4); C('vocals.final', 4);
     { Zusätze am Ende, schwache Master-Wörter }
     C('Kick In', 1); C('Snare Top', 1); C('OH L', 1); C('Bass DI', 2); C('Vox Dbl', 4);
-    C('Drums (L)', 1); C('Love Song', -2); C('Original Mix', -2); C('Main', 0);
+    C('Drums (L)', 1); C('Love Song', -2); C('Original Mix', -4); C('Main', 0);
     C('Stereo Mix', 0); C('Lead Me', 3);
+    { Summen, Fassungen, Ignorieren überall, deutsche Namen, schwache Wörter }
+    C('Instrumental', -3); C('Acapella', -3); C('A Cappella', -3); C('Karaoke', -3);
+    C('Remix', -4); C('Radio Edit', -4); C('Extended', -4);
+    C('Count In', -1); C('Guide Vocal', -1); C('Click 2', -1);
+    C('Bass Synth', 2); C('Vocal FX', 4); C('Drum FX', 1); C('Synths', 3); C('SFX', 3);
+    C('Schlagzeug', 1); C('Gitarre', 3); C('Klavier', 3); C('Streicher', 3);
+    C('Chor', 4); C('Bläser', 3); C('Flügel', 3); C('Drum Machine', 1); C('Polysynth', 3);
+    C('Kontrabass', 2); C('Inst 1', -2);
+    Check(DawNormalize('Lead'#$C2#$A0'Vocal') = 'lead vocal', 'Normalize NBSP');
+    Check(DawNormalize('Kick'#$E2#$80#$90'1') = 'kick 1', 'Normalize U+2010');
+    Check(DawNormalize('„Vox“') = 'vox', 'Normalize Anführungszeichen');
+    Check(Cfg.IsTrackName('drums') and Cfg.IsTrackName('bass guitar 2') and
+          not Cfg.IsTrackName('deep bass') and not Cfg.IsTrackName('synth wave'), 'IsTrackName');
 
     { --- Song-Ordner --- }
     Root := IncludeTrailingPathDelimiter(GetTempDir) + 'stempacker-dawtest' + PathDelim;
@@ -202,6 +223,27 @@ begin
     { 13: Mehrspur-Namen mit Zusätzen }
     for i := 0 to 5 do Touch('b13/A - B/' + B13[i] + '.wav');
     Expect('b13', 'A - B|A|B|0:|1:Kick In.wav+OH L.wav+Snare Top.wav|2:Bass DI.wav|3:|4:Vox Dbl.wav+Vox.wav');
+
+    { 15: Projektname "Deep Bass" bleibt Projektname -> Master }
+    for i := 0 to 3 do Touch('b15/Neu/' + B15[i] + '.wav');
+    Expect('b15', 'Neu||Neu|0:Deep Bass.wav|1:Deep Bass Drums.wav|2:Deep Bass Bass.wav|3:|4:Deep Bass Vocals.wav');
+    { 16: links/rechts geteilte Spur -> Ordner nicht automatisch }
+    for i := 0 to 3 do Touch('b16/A - B/' + B16[i] + '.wav');
+    Expect('b16', '');
+    { 17: Stems plus Instrumental und Acapella -> Summen nicht verwenden }
+    for i := 0 to 5 do Touch('b17/A - B/' + B17[i] + '.wav');
+    Expect('b17', 'A - B|A|B|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:Vocals.wav');
+    { 18: Stems plus andere Fassung -> Promo-Ordner, kein Song }
+    for i := 0 to 3 do Touch('b18/A - B/' + B3[i mod 3] + '.wav');
+    Touch('b18/A - B/Vocals.wav'); Touch('b18/A - B/Radio Edit.wav');
+    Expect('b18', '');
+    { 19: ohne Trenner und Master: drei Stems reichen nicht, vier deutsche schon }
+    for i := 0 to 2 do Touch('b19/Drei/' + B3[i] + '.wav');
+    for i := 0 to 3 do Touch('b19/Vier/' + B19[i] + '.wav');
+    Expect('b19', 'Vier||Vier|0:|1:Schlagzeug.wav|2:Bass.wav|3:Gitarre.wav|4:Gesang.wav');
+    { 20: "(Stems)" im Ordnernamen gehört nicht zum Titel }
+    for i := 0 to 2 do Touch('b20/A - B (Stems)/' + B3[i] + '.wav');
+    Expect('b20', 'A - B (Stems)|A|B|0:|1:Drums.wav|2:Bass.wav|3:Other.wav|4:');
 
     { --- Datei aus StemPacker-DAW.ini --- }
     with TStringList.Create do

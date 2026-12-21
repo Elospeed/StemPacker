@@ -114,5 +114,7 @@
  "Die Datei %s konnte nicht angelegt werden.": "ファイル %s を作成できませんでした。",
  "Spurnamen …": "トラック名 …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "どのトラック名が Drums、Bass、Other、Vocals に入るか。お使いの DAW の名前を追加して、フォルダーをもう一度ドラッグしてください。",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "検出: DAW エクスポート、曲フォルダー %d 個 (「アーティスト - タイトル」)。"
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "検出: DAW エクスポート、曲フォルダー %d 個 (「アーティスト - タイトル」)。",
+ "Ja": "はい",
+ "Nein": "いいえ"
 }

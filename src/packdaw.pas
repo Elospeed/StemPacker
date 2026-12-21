@@ -35,7 +35,22 @@
        Datei zählt (verlustfrei vor verlustbehaftet), sonst wäre der Stem
        doppelt so laut.
     6. Songname = Ordnername; "Künstler - Titel" wird beim ersten " - "
-       in Künstler und Titel geteilt (für die Tags).
+       (oder " – ", " — ") in Künstler und Titel geteilt (für die Tags),
+       ein "(Stems)" am Ende gehört nicht zum Titel.
+    7. Sonderfälle, damit nichts Falsches gepackt wird:
+       - Instrumental, Acapella, Karaoke sind Summen mehrerer Stems: sie
+         werden neben Einzelspuren nicht verwendet (DAW_SUM).
+       - Remix, Radio Edit, Extended ... sind andere Fassungen: ein Ordner
+         mit solchen Dateien ist ein Promo-Ordner, kein Song (DAW_VERSION).
+       - Klick, Count In, Guide ... werden überall im Namen erkannt und
+         nie verwendet (DAW_IGNORE).
+       - Links/rechts geteilte Spuren ("Kick L" + "Kick R") ergäben Mono:
+         der Ordner wird übersprungen und im Protokoll genannt.
+       - Ordner ohne "Künstler - Titel" und ohne Master brauchen alle vier
+         Stems (sonst wäre ein Sample-Ordner ein Song).
+       - Der gemeinsame Anfang aller Dateien ist nur dann kein Projektname,
+         wenn er selbst genau ein Spurname ist ("Drums" neben "Drums 2");
+         "Deep Bass" bleibt Projektname und die Datei "Deep Bass" Master.
 
   Einstellbar (für weitere DAWs)
     Die Datei StemPacker-DAW.ini (neben StemPacker.ini) ergänzt die
@@ -53,7 +68,10 @@
   Keine Oberfläche, darum auch ohne Windows testbar (tests/daw).
 
   Versionen:
-    0.5  (21.12.2026)  Erste Version
+    0.5  (21.12.2026)  Erste Version; nach zweiter Prüfung: Summen,
+                       Fassungen, Ignorieren überall, L/R-Paare, deutsche
+                       Spurnamen, schwache Synth/FX-Wörter, Trennzeichen
+                       NBSP und U+2010..U+201F
   ============================================================================ }
 unit packdaw;
 
@@ -67,6 +85,8 @@ uses
 const
   DAW_IGNORE  = -1;        // Datei wird nicht verwendet (Klick, Metronom ...)
   DAW_UNKNOWN = -2;        // kein Wort erkannt
+  DAW_SUM     = -3;        // Summe mehrerer Stems (Instrumental, Acapella, Karaoke)
+  DAW_VERSION = -4;        // andere Fassung des Songs (Remix, Edit, Radio, Dub ...)
   DAW_INI     = 'StemPacker-DAW.ini';
 
 type
@@ -76,6 +96,8 @@ type
   private
     FWords  : array[0..ROLE_COUNT - 1] of TStringList;  // pro Rolle, Wörter normalisiert
     FIgnore : TStringList;                             // ignorierte Wörter
+    FSum    : TStringList;                             // Summen-Wörter (Instrumental ...)
+    FVersion: TStringList;                             // Fassungs-Wörter (Remix, Edit ...)
     procedure AddWords(List: TStringList; const CSV: string; UserWords: Boolean);
     procedure RemoveEverywhere(const W: string; Keep: TStringList);
   public
@@ -84,7 +106,8 @@ type
     destructor Destroy; override;
     { Ergänzungen aus StemPacker-DAW.ini laden (fehlt sie: nichts tun) }
     procedure LoadFromFile(const FileName: string);
-    { Datei einem Stem zuordnen: 0..4, DAW_IGNORE oder DAW_UNKNOWN.
+    { Datei einem Stem zuordnen: 0..4, DAW_IGNORE, DAW_SUM, DAW_VERSION
+      oder DAW_UNKNOWN.
       Prefix = gemeinsamer Anfang (normalisiert) aller Dateien im Ordner,
       Folder = normalisierter Ordnername. }
     function Classify(const BaseName, Prefix, Folder: string): Integer;
@@ -92,6 +115,10 @@ type
       "01 Kick 2") und nicht mitten drin ("Drum Solo", "Bass Lover").
       Nur solche Treffer machen einen Ordner zum Song-Ordner. }
     function ClassifyEx(const BaseName, Prefix, Folder: string; out AtEnd: Boolean): Integer;
+    { Ist der (normalisierte) Text genau ein Spurname aus einer Liste,
+      höchstens mit Nummern/Zusätzen am Ende? "drums", "bass guitar 2" ja,
+      "deep bass" nein. }
+    function IsTrackName(const N: string): Boolean;
   end;
 
 { Text normalisieren: klein, alles ausser Buchstaben/Ziffern -> ein
@@ -124,25 +151,28 @@ const
     'rim, rimshot, hihat, hihats, hi hat, hi hats, hh, hat, hats, ride, crash, ' +
     'cymbal, cymbals, overhead, overheads, oh, tom, toms, shaker, shakers, ' +
     'tamb, tambourine, conga, congas, bongo, bongos, beat, beats, breakbeat, ' +
-    'drum loop, drum bus, drum buss';
+    'drum loop, drum bus, drum buss, drum machine, drummachine, ' +
+    'schlagzeug, trommel, trommeln, becken, perkussion';
   DEF_BASS =
     'bass, basses, bassline, bass line, sub, subs, sub bass, subbass, 808, ' +
     '808s, bass guitar, electric bass, upright bass, double bass, synth bass, ' +
-    'reese, bass bus, bass buss';
+    'reese, bass bus, bass buss, kontrabass, e bass';
   DEF_OTHER =
-    'other, others, instruments, instrument, instrumental, music, melody, ' +
+    'other, others, instruments, instrument, music, melody, ' +
     'melodies, guitar, guitars, gtr, acoustic, electric guitar, ' +
     'acoustic guitar, piano, pianos, keys, keyboard, keyboards, rhodes, ' +
-    'organ, synth, synths, lead, leads, pad, pads, arp, arps, chord, chords, ' +
-    'strings, string, brass, horn, horns, woodwind, woodwinds, winds, fx, ' +
-    'sfx, effects, atmo, atmos, ambience, pluck, plucks, bell, bells, ' +
-    'mallets, harmonics, ~returns, ~return, ~reverb, ~delay, ~sends';
+    'organ, ~synth, ~synths, synthesizer, polysynth, lead, leads, pad, pads, ' +
+    'arp, arps, chord, chords, strings, string, brass, horn, horns, ' +
+    'woodwind, woodwinds, winds, ~fx, ~sfx, ~effects, atmo, atmos, ' +
+    'ambience, pluck, plucks, bell, bells, mallets, harmonics, gitarre, ' +
+    'gitarren, klavier, flügel, orgel, streicher, bläser, blaeser, ' +
+    'tasten, ~returns, ~return, ~reverb, ~delay, ~sends';
   DEF_VOCALS =
     'vocals, vocal, vox, voice, voices, lead vocal, lead vocals, lead vox, ' +
     'backing vocal, backing vocals, backing vox, backings, bv, bvs, bgv, ' +
     'choir, choirs, adlib, adlibs, ad lib, ad libs, harmony, harmonies, ' +
-    'rap, chant, chants, spoken, acapella, a cappella, acappella, singing, ' +
-    'singer, vocal bus, vocals bus';
+    'rap, chant, chants, spoken, singing, singer, vocal bus, vocals bus, ' +
+    'gesang, stimme, stimmen, chor, hauptgesang, chorgesang';
   DEF_MASTER =
     'master, mix, mixdown, full mix, stereo mix, main, main mix, stereo, ' +
     'full, project master, master track, mastered, original, song, ' +
@@ -150,6 +180,18 @@ const
   DEF_IGNORE =
     'click, clicktrack, click track, metronome, count in, countin, guide, ' +
     'guide track, reference, ref, cue, cues, timecode, smpte';
+  { Summen mehrerer Stems: nicht verwenden, wenn es Einzelspuren gibt
+    (sonst wären Drums/Bass/Other doppelt) }
+  DEF_SUM =
+    'instrumental, instrumentals, acapella, acapellas, ' +
+    'a cappella, acappella, a capella, karaoke, backing track, ' +
+    'minus one, playback';
+  { Andere Fassungen des Songs: ein Ordner mit solchen Dateien ist ein
+    Promo- oder Album-Ordner, kein Stem-Export }
+  DEF_VERSION =
+    'remix, remixes, edit, edits, version, extended, radio, dub, clean, ' +
+    'dirty, explicit, club mix, original mix, extended mix, radio edit, ' +
+    'vip, bootleg, rework, remaster, remastered, mashup';
 
   { Kurze Zusätze am Ende, die nicht zum Spurnamen gehören ("Kick In",
     "Snare Top", "OH L", "Bass DI", "Vox Dbl") - werden wie Nummern
@@ -172,6 +214,11 @@ var
   Space: Boolean;                                     // letztes Zeichen war ein Trenner
 begin
   L := UTF8LowerCase(S);
+  { Geschütztes Leerzeichen (C2 A0), Striche und Anführungszeichen
+    U+2010..U+201F (E2 80 90..9F) sind Trenner, keine Buchstaben }
+  L := StringReplace(L, #$C2#$A0, ' ', [rfReplaceAll]);
+  for i := $90 to $9F do
+    L := StringReplace(L, #$E2#$80 + Chr(i), ' ', [rfReplaceAll]);
   Result := '';
   Space := True;
   for i := 1 to Length(L) do
@@ -223,28 +270,93 @@ begin
 end;
 
 procedure SplitArtistTitle(const FolderName: string; out Artist, Title: string);
-var p, L: Integer;
+const
+  { Zusätze am Ende des Ordnernamens, die nicht zum Titel gehören }
+  STEM_TAILS: array[0..5] of string = ('(stems)', '[stems]', '- stems', '(stem)', '[stem]', '- stem');
+var
+  p, L, k: Integer;
+  F: string;
 begin
+  { geschütztes Leerzeichen wie ein normales behandeln }
+  F := Trim(StringReplace(FolderName, #$C2#$A0, ' ', [rfReplaceAll]));
+  { "Titel (Stems)" -> "Titel" }
+  for k := Low(STEM_TAILS) to High(STEM_TAILS) do
+    if (Length(F) > Length(STEM_TAILS[k])) and
+       (LowerCase(Copy(F, Length(F) - Length(STEM_TAILS[k]) + 1, MaxInt)) = STEM_TAILS[k]) then
+    begin
+      F := Trim(Copy(F, 1, Length(F) - Length(STEM_TAILS[k])));
+      Break;
+    end;
   Artist := '';
-  Title := Trim(FolderName);
-  { zuerst " - ", sonst Gedankenstrich " – " (UTF-8 E2 80 93) }
-  p := Pos(' - ', FolderName);
+  Title := F;
+  { zuerst " - ", sonst Gedankenstrich " – " (E2 80 93) oder " — " (E2 80 94) }
+  p := Pos(' - ', F);
   L := 3;
   if p = 0 then
   begin
-    p := Pos(' ' + #$E2#$80#$93 + ' ', FolderName);
+    p := Pos(' ' + #$E2#$80#$93 + ' ', F);
     L := 5;
   end;
+  if p = 0 then
+    p := Pos(' ' + #$E2#$80#$94 + ' ', F);
   if p > 1 then
   begin
-    Artist := Trim(Copy(FolderName, 1, p - 1));
-    Title := Trim(Copy(FolderName, p + L, MaxInt));
+    Artist := Trim(Copy(F, 1, p - 1));
+    Title := Trim(Copy(F, p + L, MaxInt));
     if Title = '' then
     begin
-      Title := Trim(FolderName);
+      Title := F;
       Artist := '';
     end;
   end;
+end;
+
+{ Wörter eines normalisierten Texts in eine Liste }
+procedure SplitWords(const S: string; L: TStringList);
+begin
+  L.Clear;
+  L.StrictDelimiter := True;
+  L.Delimiter := ' ';
+  if S <> '' then L.DelimitedText := S;
+end;
+
+{ Kommt eine Wortgruppe der Liste (~ vorne wird übergangen) irgendwo in
+  Toks vor? }
+function HasPhrase(Toks, List: TStringList): Boolean;
+var
+  P: TStringList;
+  i, s, k: Integer;
+  E: string;
+  Ok: Boolean;
+begin
+  Result := False;
+  P := TStringList.Create;
+  try
+    for i := 0 to List.Count - 1 do
+    begin
+      E := List[i];
+      if (E <> '') and (E[1] = '~') then Delete(E, 1, 1);
+      SplitWords(E, P);
+      if P.Count = 0 then Continue;
+      for s := 0 to Toks.Count - P.Count do
+      begin
+        Ok := True;
+        for k := 0 to P.Count - 1 do
+          if Toks[s + k] <> P[k] then begin Ok := False; Break; end;
+        if Ok then Exit(True);
+      end;
+    end;
+  finally
+    P.Free;
+  end;
+end;
+
+{ Nummern und kurze Zusätze am Ende weglassen, ein Wort bleibt }
+procedure StripTailWords(Toks: TStringList);
+begin
+  while (Toks.Count > 1) and (IsNumber(Toks[Toks.Count - 1]) or
+        (Pos(' ' + Toks[Toks.Count - 1] + ' ', TAIL_WORDS) > 0)) do
+    Toks.Delete(Toks.Count - 1);
 end;
 
 { ============================================================================
@@ -257,6 +369,8 @@ begin
   inherited Create;
   for r := 0 to ROLE_COUNT - 1 do FWords[r] := TStringList.Create;
   FIgnore := TStringList.Create;
+  FSum := TStringList.Create;
+  FVersion := TStringList.Create;
   UnknownToOther := True;
   AddWords(FWords[0], DEF_MASTER, False);
   AddWords(FWords[1], DEF_DRUMS, False);
@@ -264,6 +378,8 @@ begin
   AddWords(FWords[3], DEF_OTHER, False);
   AddWords(FWords[4], DEF_VOCALS, False);
   AddWords(FIgnore, DEF_IGNORE, False);
+  AddWords(FSum, DEF_SUM, False);
+  AddWords(FVersion, DEF_VERSION, False);
 end;
 
 destructor TDawConfig.Destroy;
@@ -271,6 +387,8 @@ var r: Integer;
 begin
   for r := 0 to ROLE_COUNT - 1 do FWords[r].Free;
   FIgnore.Free;
+  FSum.Free;
+  FVersion.Free;
   inherited Destroy;
 end;
 
@@ -293,6 +411,8 @@ var
 begin
   for r := 0 to ROLE_COUNT - 1 do Drop(FWords[r]);
   Drop(FIgnore);
+  Drop(FSum);
+  Drop(FVersion);
 end;
 
 { TDawConfig.AddWords
@@ -351,8 +471,8 @@ begin
 end;
 
 { TDawConfig.Classify
-  Siehe Kopf der Unit, Schritt 2 und 3. Rückgabe: Rolle 0..4, DAW_IGNORE
-  oder DAW_UNKNOWN. }
+  Siehe Kopf der Unit, Schritt 2 und 3. Rückgabe: Rolle 0..4, DAW_IGNORE,
+  DAW_SUM, DAW_VERSION oder DAW_UNKNOWN. }
 function TDawConfig.Classify(const BaseName, Prefix, Folder: string): Integer;
 var AtEnd: Boolean;
 begin
@@ -366,13 +486,9 @@ var
   BestEnd, BestLen, BestRole: Integer;                 // beste starke Fundstelle
   WEnd, WLen, WRole: Integer;                          // beste schwache Fundstelle
 
-  { Wörter eines Texts in eine Liste }
   procedure Split(const S: string; L: TStringList);
   begin
-    L.Clear;
-    L.StrictDelimiter := True;
-    L.Delimiter := ' ';
-    if S <> '' then L.DelimitedText := S;
+    SplitWords(S, L);
   end;
 
   { Wortgruppe P (normalisiert, mit Leerzeichen) in Toks suchen; für jede
@@ -448,20 +564,20 @@ begin
         if Toks[i] <> PToks[i] then begin PToks.Clear; Break; end;
       for i := 1 to PToks.Count do Toks.Delete(0);
     end;
+    if Toks.Count = 0 then Exit(DAW_UNKNOWN);
+    { Ignorier- und Summen-Wörter gelten überall im Namen und vor dem
+      Weglassen der Zusätze ("Count In", "Guide Vocal", "Instrumental") }
+    if HasPhrase(Toks, FIgnore) then Exit(DAW_IGNORE);
+    if HasPhrase(Toks, FSum) then Exit(DAW_SUM);
     { Spurnummern und kurze Zusätze am Ende weg ("Kick 2", "Drums#01",
       "Snare Top", "OH L"), ein Wort bleibt }
-    while (Toks.Count > 1) and (IsNumber(Toks[Toks.Count - 1]) or
-          (Pos(' ' + Toks[Toks.Count - 1] + ' ', TAIL_WORDS) > 0)) do
-      Toks.Delete(Toks.Count - 1);
-    if Toks.Count = 0 then Exit(DAW_UNKNOWN);
+    StripTailWords(Toks);
 
     BestEnd := -1; BestLen := 0; BestRole := DAW_UNKNOWN;
     WEnd := -1; WLen := 0; WRole := DAW_UNKNOWN;
     for r := 0 to ROLE_COUNT - 1 do
       for i := 0 to FWords[r].Count - 1 do
         Try1(FWords[r][i], r);
-    for i := 0 to FIgnore.Count - 1 do
-      Try1(FIgnore[i], DAW_IGNORE);
     if BestRole <> DAW_UNKNOWN then
     begin
       Result := BestRole;
@@ -473,9 +589,40 @@ begin
       Result := WRole;
       AtEnd := WEnd = Toks.Count - 1;
     end;
+    { unbekannt, aber "Remix", "Radio Edit" ...: andere Fassung }
+    if (Result = DAW_UNKNOWN) and HasPhrase(Toks, FVersion) then
+      Result := DAW_VERSION;
   finally
     Toks.Free;
     PToks.Free;
+  end;
+end;
+
+function TDawConfig.IsTrackName(const N: string): Boolean;
+var
+  Toks: TStringList;
+  T: string;
+  r: Integer;
+
+  function InList(L: TStringList): Boolean;
+  begin
+    Result := (L.IndexOf(T) >= 0) or (L.IndexOf('~' + T) >= 0);
+  end;
+
+begin
+  Result := False;
+  Toks := TStringList.Create;
+  try
+    SplitWords(N, Toks);
+    StripTailWords(Toks);
+    Toks.Delimiter := ' ';
+    T := Trim(StringReplace(Toks.DelimitedText, '"', '', [rfReplaceAll]));
+    if T = '' then Exit;
+    for r := 1 to ROLE_COUNT - 1 do
+      if InList(FWords[r]) then Exit(True);
+    Result := InList(FIgnore) or InList(FSum);
+  finally
+    Toks.Free;
   end;
 end;
 
@@ -548,6 +695,32 @@ var
   AtEnd: Boolean;                     // Spurwort am Ende des Dateinamens
   NMaster: Integer;                   // Master-Kandidaten im Ordner
   Dup: Boolean;                       // zwei Dateien mit gleichem Namen bis auf die Nummer
+  Version: Boolean;                   // eine Datei ist eine andere Fassung (Remix ...)
+  Pair: string;                       // Name einer links/rechts geteilten Spur
+
+  { Gibt es zu einer Datei "x l"/"x left" die Gegenseite "x r"/"x right"?
+    Ergebnis: der Name ohne Seite, sonst '' }
+  function LeftRightPair: string;
+  const
+    SIDES: array[0..1, 0..1] of string = ((' l', ' r'), (' left', ' right'));
+  var
+    a, b: Integer;
+    N, Base: string;
+  begin
+    Result := '';
+    for a := 0 to Norms.Count - 1 do
+    begin
+      N := Norms[a];
+      for b := 0 to 1 do
+        if (Length(N) > Length(SIDES[b, 0])) and
+           (Copy(N, Length(N) - Length(SIDES[b, 0]) + 1, MaxInt) = SIDES[b, 0]) then
+        begin
+          Base := Copy(N, 1, Length(N) - Length(SIDES[b, 0]));
+          if Norms.IndexOf(Base + SIDES[b, 1]) >= 0 then Exit(Base);
+        end;
+    end;
+  end;
+
 begin
   Result := 0;
   if (Folder = '') or not DirectoryExistsUTF8(Folder) then Exit;
@@ -559,12 +732,18 @@ begin
   Norms := TStringList.Create;
   Masters := TStringList.Create;
   Seen2 := TStringList.Create;
+  Seen2.CaseSensitive := True;                         // Schlüssel sind schon klein
+  Seen2.UseLocale := False;
   Seen2.Sorted := True;
   Same := TStringList.Create;
+  Same.CaseSensitive := True;
+  Same.UseLocale := False;
   Same.Sorted := True;
   try
     ListAudio(Root, True, Names, Paths);
     { nach Ordner gruppieren (Objects = Index in Names) }
+    Dirs.CaseSensitive := True;                        // Pfade genau so, wie gelistet
+    Dirs.UseLocale := False;
     Dirs.Sorted := True;
     Dirs.Duplicates := dupAccept;
     for i := 0 to Names.Count - 1 do
@@ -606,15 +785,21 @@ begin
       NormDir := DawNormalize(DirName);
       for i := 0 to Norms.Count - 1 do
         Norms[i] := DawNormalize(ExtractFileNameOnly(Files[i]));
+      { links/rechts geteilte Mono-Spuren ("Kick L", "Kick R") würden zu
+        Mono zusammengemischt: solche Ordner nicht automatisch packen }
+      Pair := LeftRightPair;
+      if Pair <> '' then
+      begin
+        if Log <> nil then
+          Log.Add(Format('  %s: Spur „%s“ ist links/rechts geteilt, Ordner wird übersprungen',
+            [DirName, Pair]));
+        Continue;
+      end;
       Prefix := CommonPrefix(Norms);
       { Ist der gemeinsame Anfang selbst ein Spurname ("drums" neben
         "drums 2", "bass" neben "bass guitar"), ist er kein Projektname.
-        "Synth Wave" oder "Bass Music" bleiben Projektnamen. }
-      if Prefix <> '' then
-      begin
-        r := Cfg.ClassifyEx(Prefix, '', '', AtEnd);
-        if (r <> DAW_UNKNOWN) and (r <> 0) and AtEnd then Prefix := '';
-      end;
+        "Deep Bass" oder "Synth Wave" bleiben Projektnamen. }
+      if (Prefix <> '') and Cfg.IsTrackName(Prefix) then Prefix := '';
 
       { jede Datei zuordnen }
       SetLength(Roles, Files.Count);
@@ -622,6 +807,7 @@ begin
       for r := 1 to ROLE_COUNT - 1 do Seen[r] := False;
       NMaster := 0;
       Dup := False;
+      Version := False;
       Same.Clear;
       for i := 0 to Files.Count - 1 do
       begin
@@ -629,7 +815,9 @@ begin
         { gleicher Name bis auf eine Nummer ("Kick 1", "Kick 2") }
         Key := DawStripTail(Norms[i]);
         if Same.IndexOf(Key) >= 0 then Dup := True else Same.Add(Key);
-        if Roles[i] = 0 then
+        if Roles[i] = DAW_VERSION then
+          Version := True
+        else if Roles[i] = 0 then
         begin
           Inc(NMaster);
           if NMaster > 1 then Inc(Unknown);            // zweiter Master: unklar
@@ -644,13 +832,15 @@ begin
         else if Roles[i] = DAW_UNKNOWN then
           Inc(Unknown);
       end;
-      { Song nur mit mindestens zwei verschiedenen Stems und nicht mehr
-        unbekannten als bekannten Dateien }
-      if (Distinct < 2) or (Unknown > Known) then Continue;
-      { Ordner ohne "Künstler - Titel" und ohne Master: strenger, sonst
-        wäre ein Sample-Ordner (Kick 1, Kick 2, Bass 1, Pad 1) ein Song }
+      { Song nur mit mindestens zwei verschiedenen Stems, nicht mehr
+        unbekannten als bekannten Dateien und ohne andere Fassungen
+        (Promo-Ordner mit Remix, Radio Edit ...) }
+      if (Distinct < 2) or (Unknown > Known) or Version then Continue;
+      { Ordner ohne "Künstler - Titel" und ohne Master: streng, alle vier
+        Stems nötig, sonst wäre ein Sample-Ordner (Kick 1, Bass 1, Pad 1)
+        ein Song }
       SplitArtistTitle(DirName, Artist, Title);
-      if (Artist = '') and (NMaster = 0) and ((Distinct < 3) or Dup) then Continue;
+      if (Artist = '') and (NMaster = 0) and ((Distinct < 4) or Dup) then Continue;
 
       S := TPackSong.Create;
       S.Name := DirName;

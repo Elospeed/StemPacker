@@ -114,5 +114,7 @@
  "Die Datei %s konnte nicht angelegt werden.": "The file %s could not be created.",
  "Spurnamen …": "Track names …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Which track names belong to Drums, Bass, Other and Vocals. Add your own words for your DAW, then drop the folder in again.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detected: DAW export, %d song folders “Artist - Title”."
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Detected: DAW export, %d song folders “Artist - Title”.",
+ "Ja": "Yes",
+ "Nein": "No"
 }

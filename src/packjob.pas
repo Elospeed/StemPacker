@@ -57,7 +57,7 @@ type
   { Was ffmpeg in MP4 nicht von selbst übernimmt (wie in StemMaker) }
   TSrcTags = record
     Title, Bpm, Key, Publisher, ISRC: string;
-    Artist: string;            // nur gelesen, damit der Ordnername ihn nicht überschreibt
+    Artist: string;            // gelesen, derzeit nur zur Auskunft (Künstler kommt sonst über -map_metadata)
   end;
 
 { Datei, aus der Tags und Cover kommen: Master, sonst der erste Stem }

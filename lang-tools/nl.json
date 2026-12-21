@@ -114,5 +114,7 @@
  "Die Datei %s konnte nicht angelegt werden.": "Het bestand %s kon niet worden aangemaakt.",
  "Spurnamen …": "Spoornamen …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Welke spoornamen bij Drums, Bass, Other en Vocals horen. Voeg eigen woorden voor je DAW toe en sleep de map daarna opnieuw.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Herkend: DAW-export, %d nummermappen „Artiest - Titel”."
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Herkend: DAW-export, %d nummermappen „Artiest - Titel”.",
+ "Ja": "Ja",
+ "Nein": "Nee"
 }

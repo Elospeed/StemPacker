@@ -114,5 +114,7 @@
  "Die Datei %s konnte nicht angelegt werden.": "Impossibile creare il file %s.",
  "Spurnamen …": "Nomi delle tracce …",
  "Welche Spurnamen zu Drums, Bass, Other und Vocals gehören. Eigene Wörter für deine DAW ergänzen, dann den Ordner neu hineinziehen.": "Quali nomi di traccia vanno in Drums, Bass, Other e Vocals. Aggiungi le parole della tua DAW, poi trascina di nuovo la cartella.",
- "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Rilevato: export DAW, %d cartelle brano “Artista - Titolo”."
+ "Erkannt: DAW-Export, %d Song-Ordner „Künstler - Titel“.": "Rilevato: export DAW, %d cartelle brano “Artista - Titolo”.",
+ "Ja": "Sì",
+ "Nein": "No"
 }
