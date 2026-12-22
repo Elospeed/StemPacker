@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StemPacker – pack your own stems into Traktor stem files, in batches</title>
 <meta name="description" content="Elospeed StemPacker turns finished tracks (a master plus up to four stems from your DAW, a 5.1 DVD or another tool) into Traktor stem files (.stem.mp4), without AI and in batches. Free, open source, portable, for Windows.">
-<meta name="keywords" content="stem.mp4 creator, Traktor stems from own stems, batch stem creator, Stem Creator alternative, 5.1 DVD to stems, DAW stems to Traktor, Traktor Pro 4, ALAC stems, Windows, free, open source">
+<meta name="keywords" content="stem.mp4 creator, Traktor stems from own stems, batch stem creator, Stem Creator alternative, 5.1 DVD to stems, DAW stems to Traktor, Bitwig stems to Traktor, Traktor Pro 4, ALAC stems, Windows, free, open source">
 <meta name="author" content="Elospeed">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://elospeed.github.io/StemPacker/">
@@ -54,7 +54,7 @@
   "description": "Batch tool that packs finished tracks (master plus up to four stems) into Traktor stem files (.stem.mp4) without AI separation, with custom stem names and colours, tags and cover from the master.",
   "url": "https://elospeed.github.io/StemPacker/",
   "downloadUrl": "https://github.com/Elospeed/StemPacker/releases/latest",
-  "softwareVersion": "0.4",
+  "softwareVersion": "0.5",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -87,7 +87,6 @@
     <p class="lead">Packs a master and up to four stems per song into one <code>.stem.mp4</code> for Traktor. No AI, your files as they are, hundreds of songs in one run.</p>
     <div class="cta">
       <a class="btn primary" href="danke.html?f=zip">⬇ Download for Windows</a>
-      <a class="btn" href="https://github.com/Elospeed/StemPacker">View source on GitHub</a>
     </div>
     <ul class="facts">
       <li>Free &amp; MIT licensed</li>
@@ -98,7 +97,7 @@
       <li>Nine languages</li>
     </ul>
     <figure class="shot hero-shot">
-      <div class="bar"><img src="img/icon-32.png" alt=""><span>Elospeed StemPacker 0.4</span><i class="min"></i><i class="max"></i><i class="cls"></i></div>
+      <div class="bar"><img src="img/icon-32.png" alt=""><span>Elospeed StemPacker 0.5</span><i class="min"></i><i class="max"></i><i class="cls"></i></div>
       <img src="img/stempacker-en.png" width="900" height="640" alt="StemPacker window after dropping the Example folder: the detected naming Song (A) to Song (D) with master Song (DOWNMIX #1) is shown under the drop area, below the list of three packed songs">
     </figure>
   </div>
@@ -108,8 +107,8 @@
   <div class="wrap">
     <h2>What StemPacker does</h2>
     <div class="grid">
-      <div class="card"><h3><span class="dot" style="background:var(--drums)"></span>Drop a folder, done</h3><p>Recognises the usual naming by itself (<code>Song_drums</code>, <code>Song (A)</code>, …).</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--bass)"></span>Or set it up yourself</h3><p>Own patterns with a star for the song name.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--drums)"></span>Drop a folder, done</h3><p>Recognises the usual naming by itself (<code>Song_drums</code>, <code>Song (A)</code>, …), also bare DAW exports such as <code>Drums.wav</code>, <code>Vocals.wav</code> in a folder <code>Artist - Title</code> (Bitwig and others).</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--bass)"></span>Or set it up yourself</h3><p>Own patterns with a star for the song name, own track names for your DAW.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--other)"></span>Tags and cover from the master</h3><p>Title, artist, album, BPM, key and cover are copied over.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--vox)"></span>AAC or lossless ALAC</h3><p>AAC 320 kbit/s like Traktor, or ALAC 16/24 bit.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--other)"></span>Gaps handled</h3><p>No master? Mixed from the stems. Missing stems are shown by name.</p></div>
@@ -181,7 +180,7 @@
     </details>
     <details>
       <summary>My files are named differently. Does it still work?</summary>
-      <p>Most likely. If the naming is not recognised, StemPacker opens “Set folders and patterns myself”: enter a pattern per track with a star for the song name, for example <code>*-dr</code> for <code>Hello-dr.wav</code>.</p>
+      <p>Most likely. If the naming is not recognised, StemPacker opens “Set folders and patterns myself”: enter a pattern per track with a star for the song name, for example <code>*-dr</code> for <code>Hello-dr.wav</code>. DAW exports with bare track names (<code>Drums</code>, <code>Bass</code>, <code>Vocals</code>, <code>Guitar</code>, <code>Piano</code> …) are detected by themselves when each song has its own folder; extra tracks are mixed into “Other”, and the <strong>Track names…</strong> button adds your own words.</p>
     </details>
     <details>
       <summary>Which languages does it speak?</summary>
@@ -193,7 +192,7 @@
     </details>
     <details>
       <summary>Windows shows “Windows protected your PC”. Is that a problem?</summary>
-      <p>StemPacker is not digitally signed, because signing certificates cost money every year. Click “More info” and then “Run anyway”. The full source code is on GitHub, and you can check the download on VirusTotal or build it yourself.</p>
+      <p>StemPacker is not digitally signed, because signing certificates cost money every year. Click “More info” and then “Run anyway”. You can check the download on VirusTotal.</p>
     </details>
     <details>
       <summary>Where can I ask questions or suggest ideas?</summary>

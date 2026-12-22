@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>StemPacker 0.3 - User Guide</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>StemPacker 0.5 - User Guide</title>
 <style>
 @page{size:A4;margin:16mm 15mm}
 body{font-family:"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1e1e20}
@@ -21,7 +21,7 @@ th{background:#f0f0f0}
 code{background:#f2f2f2;padding:0 3px;border-radius:3px}
 .pb{page-break-before:always}
 </style></head><body>
-<h1>StemPacker 0.3</h1>
+<h1>StemPacker 0.5</h1>
 <div class="sub">User guide · by Elospeed · free software · ko-fi.com/elospeed</div>
 
 <p><b>What it does:</b> StemPacker builds Traktor stem files (<code>.stem.mp4</code>) from tracks you already have. For every song it takes one <b>master</b> file (for example your downmix) and up to <b>four stem files</b> (for example A, B, C and D) and puts them together into <b>one</b> stem file. There is <b>no AI separation</b>: your files are used exactly as they are. It works in <b>batches</b>, so hundreds of songs are packed in one run.</p>
@@ -38,18 +38,34 @@ code{background:#f2f2f2;padding:0 3px;border-radius:3px}
 
 <h2>2. Quick start: drop a folder</h2>
 <p>Drag the folder with your tracks onto the window, or click <b>Choose folder …</b>. StemPacker looks at the file names, recognises how they are named and lists the songs right away. Then click <b>Pack all</b> (section 5).</p>
-<div class="win"><div class="bar">Elospeed StemPacker 0.3 - pack finished tracks into stem files</div><img src="g0.png"></div>
+<div class="win"><img src="g0.png"></div>
 <div class="cap">The Example folder was dropped onto the window. StemPacker found the 5.1 DVD naming: masters in <code>Downmix</code>, stems A to D in <code>Channels</code>.</div>
 <table><tr><th style="width:30%">Naming</th><th>Example</th></tr>
 <tr><td><b>Words</b></td><td><code>Song_drums</code>, <code>Song - Bass</code>, <code>Song (Other)</code>, <code>Song [Vocals]</code>; also <code>vox</code>, <code>vocal</code>, <code>melody</code>, <code>instruments</code> and more. Master: <code>Song</code>, <code>Song_mix</code>, <code>Song - master</code> …</td></tr>
 <tr><td><b>Numbers</b></td><td><code>Song_1</code> to <code>Song_4</code>, master <code>Song_0</code></td></tr>
-<tr><td><b>5.1 DVD</b></td><td><code>Song (A)</code> to <code>Song (D)</code>, master <code>Song (DOWNMIX #1)</code></td></tr></table>
+<tr><td><b>5.1 DVD</b></td><td><code>Song (A)</code> to <code>Song (D)</code>, master <code>Song (DOWNMIX #1)</code></td></tr>
+<tr><td><b>DAW export</b> (new in 0.5)</td><td>One folder per song, for example <code>Artist - Title</code>, with bare track names: <code>Drums.wav</code>, <code>Bass.wav</code>, <code>Vocals.wav</code>, <code>Guitar.wav</code>, <code>Piano.wav</code>, <code>Other.wav</code> … (Bitwig, Ableton, FL Studio, Logic and others)</td></tr></table>
+<h3>DAW exports (new in 0.5)</h3>
+<p>Many DAWs export stems with bare track names and no song name in the file. If each song sits in its own folder, StemPacker detects this by itself:</p>
+<ul>
+<li>Drums, Bass and Vocals become their own stems. Everything else (Guitar, Piano, Keys, Synth, FX, return tracks …) is mixed into <b>Other</b>, without changing the level. Several drum tracks (Kick, Snare, Hats …) together become Drums.</li>
+<li>A folder named <code>Artist - Title</code> gives the file name <code>Artist - Title.stem.mp4</code> and the artist and title tags (a title tag in the master file takes priority). Track numbers such as <code>01 Kick</code> and a project name in front (<code>MyTrack - Drums</code>) are fine.</li>
+<li>No master file? It is mixed from all tracks. A missing stem (for example Vocals in an instrumental) stays silent. A folder needs at least three of Drums, Bass, Other and Vocals (all four if it has neither a master nor an <code>Artist - Title</code> name).</li>
+<li>In this mode the stems are named Drums, Bass, Other and Vox (colours as in StemMaker).</li>
+<li>If anything is unclear (unknown or ambiguous track name, duplicate or split tracks, two projects in one folder), the folder is <b>skipped</b> rather than mixed wrongly. The status line shows how many folders were skipped, the log says why.</li>
+<li>Your DAW uses other track names? Click <b>Track names…</b> and add your own words per stem (saved in <code>StemPacker-DAW.ini</code>). The button appears once a DAW export was found or a DAW folder was skipped.</li>
+</ul>
+<div class="win"><img src="g7.png"></div>
+<div class="cap">A folder with two DAW exports was dropped: “Artist One - Song” (Drums, Bass, Vocals, Guitar, Piano, Other) and “Artist Two - Night Drive”. Guitar, Piano and Other are mixed into the stem “Other”.</div>
+<div class="win" style="width:80%"><img src="g8.png"></div>
+<div class="cap">“Track names…” opens <code>StemPacker-DAW.ini</code>: add your own track names after <code>Woerter=</code> under Drums, Bass, Other, Vocals or Master (separated by commas), or under “Ignorieren” for tracks to leave out. Then drop the folder in again.</div>
+<p>Folders that the usual naming already recognises are packed exactly as before.</p>
 <p>Master and stems may be in one folder, in separate subfolders (like <code>Downmix</code> and <code>Channels</code>), or in one subfolder per album. If there is no master file, the master is mixed from the stems. The line under the drop area shows what was detected.</p>
 <p>If the naming is not recognised, StemPacker says so and opens <b>Set folders and patterns myself</b> (section 3).</p>
 
 <h2>3. Set folders and patterns myself</h2>
 <p>Tick <b>Set folders and patterns myself</b> to see and change everything the quick start filled in, or to set it up by hand for unusual file names.</p>
-<div class="win"><div class="bar">Elospeed StemPacker 0.3 - pack finished tracks into stem files</div><img src="g1.png"></div>
+<div class="win"><img src="g1.png"></div>
 <div class="cap">The same Example with the preset “5.1 DVD”: master files in <code>Example\Downmix</code>, the A/B/C/D files in <code>Example\Channels</code>.</div>
 
 <h3>Preset</h3>
@@ -85,11 +101,11 @@ code{background:#f2f2f2;padding:0 3px;border-radius:3px}
 
 <h2>4. The song list</h2>
 <p>After dropping a folder, or after clicking <b>Find songs</b>, the list shows every song that was found:</p>
-<div class="win"><div class="bar">Elospeed StemPacker 0.3 - pack finished tracks into stem files</div><img src="g3.png"></div>
+<div class="win"><img src="g3.png"></div>
 <div class="cap">“Song Three” has no C file, so it shows the name it looked for, “missing: Stem 3 “Song Three (C)””, and would be skipped.</div>
 <table><tr><th style="width:24%">Column</th><th>Meaning</th></tr>
 <tr><td><b>Song</b></td><td>Song name (the part of the file name at the star).</td></tr>
-<tr><td><b>Files</b></td><td>How many of the 5 files were found (4 when the master is mixed).</td></tr>
+<tr><td><b>Stems</b></td><td>How many of the 5 files (master and four stems) were found (4 when the master is mixed).</td></tr>
 <tr><td><b>Status</b></td><td><b>ready</b> = will be packed · <b>missing: …</b> = file(s) not found, song is skipped · <b>ready, filled with silence: …</b> = missing stem becomes silent · <b>already exists, will be skipped</b> · after packing: <b>done</b> or an error message.</td></tr>
 <tr><td><b>Target</b></td><td>Where the stem file will be saved.</td></tr></table>
 <p>With <b>Fill missing stems with silence</b> switched on and <b>Find songs</b> clicked again:</p>
