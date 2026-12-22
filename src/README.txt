@@ -1,10 +1,11 @@
-Elospeed StemPacker 0.4  -  by Elospeed  (ko-fi.com/elospeed)
+Elospeed StemPacker 0.5  -  by Elospeed  (ko-fi.com/elospeed)
 ====================================================================
 
 Turns finished single tracks into Traktor stem files (.stem.mp4), WITHOUT
-AI and in batches. Each song needs a master and up to four stems, e.g.
-from your DAW, from 5.1 DVDs or from another separation tool. Every song
-becomes one file  <song>.stem.mp4.  Deutsch: LIESMICH.txt
+AI and in batches. Each song needs up to four stems and, if available, a
+master (otherwise it is mixed from the stems), e.g. from your DAW, from
+5.1 DVDs or from another separation tool. Every song becomes one file
+<song>.stem.mp4.  Deutsch: LIESMICH.txt
 
 
 HOW TO
@@ -22,6 +23,20 @@ HOW TO
    If there is no master, it is mixed from the stems.
    The list shows every song, how many files were found and what is
    missing.
+   NEW in 0.5: stems from Bitwig, Ableton, FL Studio, Logic etc. with bare
+   track names ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) are detected
+   too, as long as each song sits in its own folder, e.g. "Artist - Title".
+   Artist and title are taken from the folder name. Guitar, piano, keys,
+   synth etc. are mixed into "Other". In this mode the stems are named
+   Drums, Bass, Other and Vox (colours as in StemMaker), and missing
+   stems are always filled with silence. A folder needs at least three
+   of drums, bass, other and vocals (all four without master and without
+   an "Artist - Title" name). If anything is unclear (unknown track name,
+   duplicate or split track, two track types in one name), the folder is
+   skipped instead of being mixed wrongly; the status line shows how many
+   folders were skipped, the log (in German) says why. Your own track names:
+   "Track names..." button (appears once a DAW export was found or a DAW
+   folder was skipped; file StemPacker-DAW.ini).
 4. If nothing is detected: tick "Set folders and patterns myself" and
    enter folder and name pattern for each track (see below), then
    "Find songs".
@@ -42,7 +57,7 @@ Upper/lower case does not matter.
     Stem 2:  empty      "* (B)"            ...
   Result:  Hello.stem.mp4  with the stems Front, LFE, Center, Rear.
 
-  Example DAW export (one folder):
+  Example DAW export with the song name in the file name (one folder):
     master "*", stems "*_drums", "*_bass", "*_other", "*_vocals"
     A file that matches a stem pattern never counts as a master.
 
@@ -57,17 +72,18 @@ the right; Traktor shows them directly.
 
 SETTINGS
 --------
-- Target: next to the master file, or into a folder of your choice
+- Destination: next to the master file, or into a folder of your choice
   (subfolders are kept).
 - Format: AAC 320 kbit/s (like Traktor stems), ALAC lossless 16 bit /
   44.1 kHz, or ALAC 24 bit at the original sample rate (TEST: not yet
   checked in Traktor, please try one song first).
-- Mix master from the stems: for tracks without a finished master. The
+- Mix master from the stems: for songs without a finished master. The
   stems are mixed without changing the level.
 - Fill missing stems with silence: otherwise a song with a missing stem is
   skipped.
 - Cover from the folder: if the master file has no cover, <song>.jpg,
-  cover.jpg, folder.jpg or front.jpg is used.
+  album.jpg, albumart.jpg, front.jpg, folder.jpg or cover.jpg (also
+  .jpeg/.png) is used.
 - Overwrite existing: otherwise finished songs are skipped.
 Tags (title, artist, album, BPM, key ...) and cover come from the master
 file. If it has no title, the song name is used.
@@ -81,13 +97,13 @@ IF SOMETHING GOES WRONG
   spaces, punctuation or upper/lower case), the list shows it as
   "similar: ...". Rename the file or adjust the pattern.
 - "done, warning: Stem 2 is 1.3 s shorter than the master": the file was
-  packed, but one track has a different length. Listen in Traktor whether
-  everything is in sync.
+  packed, but one track has a different length. Listen in Traktor to check
+  that everything is in sync.
 - A stem file does not load into a Traktor TRACK deck: that is how Traktor
   works, also with stem files from Native Instruments. Load stem files
   into a STEM deck.
 Everything the program does is written to logs\StemPacker.log. "Show log"
-opens it; please send us that file.
+opens it; please send that file with your report.
 
 
 FOLDER CONTENTS
@@ -98,7 +114,7 @@ FOLDER CONTENTS
   StemPacker-User-Guide.pdf   full guide with pictures (English)
   Example\                    3 short test songs (test tones) to try it
   LICENSE.txt                 licence (MIT)
-  lang\                       language files (English, Spanish)
+  lang\                       language files (8 languages besides German)
   tools\ffmpeg.exe            FFmpeg (LGPL), does the actual audio work
   tools\FFMPEG-LICENSE.txt    FFmpeg licence
   tools\FFMPEG-SOURCE.txt     FFmpeg source code

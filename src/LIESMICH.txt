@@ -1,9 +1,10 @@
-Elospeed StemPacker 0.4  -  von Elospeed  (ko-fi.com/elospeed)
+Elospeed StemPacker 0.5  -  von Elospeed  (ko-fi.com/elospeed)
 =====================================================================
 
 Macht aus fertigen Einzelspuren Traktor-Stem-Dateien (.stem.mp4), OHNE KI
-und im Stapel. Pro Song braucht es einen Master und bis zu vier Stems,
-z. B. aus der DAW, aus 5.1-DVDs oder aus einem anderen Trennprogramm.
+und im Stapel. Pro Song braucht es bis zu vier Stems und, falls
+vorhanden, einen Master (sonst wird er aus den Stems gemischt), z. B. aus
+der DAW, aus 5.1-DVDs oder aus einem anderen Trennprogramm.
 Aus jedem Song wird eine Datei  <Song>.stem.mp4.  English: README.txt
 
 
@@ -23,6 +24,21 @@ SO GEHT'S
    Gibt es keinen Master, wird er aus den Stems gemischt.
    Die Liste zeigt jeden Song, wie viele Dateien gefunden wurden und was
    fehlt.
+   NEU in 0.5: Stems aus Bitwig, Ableton, FL Studio, Logic usw. mit
+   nackten Spurnamen ("Drums.wav", "Vocals.wav", "Guitar.wav" ...) werden
+   ebenfalls erkannt, wenn jeder Song in einem eigenen Ordner liegt, z. B.
+   "Künstler - Titel". Künstler und Titel kommen aus dem Ordnernamen.
+   Guitar, Piano, Keys, Synth usw. werden zu "Other" gemischt. In diesem
+   Modus heissen die Stems Drums, Bass, Other und Vox (Farben wie
+   StemMaker), fehlende Stems werden immer mit Stille gefüllt. Ein Ordner
+   braucht mindestens drei von Drums, Bass, Other und Vocals (alle vier
+   ohne Master und ohne Namen "Künstler - Titel"). Ist etwas unklar
+   (unbekannter Spurname, doppelte oder geteilte Spur, zwei Spurarten in
+   einem Namen), wird der Ordner übersprungen statt falsch gemischt; der
+   Grund steht im Log, die Statuszeile zeigt die Zahl der übersprungenen
+   Ordner. Eigene Spurnamen: Knopf "Spurnamen ..." (erscheint, sobald ein
+   DAW-Export gefunden oder ein DAW-Ordner übersprungen wurde; Datei
+   StemPacker-DAW.ini).
 4. Wird nichts erkannt: Haken bei "Ordner und Muster selbst einstellen"
    und Ordner und Namensmuster je Spur eintragen (siehe unten), dann
    "Songs suchen".
@@ -44,7 +60,7 @@ Gross-/Kleinschreibung spielt keine Rolle.
     Stem 2:  leer       "* (B)"            ...
   Ergebnis:  Hello.stem.mp4  mit den Stems Front, LFE, Center, Rear.
 
-  Beispiel DAW-Export (ein Ordner):
+  Beispiel DAW-Export mit Songnamen im Dateinamen (ein Ordner):
     Master "*", Stems "*_drums", "*_bass", "*_other", "*_vocals"
     Eine Datei, die zu einem Stem-Muster passt, zählt nie als Master.
 
@@ -64,12 +80,13 @@ EINSTELLUNGEN
 - Format: AAC 320 kbit/s (wie Traktor-Stems), ALAC verlustfrei 16 Bit /
   44,1 kHz, oder ALAC 24 Bit mit Original-Abtastrate (TEST: in Traktor
   noch nicht geprüft, bitte zuerst mit einem Song ausprobieren).
-- Master aus den Stems mischen: für Spuren ohne fertigen Master. Die Stems
+- Master aus den Stems mischen: für Songs ohne fertigen Master. Die Stems
   werden ohne Pegeländerung zusammengemischt.
-- Fehlende Stems still füllen: sonst wird ein Song mit fehlendem Stem
+- Fehlende Stems mit Stille füllen: sonst wird ein Song mit fehlendem Stem
   übersprungen.
 - Cover aus dem Ordner: hat die Master-Datei kein Cover, wird
-  <Song>.jpg, cover.jpg, folder.jpg oder front.jpg genommen.
+  <Song>.jpg, album.jpg, albumart.jpg, front.jpg, folder.jpg oder
+  cover.jpg (auch .jpeg/.png) genommen.
 - Vorhandene überschreiben: sonst werden fertige Songs übersprungen.
 Tags (Titel, Interpret, Album, BPM, Tonart ...) und Cover kommen aus der
 Master-Datei. Hat sie keinen Titel, wird der Songname eingetragen.
@@ -89,7 +106,7 @@ WENN ETWAS NICHT KLAPPT
   Traktor, auch mit Stem-Dateien von Native Instruments. Stem-Dateien in
   ein STEM-Deck laden.
 Alles, was das Programm tut, steht in logs\StemPacker.log. "Log anzeigen"
-öffnet die Datei; bitte diese schicken.
+öffnet die Datei; bitte diese Datei mit der Meldung mitschicken.
 
 
 INHALT DES ORDNERS
@@ -100,7 +117,7 @@ INHALT DES ORDNERS
   StemPacker-User-Guide.pdf   ausführliche Anleitung mit Bildern (Englisch)
   Example\                    3 kurze Test-Songs (Testtöne) zum Ausprobieren
   LICENSE.txt                 Lizenz (MIT)
-  lang\                       Sprachdateien (Englisch, Spanisch)
+  lang\                       Sprachdateien (8 Sprachen ausser Deutsch)
   tools\ffmpeg.exe            FFmpeg (LGPL), macht die eigentliche Tonarbeit
   tools\FFMPEG-LICENSE.txt    Lizenz von FFmpeg
   tools\FFMPEG-SOURCE.txt     Quellcode von FFmpeg

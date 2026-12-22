@@ -29,6 +29,10 @@
     0.1  (01.11.2026)  Erste Version
     0.2  (04.11.2026)  Gesuchten Dateinamen zeigen und ähnliche Dateien finden,
                        wenn ein Stem fehlt (ExpectedName, FindSimilar)
+    0.5  (21.12.2026)  TPackSong: weitere Dateien pro Rolle (More), Künstler
+                       und Titel, Info-Text (für den DAW-Export, packdaw.pas).
+                       Bei Songs aus FindSongs bleiben sie leer, dort ändert
+                       sich nichts.
   ============================================================================ }
 unit packmatch;
 
@@ -51,8 +55,18 @@ type
     Name   : string;        // Songname aus dem Muster (Teil beim Stern)
     SubDir : string;        // Unterordner relativ zum Ordner der Rolle ('' oder 'Album\')
     Files  : TRoleFiles;
+    { Nur beim DAW-Export (packdaw.pas), sonst nil bzw. leer: }
+    More   : array[0..ROLE_COUNT - 1] of TStringList;  // weitere Dateien, werden zu Files[r] gemischt
+    Artist : string;        // Künstler aus dem Ordnernamen ("Künstler - Titel")
+    Title  : string;        // Titel aus dem Ordnernamen
+    Info   : string;        // Zuordnung für die Liste, z. B. "Other = Guitar + Piano"
+    destructor Destroy; override;
     function FoundCount: Integer;
     function StemCount: Integer;
+    { Anzahl Dateien der Rolle (Files + More) }
+    function RoleFileCount(Role: Integer): Integer;
+    { Datei an die Rolle hängen: erste nach Files, weitere nach More }
+    procedure AddRoleFile(Role: Integer; const FileName: string);
   end;
 
   TPackRules = record
@@ -96,6 +110,40 @@ function FindSimilar(Names: TStrings; const Folder, Expected: string;
   Song: TPackSong): string;
 
 implementation
+
+{ TPackSong.Destroy
+  Gibt die Listen der weiteren Dateien frei (nur beim DAW-Export belegt) }
+destructor TPackSong.Destroy;
+var r: Integer;
+begin
+  for r := 0 to ROLE_COUNT - 1 do
+    FreeAndNil(More[r]);
+  inherited Destroy;
+end;
+
+{ TPackSong.RoleFileCount
+  Wie viele Dateien gehören zur Rolle? 0 = keine, 1 = nur Files[Role],
+  mehr = Files[Role] plus More[Role] (werden beim Packen gemischt) }
+function TPackSong.RoleFileCount(Role: Integer): Integer;
+begin
+  if Files[Role] = '' then Exit(0);
+  Result := 1;
+  if More[Role] <> nil then Inc(Result, More[Role].Count);
+end;
+
+{ TPackSong.AddRoleFile
+  Hängt eine Datei an die Rolle: die erste kommt nach Files[Role], jede
+  weitere in die Liste More[Role] (wird bei Bedarf angelegt) }
+procedure TPackSong.AddRoleFile(Role: Integer; const FileName: string);
+begin
+  if Files[Role] = '' then
+    Files[Role] := FileName
+  else
+  begin
+    if More[Role] = nil then More[Role] := TStringList.Create;
+    More[Role].Add(FileName);
+  end;
+end;
 
 function TPackSong.FoundCount: Integer;
 var r: Integer;

@@ -17,6 +17,10 @@
       genau gleich lang.
     - Tags und Cover kommen aus der Master-Datei (sonst aus dem ersten
       Stem). Hat sie kein Cover, kann ein Bild aus dem Ordner dazukommen.
+    - Mehrere Dateien für einen Stem (DAW-Export, z. B. Other = Guitar +
+      Piano + Other): sie werden mit amix normalize=0 summiert, also genau
+      so laut wie in der DAW. Beispiel: drei Eingänge 1, 2, 3 ->
+      "[1:a][2:a][3:a]amix=inputs=3:normalize=0:duration=longest[x3]".
 
   Keine Oberfläche, darum ohne Windows testbar.
 
@@ -24,6 +28,14 @@
     0.1  (01.11.2026)  Erste Version
     0.2  (04.11.2026)  Längen der Spuren aus der ffmpeg-Ausgabe lesen
                        (ParseDurations) für die Längenprüfung
+    0.5  (21.12.2026)  DAW-Export: mehrere Dateien pro Stem werden ohne
+                       Pegeländerung gemischt (amix normalize=0), beim
+                       Master-Mischen zählen sie mit. Künstler und Titel aus
+                       dem Ordnernamen (Song.Title gesetzt); hat der
+                       Master einen Titel, gilt er, der Künstler kommt
+                       dann nur bei leerem Tag "artist" vom Ordner. Ohne
+                       weitere Dateien und ohne Künstler/Titel sind die
+                       Parameter genau dieselben wie in 0.4.
   ============================================================================ }
 unit packjob;
 
@@ -47,6 +59,7 @@ type
   { Was ffmpeg in MP4 nicht von selbst übernimmt (wie in StemMaker) }
   TSrcTags = record
     Title, Bpm, Key, Publisher, ISRC: string;
+    Artist: string;            // Tag "artist" (ohne album_artist): leer -> Künstler aus dem Ordnernamen (DAW-Export)
   end;
 
 { Datei, aus der Tags und Cover kommen: Master, sonst der erste Stem }
@@ -110,7 +123,7 @@ var
   Inputs: TStringList;
   Graph, Tail: string;
   Maps: array[0..ROLE_COUNT - 1] of string;
-  r, Idx, Bpm, n: Integer;
+  r, Idx, Bpm, n, k: Integer;
 
   function AddInput(const F: string): Integer;
   begin
@@ -132,7 +145,18 @@ begin
 
     { Stems: jede vorhandene Datei ein eigener Eingang }
     for r := 1 to ROLE_COUNT - 1 do
-      if Song.Files[r] <> '' then
+      if Song.RoleFileCount(r) > 1 then
+      begin
+        { mehrere Dateien (DAW-Export): ohne Pegeländerung zusammenmischen }
+        if Song.Files[r] = Inputs[0] then Idx := 0 else Idx := AddInput(Song.Files[r]);
+        Tail := '[' + IntToStr(Idx) + ':a]';
+        for k := 0 to Song.More[r].Count - 1 do
+          Tail := Tail + '[' + IntToStr(AddInput(Song.More[r][k])) + ':a]';
+        AddGraph(Tail + Format('amix=inputs=%d:normalize=0:duration=longest[x%d]',
+          [Song.RoleFileCount(r), r]));
+        Maps[r] := '[x' + IntToStr(r) + ']';
+      end
+      else if Song.Files[r] <> '' then
       begin
         if Song.Files[r] = Inputs[0] then Idx := 0 else Idx := AddInput(Song.Files[r]);
         Maps[r] := IntToStr(Idx) + ':a:0';
@@ -159,6 +183,13 @@ begin
           Idx := AddInput(Song.Files[r]);
           Tail := Tail + '[' + IntToStr(Idx) + ':a]';
           Inc(n);
+          { weitere Dateien des Stems (DAW-Export) gehören auch in den Master }
+          if Song.More[r] <> nil then
+            for k := 0 to Song.More[r].Count - 1 do
+            begin
+              Tail := Tail + '[' + IntToStr(AddInput(Song.More[r][k])) + ':a]';
+              Inc(n);
+            end;
         end;
       if n = 1 then
         AddGraph(Tail + 'anull[m]')
@@ -199,8 +230,25 @@ begin
     Args.AddStrings(['-map_metadata', '0', '-map_chapters', '-1']);
     { Ohne Titel-Tag den Songnamen als Titel nehmen (sonst zeigt Traktor
       nur den Dateinamen) }
-    if Trim(Tags.Title) = '' then
-      Args.AddStrings(['-metadata', 'title=' + Song.Name]);
+    if (Song.Title <> '') and not ((Song.Files[0] <> '') and (Trim(Tags.Title) <> '')) then
+    begin
+      { DAW-Export: Titel und Künstler aus dem Ordnernamen, ausser die
+        Master-Datei hat selbst einen Titel (der gilt dann, z. B. "Song
+        (Original Mix)"). Ohne Master ist die Tag-Quelle eine Spur, deren
+        Titel "Drums" heissen kann. -metadata gewinnt gegen -map_metadata. }
+      Args.AddStrings(['-metadata', 'title=' + Song.Title]);
+      if Song.Artist <> '' then
+        Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
+    end
+    else
+    begin
+      if Trim(Tags.Title) = '' then
+        Args.AddStrings(['-metadata', 'title=' + Song.Name]);
+      { Master hat einen Titel, aber keinen Künstler: Künstler aus dem
+        Ordnernamen trotzdem nehmen }
+      if (Song.Artist <> '') and (Song.Files[0] <> '') and (Trim(Tags.Artist) = '') then
+        Args.AddStrings(['-metadata', 'artist=' + Song.Artist]);
+    end;
     { Nur der Master ist aktiv, normale Player spielen dann nur ihn }
     Args.AddStrings(['-disposition:a:0', 'default',
       '-disposition:a:1', '0', '-disposition:a:2', '0',
@@ -246,6 +294,8 @@ begin
       if Val = '' then Continue;
       if (Key = 'title') and (Result.Title = '') then
         Result.Title := Val
+      else if (Key = 'artist') and (Result.Artist = '') then
+        Result.Artist := Val                     // nur "artist": "album_artist" allein zeigt Traktor nicht
       else if ((Key = 'tbpm') or (Key = 'bpm') or (Key = 'tmpo') or
           (Key = 'beats_per_minute')) and (Result.Bpm = '') then
         Result.Bpm := Val

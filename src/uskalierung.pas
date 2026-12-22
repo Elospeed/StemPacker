@@ -14,7 +14,12 @@ unit uSkalierung;
 
   Regel für eigenen Code: feste Pixel nur im Aufbau des Fensters (der wird
   danach umgerechnet). Alles, was später gesetzt oder gezeichnet wird, mit
-  Scale96ToForm umrechnen; nie Screen.PixelsPerInch im Konstruktor. }
+  Scale96ToForm umrechnen; nie Screen.PixelsPerInch im Konstruktor.
+
+  Änderungen:
+    21.12.2026 (StemPacker 0.5)  Rahmen aus GetWindowRect minus
+               GetClientRect desselben Fensters (vorher minus F.Height:
+               beim Start zu gross, Fenster schrumpfte bei 200 %). }
 
 {$mode objfpc}{$H+}
 
@@ -75,7 +80,7 @@ end;
 
 procedure BegrenzeAufBildschirm(F: TCustomForm);
 var
-  R, WR: TRect;
+  R, WR, CR: TRect;
   MaxB, MaxH: Integer;
   RandB, RandH: Integer;  // Rahmen, Titelleiste und Menü ausserhalb von Width/Height
 begin
@@ -86,12 +91,17 @@ begin
     150-200 % ein paar Pixel zu klein, das Fenster lag unter der Taskleiste) }
   RandB := F.Scale96ToForm(16);
   RandH := F.Scale96ToForm(48);
-  if F.HandleAllocated and (LCLIntf.GetWindowRect(F.Handle, WR) <> 0) then
+  { Rahmen = Fenster minus Innenbereich DESSELBEN Fensters. Nicht minus
+    F.Width/F.Height: beim Start hat das Windows-Fenster oft noch die alte
+    Grösse, der Rahmen wurde zu gross gemessen und das Fenster schrumpfte
+    bei 200 % von Start zu Start (1071, 937, 877 px). }
+  if F.HandleAllocated and (LCLIntf.GetWindowRect(F.Handle, WR) <> 0) and
+     LCLIntf.GetClientRect(F.Handle, CR) then
   begin
-    if WR.Right - WR.Left - F.Width > 0 then
-      RandB := WR.Right - WR.Left - F.Width;
-    if WR.Bottom - WR.Top - F.Height > 0 then
-      RandH := WR.Bottom - WR.Top - F.Height;
+    if (WR.Right - WR.Left) - (CR.Right - CR.Left) > 0 then
+      RandB := (WR.Right - WR.Left) - (CR.Right - CR.Left);
+    if (WR.Bottom - WR.Top) - (CR.Bottom - CR.Top) > 0 then
+      RandH := (WR.Bottom - WR.Top) - (CR.Bottom - CR.Top);
   end;
   { ein paar Pixel Reserve: der Live-Test zeigte bei 150-175 % noch 3-4 px
     Überstand (Menüleiste/Rahmen nicht ganz in GetWindowRect enthalten) }
