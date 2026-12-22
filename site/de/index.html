@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StemPacker – eigene Stems im Stapel zu Traktor-Stem-Dateien packen</title>
 <meta name="description" content="Elospeed StemPacker macht aus fertigen Spuren (Master und bis zu vier Stems aus der DAW, von einer 5.1-DVD oder aus einem anderen Programm) Traktor-Stem-Dateien (.stem.mp4), ohne KI und im Stapel. Gratis, Open Source, portabel, für Windows.">
-<meta name="keywords" content="stem.mp4 erstellen, Traktor Stems aus eigenen Spuren, Stem Creator Stapel, 5.1 DVD zu Stems, DAW Stems Traktor, Traktor Pro 4, ALAC Stems, Windows, gratis, Open Source">
+<meta name="keywords" content="stem.mp4 erstellen, Traktor Stems aus eigenen Spuren, Stem Creator Stapel, 5.1 DVD zu Stems, DAW Stems Traktor, Bitwig Stems Traktor, Traktor Pro 4, ALAC Stems, Windows, gratis, Open Source">
 <meta name="author" content="Elospeed">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://elospeed.github.io/StemPacker/de/">
@@ -54,7 +54,7 @@
   "description": "Stapel-Werkzeug, das fertige Spuren (Master und bis zu vier Stems) ohne KI-Trennung zu Traktor-Stem-Dateien (.stem.mp4) verpackt, mit eigenen Stem-Namen und Farben, Tags und Cover vom Master.",
   "url": "https://elospeed.github.io/StemPacker/de/",
   "downloadUrl": "https://github.com/Elospeed/StemPacker/releases/latest",
-  "softwareVersion": "0.4",
+  "softwareVersion": "0.5",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -87,7 +87,6 @@
     <p class="lead">Packt einen Master und bis zu vier Stems pro Song in eine <code>.stem.mp4</code> für Traktor. Ohne KI, deine Dateien wie sie sind, hunderte Songs in einem Durchgang.</p>
     <div class="cta">
       <a class="btn primary" href="danke.html?f=zip">⬇ Download für Windows</a>
-      <a class="btn" href="https://github.com/Elospeed/StemPacker">Quelltext auf GitHub</a>
     </div>
     <ul class="facts">
       <li>Gratis &amp; MIT-Lizenz</li>
@@ -98,7 +97,7 @@
       <li>Neun Sprachen</li>
     </ul>
     <figure class="shot hero-shot">
-      <div class="bar"><img src="../img/icon-32.png" alt=""><span>Elospeed StemPacker 0.4</span><i class="min"></i><i class="max"></i><i class="cls"></i></div>
+      <div class="bar"><img src="../img/icon-32.png" alt=""><span>Elospeed StemPacker 0.5</span><i class="min"></i><i class="max"></i><i class="cls"></i></div>
       <img src="../img/stempacker-de.png" width="900" height="640" alt="StemPacker-Fenster nach dem Hineinziehen des Beispielordners: die erkannte Benennung Song (A) bis Song (D) mit Master Song (DOWNMIX #1) steht unter dem Ablagefeld, darunter die Liste mit drei fertig gepackten Songs">
     </figure>
   </div>
@@ -108,8 +107,8 @@
   <div class="wrap">
     <h2>Was der StemPacker kann</h2>
     <div class="grid">
-      <div class="card"><h3><span class="dot" style="background:var(--drums)"></span>Ordner reinziehen, fertig</h3><p>Erkennt die üblichen Benennungen selbst (<code>Song_drums</code>, <code>Song (A)</code>, …).</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--bass)"></span>Oder selbst einstellen</h3><p>Eigene Muster mit Stern für den Songnamen.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--drums)"></span>Ordner reinziehen, fertig</h3><p>Erkennt die üblichen Benennungen selbst (<code>Song_drums</code>, <code>Song (A)</code>, …), auch nackte DAW-Exporte wie <code>Drums.wav</code>, <code>Vocals.wav</code> in einem Ordner <code>Künstler - Titel</code> (Bitwig und andere).</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--bass)"></span>Oder selbst einstellen</h3><p>Eigene Muster mit Stern für den Songnamen, eigene Spurnamen für deine DAW.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--other)"></span>Tags und Cover vom Master</h3><p>Titel, Interpret, Album, BPM, Tonart und Cover werden übernommen.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--vox)"></span>AAC oder verlustfrei ALAC</h3><p>AAC 320 kbit/s wie Traktor, oder ALAC 16/24 Bit.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--other)"></span>Lücken im Griff</h3><p>Kein Master? Wird aus den Stems gemischt. Fehlende Stems stehen mit Namen da.</p></div>
@@ -181,7 +180,7 @@
     </details>
     <details>
       <summary>Meine Dateien heissen anders. Geht das trotzdem?</summary>
-      <p>Sehr wahrscheinlich. Wird die Benennung nicht erkannt, öffnet der StemPacker „Ordner und Muster selbst einstellen“: pro Spur ein Muster mit Stern für den Songnamen eintragen, zum Beispiel <code>*-dr</code> für <code>Hallo-dr.wav</code>.</p>
+      <p>Sehr wahrscheinlich. Wird die Benennung nicht erkannt, öffnet der StemPacker „Ordner und Muster selbst einstellen“: pro Spur ein Muster mit Stern für den Songnamen eintragen, zum Beispiel <code>*-dr</code> für <code>Hallo-dr.wav</code>. DAW-Exporte mit nackten Spurnamen (<code>Drums</code>, <code>Bass</code>, <code>Vocals</code>, <code>Guitar</code>, <code>Piano</code> …) werden selbst erkannt, wenn jeder Song einen eigenen Ordner hat; weitere Spuren kommen zu „Other“, eigene Wörter ergänzt der Knopf <strong>Spurnamen …</strong>.</p>
     </details>
     <details>
       <summary>Welche Sprachen spricht er?</summary>
@@ -193,7 +192,7 @@
     </details>
     <details>
       <summary>Windows zeigt „Der Computer wurde durch Windows geschützt“. Ist das schlimm?</summary>
-      <p>Der StemPacker ist nicht digital signiert, weil Zertifikate jedes Jahr Geld kosten. Auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Der ganze Quelltext liegt auf GitHub, und du kannst den Download auf VirusTotal prüfen oder selbst bauen.</p>
+      <p>Der StemPacker ist nicht digital signiert, weil Zertifikate jedes Jahr Geld kosten. Auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Den Download kannst du auf VirusTotal prüfen.</p>
     </details>
     <details>
       <summary>Wo kann ich Fragen stellen oder Ideen vorschlagen?</summary>

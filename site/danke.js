@@ -4,7 +4,7 @@
    (danke.html?f=zip). Bei jedem Release VERSION anpassen, sobald das ZIP
    am Release hängt. */
 (function () {
-  var VERSION = '0.4';
+  var VERSION = '0.5';
   function Url() {
     var name = 'StemPacker-' + VERSION + '.zip';
     return { name: name, url: 'https://github.com/Elospeed/StemPacker/releases/download/v' + VERSION + '/' + name };

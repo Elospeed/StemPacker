@@ -8,6 +8,13 @@ Version 0.1 entstand als AddOn im Repository [Elospeed/StemMaker](https://github
 
 ---
 
+## Unveröffentlicht
+
+- Anleitung (`StemPacker-User-Guide.pdf`): neuer Abschnitt „DAW exports“ und Stand 0.5.
+- Projektseite: Version 0.5, DAW-Export (z. B. Bitwig) in Funktionen und FAQ.
+
+---
+
 ## 0.5 – Stems aus Bitwig und anderen DAWs (21. Dezember 2026)
 
 ### Neu
